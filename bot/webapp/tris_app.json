@@ -2126,22 +2126,22 @@
   "id": 5749764,
   "ko": 1795895100,
   "partita": "Inter - Genoa",
-  "uff": false,
-  "p3": 0.003832095049851887,
+  "uff": true,
+  "p3": 0.006865252791092078,
   "trio": [
    {
-    "n": "J. Vásquez",
-    "p": 0.1715,
-    "team": "Genoa"
-   },
-   {
     "n": "K. Ehizibue",
-    "p": 0.1714,
+    "p": 0.2103,
     "team": "Genoa"
    },
    {
-    "n": "N. Barella",
-    "p": 0.1124,
+    "n": "S. Otoa",
+    "p": 0.2054,
+    "team": "Genoa"
+   },
+   {
+    "n": "L. Martínez",
+    "p": 0.137,
     "team": "Inter"
    }
   ]
@@ -2177,16 +2177,16 @@
   "ko": 1795960800,
   "partita": "Sassuolo - Napoli",
   "uff": false,
-  "p3": 0.002392600859590987,
+  "p3": 0.002442801276761056,
   "trio": [
    {
     "n": "R. Marín",
-    "p": 0.1529,
+    "p": 0.1548,
     "team": "Napoli"
    },
    {
     "n": "F. Anguissa",
-    "p": 0.1191,
+    "p": 0.1201,
     "team": "Napoli"
    },
    {
