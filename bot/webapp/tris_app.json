@@ -2227,21 +2227,21 @@
   "ko": 1795981500,
   "partita": "Como - Juventus",
   "uff": true,
-  "p3": 0.006674483035256619,
+  "p3": 0.00709792956994968,
   "trio": [
    {
     "n": "G. Bremer",
-    "p": 0.1897,
+    "p": 0.1946,
     "team": "Juventus"
    },
    {
     "n": "P. Sarr",
-    "p": 0.178,
+    "p": 0.1867,
     "team": "Juventus"
    },
    {
     "n": "Y. Couto",
-    "p": 0.1704,
+    "p": 0.1685,
     "team": "Como"
    }
   ]
