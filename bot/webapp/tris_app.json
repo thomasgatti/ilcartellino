@@ -2201,22 +2201,22 @@
   "id": 5749760,
   "ko": 1795971600,
   "partita": "Roma - Monza",
-  "uff": false,
-  "p3": 0.0039806656680324345,
+  "uff": true,
+  "p3": 0.006391488949262867,
   "trio": [
    {
-    "n": "L. Lucchesi",
-    "p": 0.1929,
+    "n": "E. Kouadio",
+    "p": 0.2034,
     "team": "Monza"
    },
    {
-    "n": "S. Goglichidze",
-    "p": 0.147,
+    "n": "L. Colombo",
+    "p": 0.1732,
     "team": "Monza"
    },
    {
-    "n": "B. Cristante",
-    "p": 0.121,
+    "n": "L. Balerdi",
+    "p": 0.1563,
     "team": "Roma"
    }
   ]
