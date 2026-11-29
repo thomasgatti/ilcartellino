@@ -2177,16 +2177,16 @@
   "ko": 1795960800,
   "partita": "Sassuolo - Napoli",
   "uff": false,
-  "p3": 0.002442801276761056,
+  "p3": 0.0025289585512270818,
   "trio": [
    {
     "n": "R. Marín",
-    "p": 0.1548,
+    "p": 0.1578,
     "team": "Napoli"
    },
    {
     "n": "F. Anguissa",
-    "p": 0.1201,
+    "p": 0.122,
     "team": "Napoli"
    },
    {
@@ -2227,7 +2227,7 @@
   "ko": 1795981500,
   "partita": "Como - Juventus",
   "uff": false,
-  "p3": 0.00673309006933264,
+  "p3": 0.0066944682919368795,
   "trio": [
    {
     "n": "D. Luiz",
@@ -2241,7 +2241,7 @@
    },
    {
     "n": "Y. Couto",
-    "p": 0.167,
+    "p": 0.1661,
     "team": "Como"
    }
   ]
@@ -2252,21 +2252,21 @@
   "ko": 1796059800,
   "partita": "Lecce - Atalanta",
   "uff": false,
-  "p3": 0.005303408833142784,
+  "p3": 0.005142648577184691,
   "trio": [
    {
     "n": "Y. Maleh",
-    "p": 0.1852,
+    "p": 0.1843,
     "team": "Lecce"
    },
    {
     "n": "D. Veiga",
-    "p": 0.1607,
+    "p": 0.1617,
     "team": "Lecce"
    },
    {
     "n": "Éderson",
-    "p": 0.1536,
+    "p": 0.1488,
     "team": "Atalanta"
    }
   ]
@@ -2277,21 +2277,21 @@
   "ko": 1796067900,
   "partita": "Cagliari - Milan",
   "uff": false,
-  "p3": 0.00895713381997833,
+  "p3": 0.006513073541400447,
   "trio": [
    {
     "n": "A. Deiola",
-    "p": 0.2437,
+    "p": 0.2302,
     "team": "Cagliari"
    },
    {
     "n": "Z. Pedro",
-    "p": 0.1813,
+    "p": 0.1627,
     "team": "Cagliari"
    },
    {
-    "n": "D. Moreira",
-    "p": 0.1748,
+    "n": "K. De Winter",
+    "p": 0.1499,
     "team": "Milan"
    }
   ]
