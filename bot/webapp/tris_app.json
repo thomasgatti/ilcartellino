@@ -2226,22 +2226,22 @@
   "id": 5749762,
   "ko": 1795981500,
   "partita": "Como - Juventus",
-  "uff": false,
-  "p3": 0.0066944682919368795,
+  "uff": true,
+  "p3": 0.006674483035256619,
   "trio": [
    {
-    "n": "D. Luiz",
-    "p": 0.2015,
+    "n": "G. Bremer",
+    "p": 0.1897,
     "team": "Juventus"
    },
    {
-    "n": "G. Bremer",
-    "p": 0.1725,
+    "n": "P. Sarr",
+    "p": 0.178,
     "team": "Juventus"
    },
    {
     "n": "Y. Couto",
-    "p": 0.1661,
+    "p": 0.1704,
     "team": "Como"
    }
   ]
