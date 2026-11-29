@@ -2277,21 +2277,21 @@
   "ko": 1796067900,
   "partita": "Cagliari - Milan",
   "uff": false,
-  "p3": 0.006513073541400447,
+  "p3": 0.006603714568364981,
   "trio": [
    {
     "n": "A. Deiola",
-    "p": 0.2302,
+    "p": 0.2187,
     "team": "Cagliari"
    },
    {
-    "n": "Z. Pedro",
-    "p": 0.1627,
+    "n": "A. Obert",
+    "p": 0.176,
     "team": "Cagliari"
    },
    {
-    "n": "K. De Winter",
-    "p": 0.1499,
+    "n": "Y. Musah",
+    "p": 0.1479,
     "team": "Milan"
    }
   ]
