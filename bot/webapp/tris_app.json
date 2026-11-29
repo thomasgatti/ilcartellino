@@ -2176,23 +2176,23 @@
   "id": 5749766,
   "ko": 1795960800,
   "partita": "Sassuolo - Napoli",
-  "uff": false,
-  "p3": 0.0025289585512270818,
+  "uff": true,
+  "p3": 0.004391632461220672,
   "trio": [
    {
-    "n": "R. Marín",
-    "p": 0.1578,
-    "team": "Napoli"
-   },
-   {
-    "n": "F. Anguissa",
-    "p": 0.122,
-    "team": "Napoli"
-   },
-   {
     "n": "K. Thorstvedt",
-    "p": 0.1133,
+    "p": 0.1637,
     "team": "Sassuolo"
+   },
+   {
+    "n": "D. Ćaleta-Car",
+    "p": 0.1622,
+    "team": "Sassuolo"
+   },
+   {
+    "n": "B. Gilmour",
+    "p": 0.1426,
+    "team": "Napoli"
    }
   ]
  },
