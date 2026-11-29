@@ -2151,22 +2151,22 @@
   "id": 5749768,
   "ko": 1795951800,
   "partita": "Udinese - Fiorentina",
-  "uff": false,
-  "p3": 0.011684183287944553,
+  "uff": true,
+  "p3": 0.01351315961096981,
   "trio": [
    {
     "n": "N. Zaniolo",
-    "p": 0.2454,
+    "p": 0.2668,
     "team": "Udinese"
    },
    {
-    "n": "M. Palma",
-    "p": 0.2312,
+    "n": "J. Karlström",
+    "p": 0.2106,
     "team": "Udinese"
    },
    {
-    "n": "J. Mário",
-    "p": 0.1775,
+    "n": "L. Ranieri",
+    "p": 0.2074,
     "team": "Fiorentina"
    }
   ]
