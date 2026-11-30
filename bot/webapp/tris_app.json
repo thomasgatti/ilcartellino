@@ -2252,22 +2252,22 @@
   "ko": 1796059800,
   "partita": "Lecce - Atalanta",
   "uff": true,
-  "p3": 0.005838267405918006,
+  "p3": 0.0065710825868846336,
   "trio": [
    {
-    "n": "F. Kessié",
-    "p": 0.1761,
-    "team": "Atalanta"
-   },
-   {
     "n": "D. Veiga",
-    "p": 0.173,
+    "p": 0.1809,
     "team": "Lecce"
    },
    {
-    "n": "G. Scalvini",
-    "p": 0.1652,
+    "n": "F. Kessié",
+    "p": 0.179,
     "team": "Atalanta"
+   },
+   {
+    "n": "J. Siebert",
+    "p": 0.175,
+    "team": "Lecce"
    }
   ]
  },
