@@ -2277,21 +2277,21 @@
   "ko": 1796067900,
   "partita": "Cagliari - Milan",
   "uff": false,
-  "p3": 0.0071483460398473935,
+  "p3": 0.0071302897119295775,
   "trio": [
    {
     "n": "A. Deiola",
-    "p": 0.2197,
+    "p": 0.2207,
     "team": "Cagliari"
    },
    {
     "n": "A. Obert",
-    "p": 0.176,
+    "p": 0.1717,
     "team": "Cagliari"
    },
    {
     "n": "D. Moreira",
-    "p": 0.1593,
+    "p": 0.1622,
     "team": "Milan"
    }
   ]
