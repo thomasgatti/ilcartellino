@@ -2545,5 +2545,455 @@
     "team": "Fiorentina"
    }
   ]
+ },
+ {
+  "comp": "ucl",
+  "id": 401915290,
+  "ko": 1796751900,
+  "partita": "Viking - Feyenoord",
+  "uff": false,
+  "p3": 0.02564712127437274,
+  "trio": [
+   {
+    "n": "H. Heggheim",
+    "p": 0.3046,
+    "team": "Viking"
+   },
+   {
+    "n": "V. Auklend",
+    "p": 0.2845,
+    "team": "Viking"
+   },
+   {
+    "n": "T. Kraaijeveld",
+    "p": 0.2551,
+    "team": "Feyenoord"
+   }
+  ]
+ },
+ {
+  "comp": "ucl",
+  "id": 401915372,
+  "ko": 1796751900,
+  "partita": "Villarreal - Sabah FK",
+  "uff": false,
+  "p3": 0.009132745975614007,
+  "trio": [
+   {
+    "n": "I. Lepinjica",
+    "p": 0.2171,
+    "team": "Sabah FK"
+   },
+   {
+    "n": "Almeida",
+    "p": 0.2042,
+    "team": "Sabah FK"
+   },
+   {
+    "n": "C. Maciá",
+    "p": 0.1776,
+    "team": "Villarreal"
+   }
+  ]
+ },
+ {
+  "comp": "ucl",
+  "id": 401915289,
+  "ko": 1796760000,
+  "partita": "AEK Athens - Galatasaray",
+  "uff": false,
+  "p3": 0.01478769796022023,
+  "trio": [
+   {
+    "n": "D. Sánchez",
+    "p": 0.2515,
+    "team": "Galatasaray"
+   },
+   {
+    "n": "M. Lemina",
+    "p": 0.2486,
+    "team": "Galatasaray"
+   },
+   {
+    "n": "A. Koïta",
+    "p": 0.2039,
+    "team": "AEK Athens"
+   }
+  ]
+ },
+ {
+  "comp": "ucl",
+  "id": 401915288,
+  "ko": 1796760000,
+  "partita": "Roma - Sporting CP",
+  "uff": false,
+  "p3": 0.01985804048553068,
+  "trio": [
+   {
+    "n": "M. Araújo",
+    "p": 0.3036,
+    "team": "Sporting CP"
+   },
+   {
+    "n": "M. Hermoso",
+    "p": 0.2455,
+    "team": "Roma"
+   },
+   {
+    "n": "S. Altimira",
+    "p": 0.2297,
+    "team": "Sporting CP"
+   }
+  ]
+ },
+ {
+  "comp": "ucl",
+  "id": 401915286,
+  "ko": 1796760000,
+  "partita": "Aston Villa - Paris Saint-Germain",
+  "uff": false,
+  "p3": 0.011007395815408851,
+  "trio": [
+   {
+    "n": "L. Hernández",
+    "p": 0.2204,
+    "team": "Paris Saint-Germain"
+   },
+   {
+    "n": "J. Gomes",
+    "p": 0.2182,
+    "team": "Aston Villa"
+   },
+   {
+    "n": "B. Kamara",
+    "p": 0.1974,
+    "team": "Aston Villa"
+   }
+  ]
+ },
+ {
+  "comp": "ucl",
+  "id": 401915285,
+  "ko": 1796760000,
+  "partita": "Barcelona - Manchester City",
+  "uff": false,
+  "p3": 0.017252968143798755,
+  "trio": [
+   {
+    "n": "E. Anderson",
+    "p": 0.2658,
+    "team": "Manchester City"
+   },
+   {
+    "n": "A. Bouaddi",
+    "p": 0.24,
+    "team": "Manchester City"
+   },
+   {
+    "n": "J. Cancelo",
+    "p": 0.2332,
+    "team": "Barcelona"
+   }
+  ]
+ },
+ {
+  "comp": "ucl",
+  "id": 401915284,
+  "ko": 1796760000,
+  "partita": "Bayern München - Slavia Prague",
+  "uff": false,
+  "p3": 0.006165894705238239,
+  "trio": [
+   {
+    "n": "M. Sadílek",
+    "p": 0.1811,
+    "team": "Slavia Prague"
+   },
+   {
+    "n": "A. N'Guessan",
+    "p": 0.1806,
+    "team": "Slavia Prague"
+   },
+   {
+    "n": "S. Boey",
+    "p": 0.1625,
+    "team": "Bayern München"
+   }
+  ]
+ },
+ {
+  "comp": "ucl",
+  "id": 401915371,
+  "ko": 1796760000,
+  "partita": "Manchester United - RB Leipzig",
+  "uff": false,
+  "p3": 0.02318864581754013,
+  "trio": [
+   {
+    "n": "E. Banzuzi",
+    "p": 0.2927,
+    "team": "RB Leipzig"
+   },
+   {
+    "n": "B. Henrichs",
+    "p": 0.2908,
+    "team": "RB Leipzig"
+   },
+   {
+    "n": "L. Martínez",
+    "p": 0.2348,
+    "team": "Manchester United"
+   }
+  ]
+ },
+ {
+  "comp": "ucl",
+  "id": 401915287,
+  "ko": 1796760000,
+  "partita": "Napoli - Club Brugge",
+  "uff": false,
+  "p3": 0.009827900997946665,
+  "trio": [
+   {
+    "n": "M. Olivera",
+    "p": 0.2163,
+    "team": "Napoli"
+   },
+   {
+    "n": "F. Potts",
+    "p": 0.2036,
+    "team": "Club Brugge"
+   },
+   {
+    "n": "H. Vetlesen",
+    "p": 0.1925,
+    "team": "Club Brugge"
+   }
+  ]
+ },
+ {
+  "comp": "ucl",
+  "id": 401915283,
+  "ko": 1796838300,
+  "partita": "Real Betis - Como",
+  "uff": false,
+  "p3": 0.028891128241218967,
+  "trio": [
+   {
+    "n": "J. Firpo",
+    "p": 0.3657,
+    "team": "Real Betis"
+   },
+   {
+    "n": "Y. Couto",
+    "p": 0.2792,
+    "team": "Como"
+   },
+   {
+    "n": "J. Ramón",
+    "p": 0.2439,
+    "team": "Como"
+   }
+  ]
+ },
+ {
+  "comp": "ucl",
+  "id": 401915282,
+  "ko": 1796838300,
+  "partita": "Slovan Bratislava - Shakhtar Donetsk",
+  "uff": false,
+  "p3": 0.02075032468866024,
+  "trio": [
+   {
+    "n": "M. Gomes",
+    "p": 0.2811,
+    "team": "Shakhtar Donetsk"
+   },
+   {
+    "n": "R. Ibrahim",
+    "p": 0.2565,
+    "team": "Slovan Bratislava"
+   },
+   {
+    "n": "P. Pokorný",
+    "p": 0.2481,
+    "team": "Slovan Bratislava"
+   }
+  ]
+ },
+ {
+  "comp": "ucl",
+  "id": 401915367,
+  "ko": 1796846400,
+  "partita": "Arsenal - Real Madrid",
+  "uff": false,
+  "p3": 0.029525968616943458,
+  "trio": [
+   {
+    "n": "E. Camavinga",
+    "p": 0.3413,
+    "team": "Real Madrid"
+   },
+   {
+    "n": "M. Cucurella",
+    "p": 0.2831,
+    "team": "Real Madrid"
+   },
+   {
+    "n": "R. Calafiori",
+    "p": 0.2634,
+    "team": "Arsenal"
+   }
+  ]
+ },
+ {
+  "comp": "ucl",
+  "id": 401915368,
+  "ko": 1796846400,
+  "partita": "Borussia Dortmund - Inter",
+  "uff": false,
+  "p3": 0.010380257595768928,
+  "trio": [
+   {
+    "n": "P. Sučić",
+    "p": 0.2195,
+    "team": "Inter"
+   },
+   {
+    "n": "W. Anton",
+    "p": 0.2042,
+    "team": "Borussia Dortmund"
+   },
+   {
+    "n": "N. Barella",
+    "p": 0.1996,
+    "team": "Inter"
+   }
+  ]
+ },
+ {
+  "comp": "ucl",
+  "id": 401915281,
+  "ko": 1796846400,
+  "partita": "LASK - Fenerbahçe",
+  "uff": false,
+  "p3": 0.022412910090812883,
+  "trio": [
+   {
+    "n": "İ. Yüksek",
+    "p": 0.3134,
+    "team": "Fenerbahçe"
+   },
+   {
+    "n": "D. Elfadli",
+    "p": 0.2551,
+    "team": "LASK"
+   },
+   {
+    "n": "N. Semedo",
+    "p": 0.2417,
+    "team": "Fenerbahçe"
+   }
+  ]
+ },
+ {
+  "comp": "ucl",
+  "id": 401915370,
+  "ko": 1796846400,
+  "partita": "Lens - Bodø/Glimt",
+  "uff": false,
+  "p3": 0.00978368211028226,
+  "trio": [
+   {
+    "n": "A. Haidara",
+    "p": 0.2359,
+    "team": "Lens"
+   },
+   {
+    "n": "S. Baidoo",
+    "p": 0.2039,
+    "team": "Lens"
+   },
+   {
+    "n": "F. André Bjørkan",
+    "p": 0.1753,
+    "team": "Bodø/Glimt"
+   }
+  ]
+ },
+ {
+  "comp": "ucl",
+  "id": 401915369,
+  "ko": 1796846400,
+  "partita": "Liverpool - FC Porto",
+  "uff": false,
+  "p3": 0.01196544344978563,
+  "trio": [
+   {
+    "n": "G. Veiga",
+    "p": 0.2592,
+    "team": "FC Porto"
+   },
+   {
+    "n": "A. Costa",
+    "p": 0.2413,
+    "team": "FC Porto"
+   },
+   {
+    "n": "M. Kerkez",
+    "p": 0.1649,
+    "team": "Liverpool"
+   }
+  ]
+ },
+ {
+  "comp": "ucl",
+  "id": 401915366,
+  "ko": 1796846400,
+  "partita": "PSV Eindhoven - Atlético Madrid",
+  "uff": false,
+  "p3": 0.02316926358041282,
+  "trio": [
+   {
+    "n": "Á. Baena",
+    "p": 0.3023,
+    "team": "Atlético Madrid"
+   },
+   {
+    "n": "M. Hjulmand",
+    "p": 0.2688,
+    "team": "Atlético Madrid"
+   },
+   {
+    "n": "R. van Bommel",
+    "p": 0.2458,
+    "team": "PSV Eindhoven"
+   }
+  ]
+ },
+ {
+  "comp": "ucl",
+  "id": 401915365,
+  "ko": 1796846400,
+  "partita": "VfB Stuttgart - Lille",
+  "uff": false,
+  "p3": 0.03139749929211434,
+  "trio": [
+   {
+    "n": "J. Chabot",
+    "p": 0.3052,
+    "team": "VfB Stuttgart"
+   },
+   {
+    "n": "B. André",
+    "p": 0.2988,
+    "team": "Lille"
+   },
+   {
+    "n": "R. Perraud",
+    "p": 0.2968,
+    "team": "Lille"
+   }
+  ]
  }
 ]
