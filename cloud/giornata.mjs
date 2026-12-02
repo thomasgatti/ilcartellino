@@ -180,7 +180,9 @@ async function syncRound(round, archived) {
   const day = finishedAll ? current + 1 : current;
   const known = new Set(round.matches.map(m => m.id));
   const fixtures = list.filter(m => Number(m.round) === day && !m.status?.cancelled);
-  const todo = fixtures.filter(m => !known.has(+m.id) && Date.parse(m.status.utcTime) / 1000 > now);
+  // 2/12: la stessa partita può arrivare con l'id FotMob o con quello ESPN (ripiego): si riconosce anche da orario e squadre
+  const twin = m => round.matches.some(x => Math.abs(x.ko - Date.parse(m.status.utcTime) / 1000) < 3 * hour && norm(x.h) === norm(m.home.name) && norm(x.a) === norm(m.away.name));
+  const todo = fixtures.filter(m => !known.has(+m.id) && !twin(m) && Date.parse(m.status.utcTime) / 1000 > now);
   if (!todo.length) return;
   let need = Math.ceil(size / 2);
   if (finishedAll) {
@@ -297,6 +299,9 @@ async function updateTables(force) {
   for (const [id, j] of nazLeagues || await Promise.all([9806, 9807, 9808].map(async id => [id, await get(id)])))
     out.naz[(j?.details?.name || String(id)).replace(/^UEFA Nations League /, 'Lega ')] = tableOf(j, it);
   for (const [id, name] of [[47, 'Premier League'], [87, 'LaLiga'], [54, 'Bundesliga'], [53, 'Ligue 1']]) out.extra[name] = tableOf(await get(id));
+  // 2/12: una classifica che non arriva (FotMob e ESPN giù, o Nations League fuori stagione) tiene quella di prima
+  for (const k of ['sa', 'ucl']) if (!out[k] && old?.[k]) out[k] = old[k];
+  for (const k of ['naz', 'extra']) { for (const [n, v] of Object.entries(out[k])) if (!v) delete out[k][n]; if (!Object.keys(out[k]).length && old?.[k]) out[k] = old[k]; }
   data.classifiche = out;
   return true;
 }
@@ -580,7 +585,7 @@ function applyForecast(round, exportRows) {
   }
   if (round.advance) {
     round.section.round = day;
-    round.section.lineups_note = 'Le schede distinguono l’ultima formazione disponibile, le probabili e gli undici ufficiali di FotMob. La titolarità degli undici ufficiali è al 100%.';
+    round.section.lineups_note = 'Le schede distinguono l’ultima formazione disponibile, le probabili e gli undici ufficiali (FotMob, oppure ESPN quando FotMob non risponde). La titolarità degli undici ufficiali è al 100%.';
   }
   round.section.updated = new Date().toISOString().slice(0,16) + '+00:00';
   return [...changed.keys()];

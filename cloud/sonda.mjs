@@ -2,6 +2,7 @@
 // Uso: node cloud/sonda.mjs "<url1> <url2> ..." "<espressione JS su j e u>"   (senza espressione: chiavi e primi 3000 caratteri)
 import fs from 'node:fs';
 import './lib_node.mjs';
+process.env.ESPN_NO = '1';   // la sonda guarda le risposte vere di FotMob, senza ripiego ESPN
 fs.mkdirSync('sonda', { recursive: true });
 const urls = (process.argv[2] || '').split(/\s+/).filter(Boolean);
 const pick = process.argv[3] ? new Function('j', 'u', 'return (' + process.argv[3] + ')') : null;

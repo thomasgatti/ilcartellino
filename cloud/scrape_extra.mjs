@@ -5,6 +5,7 @@
 // Uso: node cloud/scrape_extra.mjs <cartella archivio fotmob> <cartella extra> <minuti massimi>
 import fs from 'node:fs'; import path from 'node:path'; import zlib from 'node:zlib';
 import './lib_node.mjs';
+process.env.ESPN_NO = '1';   // 2/12: l'archivio del modello resta solo FotMob (ESPN non ha duelli, contrasti, xG…): niente ripiego ESPN
 
 const SRC = process.argv[2] || 'dati/fotmob', OUT = process.argv[3] || 'dati/extra', MAXMIN = +(process.argv[4] || 60), T0 = Date.now();
 fs.mkdirSync(OUT, { recursive: true });
