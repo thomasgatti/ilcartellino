@@ -298,6 +298,12 @@ async function standings(slug) {
   const j = await ej(STAND + slug + '/standings').catch(() => null);
   return (j?.children || []).flatMap(c => c.standings?.entries || []);
 }
+// zone della classifica ESPN in italiano (come ZONE_IT di giornata.mjs)
+const ZONE = [[/^champions league qualifying/i, 'Champions League (preliminari)'], [/^champions league/i, 'Champions League'],
+  [/^europa league qualifying/i, 'Europa League (preliminari)'], [/^europa league/i, 'Europa League'], [/conference league/i, 'Conference League (preliminari)'],
+  [/relegation play/i, 'Spareggio salvezza'], [/relegat/i, 'Retrocessione'], [/round of 16/i, 'Ottavi di finale'], [/playoffs? - seeded/i, 'Spareggi per gli ottavi (teste di serie)'],
+  [/playoff/i, 'Spareggi per gli ottavi'], [/eliminat/i, 'Eliminata'], [/promotion play/i, 'Spareggio promozione'], [/promot/i, 'Promozione']];
+const zona = t => ZONE.find(([r]) => r.test(t))?.[1] || t;
 async function leagues(lg) {
   if (NAZ.has(lg)) return { details: { id: lg, name: 'Nations League' }, fixtures: { allMatches: [] }, table: [] };
   const slug = ESPN_OF[lg]; if (!slug) return null;
@@ -307,7 +313,7 @@ async function leagues(lg) {
   for (const e of table) {
     const t = teamFm(e.team, lg), s = n => { const v = e.stats?.find(x => x.name === n); return v ? +v.value : 0; };
     gp.set(t.id, s('gamesPlayed'));
-    const col = e.note?.color || null; if (col && e.note?.description) legend.set(e.note.description, col);
+    const col = e.note?.color || null; if (col && e.note?.description) legend.set(zona(e.note.description), col);
     rows.push({ idx: s('rank') || rows.length + 1, name: t.name, shortName: t.name, id: t.id, played: s('gamesPlayed'), wins: s('wins'), draws: s('ties'), losses: s('losses'),
       scoresStr: `${s('pointsFor')}-${s('pointsAgainst')}`, goalConDiff: s('pointDifferential'), pts: s('points'), qualColor: col });
   }
@@ -337,6 +343,8 @@ function hints() {
     for (const m of d.matches || []) HINTS.set(+m.id, { ko: m.ko, h: m.h, a: m.a, lg: 55 });
     for (const m of d.cups?.ucl?.matches || []) HINTS.set(+m.id, { ko: m.ko, h: m.h, a: m.a, lg: 42 });
     for (const m of [...(d.extra?.matches || []), ...(d.extra?.storico || [])]) if (COMP_FM[m.comp]) HINTS.set(+m.id, { ko: m.ko, h: m.h, a: m.a, lg: COMP_FM[m.comp] });
+    for (const m of d.angoli?.matches || []) { const lg = COMP_FM[m.lega] || { sa: 55, ucl: 42, uel: 73 }[m.c];
+      if (lg && !HINTS.has(+m.id)) HINTS.set(+m.id, { ko: m.ko, h: m.en?.[0] || m.h, a: m.en?.[1] || m.a, lg }); }
   } catch {}
   return HINTS;
 }

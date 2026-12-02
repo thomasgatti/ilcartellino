@@ -3,6 +3,7 @@
 import fs from 'node:fs'; import path from 'node:path'; import zlib from 'node:zlib';
 import { loadLib } from './lib_node.mjs';
 import { loadContesto } from './contesto.mjs';
+process.env.ESPN_NO = '1';   // 2/12: l'archivio del modello resta solo FotMob (ESPN non ha duelli, contrasti, xG…): niente ripiego ESPN
 const historic = 'dati/fotmob', sa = (process.argv[2] || '').split(/\s+/).filter(Boolean).map(Number), cup = (process.argv[3] || '').split(/\s+/).filter(Boolean).map(Number);
 loadLib(['fotmob_scrape.js', 'fm_model.js', 'cup_model.js', 'cup_model2.js', 'ext_model.js', 'cup_x2.js', 'deep_feats.js', 'cup_x3.js', 'hot_feats.js', 'ctx_feats.js', 'sa_export.js', 'amm_boot.js']);
 const all = fs.readdirSync(historic).filter(f => f.endsWith('.json.gz')).flatMap(f => Object.values(JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(historic, f))))));

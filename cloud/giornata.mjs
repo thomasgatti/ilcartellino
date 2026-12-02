@@ -299,6 +299,9 @@ async function updateTables(force) {
   for (const [id, j] of nazLeagues || await Promise.all([9806, 9807, 9808].map(async id => [id, await get(id)])))
     out.naz[(j?.details?.name || String(id)).replace(/^UEFA Nations League /, 'Lega ')] = tableOf(j, it);
   for (const [id, name] of [[47, 'Premier League'], [87, 'LaLiga'], [54, 'Bundesliga'], [53, 'Ligue 1']]) out.extra[name] = tableOf(await get(id));
+  // 2/12: una classifica che non arriva (FotMob e ESPN giù, o Nations League fuori stagione) tiene quella di prima
+  for (const k of ['sa', 'ucl']) if (!out[k] && old?.[k]) out[k] = old[k];
+  for (const k of ['naz', 'extra']) { for (const [n, v] of Object.entries(out[k])) if (!v) delete out[k][n]; if (!Object.keys(out[k]).length && old?.[k]) out[k] = old[k]; }
   data.classifiche = out;
   return true;
 }

@@ -2,6 +2,7 @@
 // = { "<id partita>": partita in formato fmParse (+ lg) con x = statistiche extra per giocatore [dribbling riusciti, tentati, tocchi, intercetti, recuperi, palloni persi] }.
 // Salta le partite già presenti. Uso: node cloud/scrape.mjs <cartella dati> [minuti massimi]
 import fs from 'node:fs'; import path from 'node:path'; import zlib from 'node:zlib'; import { loadLib } from './lib_node.mjs';
+process.env.ESPN_NO = '1';   // 2/12: l'archivio del modello resta solo FotMob (ESPN non ha duelli, contrasti, xG…): niente ripiego ESPN
 loadLib(['fotmob_scrape.js', 'deep_scrape.js']);
 const OUT = process.argv[2] || 'dati', MAXMIN = +(process.argv[3] || 300), T0 = Date.now(); fs.mkdirSync(OUT, { recursive: true });
 const S = (a, b) => { const r = []; for (let y = a; y <= b; y++) r.push(y + '/' + (y + 1)); return r; };
