@@ -26,6 +26,10 @@ on:
         description: Ricalcola subito la sezione EXTRA
         type: boolean
         default: false
+      anticipo:
+        description: Ore di anticipo per caricare la giornata nuova (vuoto = 72)
+        required: false
+        default: ''
 
 concurrency:
   group: pubblicazione-cartellino
@@ -63,6 +67,7 @@ jobs:
         run: node cloud/giornata.mjs
         env:
           ODDSPAPI_KEY: ${{ secrets.ODDSPAPI_KEY }}
+          CARTELLINO_ANTICIPO_ORE: ${{ inputs.anticipo }}
       - name: Sezione EXTRA (big match esteri e coppe nazionali)
         run: node cloud/extra.mjs
         continue-on-error: true
