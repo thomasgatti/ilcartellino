@@ -48,7 +48,7 @@ function ej(url) {
 async function pool(items, n, fn) { const out = []; let i = 0; await Promise.all(Array.from({ length: n }, async () => { while (i < items.length) { const k = i++; out[k] = await fn(items[k]); } })); return out; }
 
 // ---------- nomi ----------
-const nrm = s => String(s || '').replace(/ı/g, 'i').replace(/[øØ]/g, 'o').replace(/ß/g, 'ss').replace(/[łŁ]/g, 'l').replace(/[đĐ]/g, 'd').replace(/æ/g, 'ae')
+const nrm = s => String(s || '').replace(/['’`ʼ]/g, '').replace(/ı/g, 'i').replace(/[øØ]/g, 'o').replace(/ß/g, 'ss').replace(/[łŁ]/g, 'l').replace(/[đĐ]/g, 'd').replace(/æ/g, 'ae')
   .normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(Boolean);
 const wPre = (a, b) => a.length >= 3 && b.length >= 3 && (a.startsWith(b) || b.startsWith(a));
 const STOP = new Set(['fc', 'cf', 'ac', 'as', 'ss', 'us', 'ssc', 'afc', 'sc', 'sv', 'vfb', 'vfl', 'tsg', 'fk', 'sk', 'nk', 'cd', 'ud', 'rc', 'rcd', 'sd', 'ca', 'club',
@@ -118,7 +118,7 @@ function teamFm(t, lg) {   // t: squadra ESPN {id, displayName, ...} → {id Fot
     if (best) break;
   }
   const out = best ? { id: best.c.id, name: best.c.name } : { id: SYN + +t.id, name: t.displayName || t.name || '?' };
-  if (!best) log('squadra senza abbinamento in archivio:', t.displayName);
+  if (!best && [55, 42, 47, 87, 54, 53].includes(lg)) log('squadra senza abbinamento in archivio:', t.displayName);
   teamCache.set(k, out);
   return out;
 }
@@ -180,9 +180,13 @@ function teamLineup(roster, team, withSubs) {   // roster ESPN di una squadra �
     subs: withSubs ? rows.filter(r => !r.starter).map(r => one(r, null)) : [], unavailable: [], rows };
 }
 
-// formazione dell'ultima partita finita della squadra nello stesso torneo (ultimi 28 giorni)
+// formazione dell'ultima partita finita della squadra: nei campionati lo stesso campionato (ultimi 28 giorni);
+// nelle coppe la partita più recente fra la coppa e i campionati principali (ultimi 21 giorni): l'XI del weekend vale più di quello di due settimane prima
+const DOMESTIC = ['ita.1', 'eng.1', 'esp.1', 'ger.1', 'fra.1', 'por.1', 'ned.1', 'bel.1', 'tur.1', 'sco.1', 'aut.1', 'sui.1', 'gre.1', 'den.1', 'nor.1', 'cze.1', 'cro.1', 'srb.1', 'ukr.1'];
 async function lastXI(slug, espnTeam, before, team) {
-  const evs = (await events(slug, before - 28 * day, before - 3600)).filter(e => e.competitions?.[0]?.status?.type?.completed &&
+  const cup = !/\.1$/.test(slug), slugs = cup ? [slug, ...DOMESTIC] : [slug], back = (cup ? 21 : 28) * day;
+  const lists = await pool(slugs, 3, sl => events(sl, before - back, before - 3600).catch(() => []));
+  const evs = lists.flat().filter(e => e.competitions?.[0]?.status?.type?.completed &&
     e.competitions[0].competitors.some(c => String(c.team?.id) === String(espnTeam.id))).sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
   for (const e of evs.slice(0, 2)) {
     const j = await ej(SITE + 'all/summary?event=' + e.id); const r = j?.rosters?.find(x => String(x.team?.id) === String(espnTeam.id));
@@ -261,6 +265,16 @@ async function details(eventId) {
     content: { lineup: { matchId: +eventId, lineupType: type, homeTeam: strip(H), awayTeam: strip(A) },
       matchFacts: { infoBox: {}, events: { events: evs } }, playerStats: type === 'standard' && started ? playerStats : null, ...(stats ? { stats } : {}) },
   };
+}
+
+// quote 1X2 (DraftKings via ESPN) nel formato /api/data/matchOdds di FotMob letto da fmOdds (amm_boot.js)
+const dec = ml => Number.isFinite(+ml) && +ml !== 0 ? (+ml > 0 ? 1 + +ml / 100 : 1 + 100 / Math.abs(+ml)) : null;
+async function odds(id) {
+  const ev = id > 1e8 ? id : await findEvent(id); if (!ev) return null;
+  const j = await ej(SITE + 'all/summary?event=' + ev), pc = (j?.pickcenter || [])[0];
+  const q = [dec(pc?.homeTeamOdds?.moneyLine), dec(pc?.drawOdds?.moneyLine), dec(pc?.awayTeamOdds?.moneyLine)];
+  if (q.some(x => !x)) return { odds: { oddsTabMarkets: [] } };
+  return { odds: { oddsTabMarkets: [{ markets: [{ headerTranslationKey: 'who_will_win', selections: q.map(x => ({ oddsDecimal: x.toFixed(2) })) }] }] }, fonte: 'espn ' + (pc.provider?.name || '') };
 }
 
 // ---------- calendario e classifica ----------
@@ -348,10 +362,10 @@ export function withEspn(baseFetch) {
   let down = null;
   const json = (obj, status = 200) => new Response(JSON.stringify(obj), { status, headers: { 'content-type': 'application/json' } });
   return async (u, o = {}) => {
-    const url = String(u), m = url.match(/\/api\/data\/(leagues|matchDetails)\?(.*)$/);
+    const url = String(u), m = url.match(/\/api\/data\/(leagues|matchDetails|matchOdds)\?(.*)$/);
     if (!m || process.env.ESPN_NO === '1' || /^https?:\/\/(?!www\.fotmob\.com)/.test(url)) return baseFetch(u, o);
     const q = new URLSearchParams(m[2]), kind = m[1], id = +(kind === 'leagues' ? q.get('id') : q.get('matchId'));
-    if (!(kind === 'matchDetails' && id > 1e8) && !down) {
+    if (!(kind !== 'leagues' && id > 1e8) && !down) {
       try {
         const r = await baseFetch(u, o);
         if (r.status !== 401 && r.status !== 403) return r;
@@ -360,7 +374,7 @@ export function withEspn(baseFetch) {
       log(`${down}: da qui in avanti i dati arrivano da ESPN`);
     }
     try {
-      const obj = kind === 'leagues' ? await leagues(id) : await detailsFor(id);
+      const obj = kind === 'leagues' ? await leagues(id) : kind === 'matchOdds' ? await odds(id) : await detailsFor(id);
       return obj ? json(obj) : json({ error: 'non trovata su ESPN' }, 404);
     } catch (e) { log(`${kind} ${id}: ${String(e.message || e).slice(0, 160)}`); return json({ error: String(e.message || e) }, 502); }
   };

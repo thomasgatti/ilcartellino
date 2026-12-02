@@ -582,7 +582,7 @@ function applyForecast(round, exportRows) {
   }
   if (round.advance) {
     round.section.round = day;
-    round.section.lineups_note = 'Le schede distinguono l’ultima formazione disponibile, le probabili e gli undici ufficiali di FotMob. La titolarità degli undici ufficiali è al 100%.';
+    round.section.lineups_note = 'Le schede distinguono l’ultima formazione disponibile, le probabili e gli undici ufficiali (FotMob, oppure ESPN quando FotMob non risponde). La titolarità degli undici ufficiali è al 100%.';
   }
   round.section.updated = new Date().toISOString().slice(0,16) + '+00:00';
   return [...changed.keys()];

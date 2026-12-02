@@ -26,6 +26,10 @@ on:
         description: Ricalcola subito la sezione EXTRA
         type: boolean
         default: false
+      ora:
+        description: PROVA (temporaneo) ora simulata
+        required: false
+        default: ''
 
 concurrency:
   group: pubblicazione-cartellino
@@ -64,6 +68,7 @@ jobs:
         env:
           ODDSPAPI_KEY: ${{ secrets.ODDSPAPI_KEY }}
           ESPN_REGISTRA: ${{ github.workspace }}/cattura
+          CARTELLINO_ORA: ${{ inputs.ora }}
       - name: Sezione EXTRA (big match esteri e coppe nazionali)
         run: node cloud/extra.mjs
         continue-on-error: true
