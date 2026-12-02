@@ -281,12 +281,15 @@ async function odds(id) {
 async function calendar(slug) {
   const sb = await ej(SITE + slug + '/scoreboard');
   const L = sb?.leagues?.[0] || {};
-  const dates = (L.calendar || []).map(d => typeof d === 'string' ? d : d?.startDate || d?.value).filter(Boolean).map(d => d.slice(0, 10));
-  return { name: L.name, season: L.season, dates: [...new Set(dates)], today: sb?.events || [] };
+  // calendario «day» (campionati): solo i giorni con partite; «list» (coppe e Champions): fasi lunghe mesi, si interroga ogni giorno
+  const byDay = L.calendarType === 'day';
+  const dates = byDay ? (L.calendar || []).filter(d => typeof d === 'string').map(d => d.slice(0, 10)) : null;
+  return { name: L.name, season: L.season, dates: dates && [...new Set(dates)], today: sb?.events || [] };
 }
 async function events(slug, from, to) {
   const cal = await calendar(slug);
-  const days = cal.dates.filter(d => { const t = Date.parse(d + 'T12:00:00Z') / 1000; return t >= from - day && t <= to + day; });
+  const days = cal.dates ? cal.dates.filter(d => { const t = Date.parse(d + 'T12:00:00Z') / 1000; return t >= from - day && t <= to + day; })
+    : Array.from({ length: Math.round((to - from) / day) + 1 }, (_, i) => new Date((from + i * day) * 1000).toISOString().slice(0, 10));
   const lists = await pool(days, 4, d => ej(SITE + slug + '/scoreboard?dates=' + d.replace(/-/g, '')).then(j => j?.events || []).catch(() => []));
   const seen = new Map(); for (const e of [...lists.flat(), ...cal.today]) seen.set(e.id, e);
   return [...seen.values()].filter(e => { const t = Date.parse(e.date) / 1000; return t >= from && t <= to; });
