@@ -63,10 +63,12 @@ jobs:
         run: node cloud/giornata.mjs
         env:
           ODDSPAPI_KEY: ${{ secrets.ODDSPAPI_KEY }}
+          ESPN_REGISTRA: ${{ github.workspace }}/cattura
       - name: Sezione EXTRA (big match esteri e coppe nazionali)
         run: node cloud/extra.mjs
         continue-on-error: true
         env:
+          ESPN_REGISTRA: ${{ github.workspace }}/cattura
           EXTRA_FORZA: ${{ github.event_name == 'workflow_dispatch' && (inputs.prova || inputs.extra) && '1' || '' }}
       - name: Sezione ANGOLI (almeno 14 angoli nella partita)
         run: node cloud/angoli.mjs
@@ -98,6 +100,13 @@ jobs:
           cd bot/webapp
           python3 build_vercel.py
           cp vercel/sito/index.html ../../index.html
+      - name: CATTURA ESPN (temporaneo)
+        if: always() && github.event_name == 'workflow_dispatch' && inputs.prova
+        run: |
+          mkdir -p /tmp/c && cp -r cattura /tmp/c/ 2>/dev/null || true
+          cp bot/webapp/data.json bot/webapp/lineups.txt /tmp/c/ 2>/dev/null || true
+          cd /tmp/c && git init -q && git checkout -q -b cattura-espn && git add -A && git -c user.name=bot -c user.email=bot@x commit -qm cattura
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" cattura-espn
       - name: Salva la prova
         if: github.event_name == 'workflow_dispatch' && inputs.prova
         uses: actions/upload-artifact@v4

@@ -180,7 +180,9 @@ async function syncRound(round, archived) {
   const day = finishedAll ? current + 1 : current;
   const known = new Set(round.matches.map(m => m.id));
   const fixtures = list.filter(m => Number(m.round) === day && !m.status?.cancelled);
-  const todo = fixtures.filter(m => !known.has(+m.id) && Date.parse(m.status.utcTime) / 1000 > now);
+  // 2/12: la stessa partita può arrivare con l'id FotMob o con quello ESPN (ripiego): si riconosce anche da orario e squadre
+  const twin = m => round.matches.some(x => Math.abs(x.ko - Date.parse(m.status.utcTime) / 1000) < 3 * hour && norm(x.h) === norm(m.home.name) && norm(x.a) === norm(m.away.name));
+  const todo = fixtures.filter(m => !known.has(+m.id) && !twin(m) && Date.parse(m.status.utcTime) / 1000 > now);
   if (!todo.length) return;
   let need = Math.ceil(size / 2);
   if (finishedAll) {
