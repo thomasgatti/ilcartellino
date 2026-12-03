@@ -131,6 +131,10 @@ for (const [cid, [cname, country]] of Object.entries(COMPS)) {
 const CID = Object.fromEntries(Object.entries(COMPS).map(([cid, [cname, country]]) => [cname, [+cid, country]]));
 for (const m of ex.matches.filter(m => RIFAI.has(m.id) && CID[m.comp]))
   cand.push({ id: m.id, comp: m.comp, cid: CID[m.comp][0], country: CID[m.comp][1], ko: m.ko, h: m.h, a: m.a, hid: m.hid, aid: m.aid, derby: !!m.derby, chosen: true, rifai: true, hc: m.hc, ac: m.ac, score: -99 });
+for (const r of ex.storico.filter(r => RIFAI.has(r.id) && CID[r.comp] && !ex.matches.some(m => m.id === r.id))) {
+  const T = (await get('/api/data/matchDetails?matchId=' + r.id))?.header?.teams; if (T?.length !== 2) { console.log('EXTRA: nessuna scheda per', r.h, r.a); continue; }
+  cand.push({ id: r.id, comp: r.comp, cid: CID[r.comp][0], country: CID[r.comp][1], ko: r.ko, h: r.h, a: r.a, hid: T[0].id, aid: T[1].id, derby: false, chosen: true, rifai: true, storico: true, score: -99 });
+}
 cand.sort((a, b) => b.chosen - a.chosen || a.score - b.score);
 const picked = [...cand.filter(c => c.chosen), ...cand.filter(c => !c.chosen).slice(0, MAX_AUTO)].sort((a, b) => a.ko - b.ko);
 console.log('EXTRA partite:', picked.map(c => `${c.h}-${c.a} (${c.comp})`).join(', ') || 'nessuna');
@@ -229,6 +233,15 @@ for (const [country, list] of Object.entries(byCountry)) {
     const r1 = (oj?.odds?.oddsTabMarkets || []).flatMap(x => x.markets || []).find(x => x.headerTranslationKey === 'who_will_win');
     if (r1?.selections?.length === 3) { const q = r1.selections.map(x => 1 / +x.oddsDecimal), t = q.reduce((a, b) => a + b, 0); odds = `${Math.round(q[0] / t * 100)}/${Math.round(q[2] / t * 100)}`; }
     const lgAvg = ms.slice(-380).reduce((a, m) => a + (m.cards || []).length, 0) / Math.max(1, ms.slice(-380).length);
+    // partita già archiviata: si aggiorna solo il tris nello storico (titolari ufficiali), segnato come ricalcolato dopo il via
+    if (c.storico) {
+      const r = ex.storico.find(x => x.id === c.id);
+      if (r && uff && tris.length === 3) { r.tris_prima = r.tris_prima || r.tris; r.tris = tris; r.rifatto = 1;
+        r.lati = Object.fromEntries(Object.entries(pl.reduce((o, x) => ((o[x[0]] ||= new Set()).add(x[1]), o), {})).map(([n, v]) => [n, [...v]]));
+        console.log('EXTRA ricalcolata sulle ufficiali (storico)', c.h, c.a, tris.map(t => t.n).join(', '), '— prima:', r.tris_prima.map(t => t.n).join(', ')); }
+      else console.log('EXTRA: ricalcolo non riuscito per', c.h, c.a, 'formazione', lt);
+      continue;
+    }
     out.push({ id: c.id, comp: c.comp, ko: c.ko, h: c.h, a: c.a, hid: c.hid, aid: c.aid, hc: c.hc || old?.hc || null, ac: c.ac || old?.ac || null, derby: c.derby ? 1 : 0, scelta: c.chosen ? 1 : 0, lt, uff, ref, odds, lgAvg,
       tags: Object.keys(tags).length ? tags : old?.tags || {}, tris: tris.length ? tris : old?.tris || [], ...(c.rifai && uff ? { rifatto: 1 } : old?.rifatto ? { rifatto: 1 } : {}), pl: pl.length ? pl.slice(0, 22) : old?.pl || [], corners: cornerOut(cm && cm(c.hid, c.aid)) || old?.corners || null });
   }
