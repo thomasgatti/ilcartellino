@@ -1020,7 +1020,7 @@ function appTrisAtKickoff(m) {
     recorded = {trio:archived.tris_app, p3:archived.p3_app, uff:same ? saved.uff : undefined};
   }
   // EXTRA senza tris registrato (ufficiali mai arrivate al bot): il tris proposto dal bot, così com'era
-  if (!recorded && m.comp === 'extra' && m.tris?.length === 3) recorded = { trio: m.tris.map(t => ({ n: t.n, p: t.p, s: t.s })), p3: m.tris.reduce((a, t) => a * (t.p || 0), 1), uff: !!m.uff };
+  if (!recorded && m.comp === 'extra' && m.tris?.length === 3) recorded = { trio: m.tris.map(t => ({ n: t.n, p: t.p, s: t.s })), p3: m.tris.reduce((a, t) => a * (t.p || 0), 1), uff: !!m.uff, rifatto: !!m.rifatto };
   if (recorded && m.uff && recorded.trio.some(t => !m.pl.some(p => p[0] === t.n && (p[6] ?? 100) === 100))) {
     return { ...pick(m, '21', 0, true, true), uff:true, late:true };
   }
@@ -1035,7 +1035,7 @@ function probNote(m) {
 }
 function statusPill(m) {
   const now = Date.now() / 1000, recorded = appTrisAtKickoff(m);
-  const label = appTrisWaiting(m) ? trisWaitingNote : recorded?.late ? '' : recorded ? recorded.uff == null ? 'Tris registrato al calcio d’inizio' : `Tris registrato sulle formazioni ${recorded.uff ? 'ufficiali' : 'previste'}`
+  const label = appTrisWaiting(m) ? trisWaitingNote : recorded?.late ? '' : recorded?.rifatto ? 'Tris ricalcolato sulle formazioni ufficiali dopo il via' : recorded ? recorded.uff == null ? 'Tris registrato al calcio d’inizio' : `Tris registrato sulle formazioni ${recorded.uff ? 'ufficiali' : 'previste'}`
     : `Tris calcolato sulle formazioni ${m.uff ? 'ufficiali' : m.src === 'provv' ? 'provvisorie' : 'probabili'}`;
   const base = label ? `<span class="basis">${label}</span>` : '';
   if (m.live?.fin || (!m.live && now > m.ko + 115 * 60)) return '<span class="pill done">Finita</span>' + base;

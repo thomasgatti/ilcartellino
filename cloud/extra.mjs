@@ -37,10 +37,10 @@ const get = async u => { for (let k = 0; k < 4; k++) { try { const r = await fet
 const short = n => { const w = String(n || '').trim().split(/\s+/); return w.length > 1 ? w[0][0] + '. ' + w.slice(1).join(' ') : w[0]; };
 
 // --- quando ricalcolare: ogni 3 ore, oppure se una partita inizia entro 2 ore senza formazioni ufficiali, oppure se c'è un esito da archiviare
-const due = ex.matches.some(m => (m.ko > now && m.ko - now < 2 * hour && !m.uff) || now > m.ko + 2.5 * hour);
+const due = ex.matches.some(m => (m.ko > now && m.ko - now < 2 * hour && !m.uff) || now > m.ko + 2.5 * hour) || !!process.env.EXTRA_RIFAI;
 if (!FORCE && now - (ex.updated || 0) < 3 * hour && !due) { console.log('EXTRA: niente da fare'); process.exit(0); }
 
-loadLib(['fotmob_scrape.js', 'fm_model.js']);
+loadLib(['fotmob_scrape.js', 'fm_model.js', 'field_lineups.js']);
 const loadGz = f => JSON.parse(zlib.gunzipSync(fs.readFileSync(f)));
 const archive = (dir, lg) => fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => f.startsWith(lg + '_') && f.endsWith('.json.gz')).flatMap(f => Object.values(loadGz(path.join(dir, f)))) : [];
 
@@ -62,14 +62,17 @@ function esito(m, j) {
     subs[out] = inn; subsLato[e.isHome ? 'h' : 'a'][out] = inn;
   }
   const corners = (j.content?.stats?.Periods?.All?.stats || []).flatMap(g => g.stats || []).find(s => s.key === 'corners')?.stats;
-  return { id: m.id, comp: m.comp, h: m.h, a: m.a, hc: m.hc, ac: m.ac, ko: m.ko, finale: `${H[0].score}-${H[1].score}`, tris: m.tris,
+  return { id: m.id, comp: m.comp, h: m.h, a: m.a, hc: m.hc, ac: m.ac, ko: m.ko, finale: `${H[0].score}-${H[1].score}`, tris: m.tris, ...(m.rifatto ? { rifatto: 1 } : {}),
     angoli_prev: m.corners ? [m.corners.h.mu, m.corners.a.mu] : m.angoli_prev ?? null,
     lati: m.pl ? Object.fromEntries(Object.entries(m.pl.reduce((o, r) => ((o[r[0]] ||= new Set()).add(r[1]), o), {})).map(([n, v]) => [n, [...v]])) : m.lati,
     ammoniti: cards, sostituzioni: subs, sost_lato: subsLato, angoli: Array.isArray(corners) && corners.every(Number.isFinite) ? corners : null };
 }
+// 3/12: EXTRA_RIFAI=id,id ricalcola partite già iniziate o finite sulle formazioni ufficiali (titolari veri), come se il ricalcolo
+// fosse arrivato prima del via (2/12 il ripiego ESPN è andato online dopo il fischio d'inizio). In questo giro non si archiviano.
+const RIFAI = new Set(String(process.env.EXTRA_RIFAI || '').split(/[ ,]+/).filter(Boolean).map(Number));
 const appena = new Set();   // archiviate in questo giro: la rilettura parte dal giro dopo
 for (const m of [...ex.matches]) {
-  if (now < m.ko + 2.5 * hour) continue;
+  if (now < m.ko + 2.5 * hour || RIFAI.has(m.id)) continue;
   try {
     const j = await get('/api/data/matchDetails?matchId=' + m.id), st = j?.header?.status;
     if (!j) { console.log('EXTRA: nessuna risposta per', m.h, m.a, '(riprovo)'); continue; }
@@ -125,6 +128,9 @@ for (const [cid, [cname, country]] of Object.entries(COMPS)) {
     if (chosen || derby || (rh <= TOP && ra <= TOP)) cand.push({ id: +f.id, comp: cname, cid: +cid, country, ko, h: f.home.name, a: f.away.name, hid: f.home.id, aid: f.away.id, derby, chosen, score: rh + ra - (derby ? 6 : 0) });
   }
 }
+const CID = Object.fromEntries(Object.entries(COMPS).map(([cid, [cname, country]]) => [cname, [+cid, country]]));
+for (const m of ex.matches.filter(m => RIFAI.has(m.id) && CID[m.comp]))
+  cand.push({ id: m.id, comp: m.comp, cid: CID[m.comp][0], country: CID[m.comp][1], ko: m.ko, h: m.h, a: m.a, hid: m.hid, aid: m.aid, derby: !!m.derby, chosen: true, rifai: true, hc: m.hc, ac: m.ac, score: -99 });
 cand.sort((a, b) => b.chosen - a.chosen || a.score - b.score);
 const picked = [...cand.filter(c => c.chosen), ...cand.filter(c => !c.chosen).slice(0, MAX_AUTO)].sort((a, b) => a.ko - b.ko);
 console.log('EXTRA partite:', picked.map(c => `${c.h}-${c.a} (${c.comp})`).join(', ') || 'nessuna');
@@ -169,6 +175,8 @@ const cornerOut = c => {
 };
 
 // --- 4. previsioni
+const CAMPO = path.join(path.dirname(DATA), 'lineups_extra.txt');
+const campo = new Map(fs.existsSync(CAMPO) ? fs.readFileSync(CAMPO, 'utf8').split(/\r?\n/).filter(Boolean).map(l => [+l.split('|')[0], l]) : []);
 const byCountry = {}; for (const c of picked) (byCountry[c.country] ||= []).push(c);
 const out = [];
 for (const [country, list] of Object.entries(byCountry)) {
@@ -212,6 +220,8 @@ for (const [country, list] of Object.entries(byCountry)) {
       tris = (prod(A) >= prod(B) ? A : B).map(p => ({ n: p[0], s: p[1], p: p[2], r: p[3], num: p[4] }));
     }
     if (!pl.length) lt = null;           // FotMob segna 'standard' anche quando non ci sono ancora titolari
+    // 3/12: formazione in campo anche per gli EXTRA (lineups_extra.txt → m.lu in build.py), come per Serie A e Champions
+    if (pl.length) try { const line = globalThis.fieldExport(await globalThis.fieldLineups([c.id])); if (line) campo.set(c.id, line); } catch {}
     const uff = lt === 'standard' ? 1 : 0;
     // 1X2 dalle quote FotMob (bet365, senza margine), come per Serie A e Champions
     let odds = old?.odds || null;
@@ -220,7 +230,7 @@ for (const [country, list] of Object.entries(byCountry)) {
     if (r1?.selections?.length === 3) { const q = r1.selections.map(x => 1 / +x.oddsDecimal), t = q.reduce((a, b) => a + b, 0); odds = `${Math.round(q[0] / t * 100)}/${Math.round(q[2] / t * 100)}`; }
     const lgAvg = ms.slice(-380).reduce((a, m) => a + (m.cards || []).length, 0) / Math.max(1, ms.slice(-380).length);
     out.push({ id: c.id, comp: c.comp, ko: c.ko, h: c.h, a: c.a, hid: c.hid, aid: c.aid, hc: c.hc || old?.hc || null, ac: c.ac || old?.ac || null, derby: c.derby ? 1 : 0, scelta: c.chosen ? 1 : 0, lt, uff, ref, odds, lgAvg,
-      tags: Object.keys(tags).length ? tags : old?.tags || {}, tris: tris.length ? tris : old?.tris || [], pl: pl.length ? pl.slice(0, 22) : old?.pl || [], corners: cornerOut(cm && cm(c.hid, c.aid)) || old?.corners || null });
+      tags: Object.keys(tags).length ? tags : old?.tags || {}, tris: tris.length ? tris : old?.tris || [], ...(c.rifai && uff ? { rifatto: 1 } : old?.rifatto ? { rifatto: 1 } : {}), pl: pl.length ? pl.slice(0, 22) : old?.pl || [], corners: cornerOut(cm && cm(c.hid, c.aid)) || old?.corners || null });
   }
 }
 // linea cartellini stimata (come in giornata.mjs): media cartellini del campionato × √(somma probabilità titolari / media delle partite EXTRA)
@@ -253,4 +263,6 @@ if (nessunCalendario) console.log('::warning title=EXTRA senza calendari::nessun
 ex.matches = out.sort((a, b) => a.ko - b.ko);
 if (!nessunCalendario) ex.updated = Math.round(now);   // senza calendari non conta come aggiornamento: il giro dopo riprova
 fs.writeFileSync(DATA, JSON.stringify(data));
+const vivi = new Set(ex.matches.map(m => m.id));
+fs.writeFileSync(CAMPO, [...campo].filter(([id]) => vivi.has(id)).map(([, l]) => l).join('\n') + '\n');
 console.log('EXTRA aggiornata:', ex.matches.length, 'partite,', ex.storico.length, 'nello storico');
