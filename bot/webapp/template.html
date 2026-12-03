@@ -1006,7 +1006,8 @@ function combos(m, mode, raw = false, subRule = state.subRule) {
 // il 16% più spesso del prodotto delle probabilità, quelli tutti della stessa squadra solo il 4% (coppie di avversari +8%, compagni +2%, stesso reparto nessuna penalità)
 const jointK = t => (new Set(t.map(x => x.side)).size > 1 ? 1.16 : 1.04);
 function pick(m, mode, idx = 0, raw = false, subRule = state.subRule) { const c = combos(m, mode, raw, subRule); if (!c.length) return { trio: [], p3: null, rank: 0, n: 0 }; return { ...c[Math.min(idx, c.length - 1)], rank: Math.min(idx, c.length - 1) + 1, n: c.length }; }
-const appTrisWaiting = m => m?.espnXI && !m.uff;
+// 3/12: dopo il calcio d'inizio il ricalcolo sulle ufficiali non arriva più: si mostra il tris proposto, non l'avviso
+const appTrisWaiting = m => m?.espnXI && !m.uff && !m.live && Date.now() / 1000 < m.ko;
 const trisWaitingNote = 'In attesa del ricalcolo sulle formazioni ufficiali';
 function appTrisAtKickoff(m) {
   if (!m.live && Date.now() / 1000 < m.ko) return null;
@@ -1018,6 +1019,8 @@ function appTrisAtKickoff(m) {
     const same = saved?.trio?.length === 3 && archived.tris_app.every(t => saved.trio.some(s => s.n === t.n));
     recorded = {trio:archived.tris_app, p3:archived.p3_app, uff:same ? saved.uff : undefined};
   }
+  // EXTRA senza tris registrato (ufficiali mai arrivate al bot): il tris proposto dal bot, così com'era
+  if (!recorded && m.comp === 'extra' && m.tris?.length === 3) recorded = { trio: m.tris.map(t => ({ n: t.n, p: t.p, s: t.s })), p3: m.tris.reduce((a, t) => a * (t.p || 0), 1), uff: !!m.uff };
   if (recorded && m.uff && recorded.trio.some(t => !m.pl.some(p => p[0] === t.n && (p[6] ?? 100) === 100))) {
     return { ...pick(m, '21', 0, true, true), uff:true, late:true };
   }
