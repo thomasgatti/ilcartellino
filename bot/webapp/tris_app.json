@@ -2301,23 +2301,23 @@
   "id": 401874984,
   "ko": 1796413500,
   "partita": "Bologna - Roma",
-  "uff": false,
-  "p3": 0.011710391816652883,
+  "uff": true,
+  "p3": 0.025116133928287238,
   "trio": [
    {
-    "n": "B. Cristante",
-    "p": 0.2207,
+    "n": "L. Balerdi",
+    "p": 0.329,
+    "team": "Roma"
+   },
+   {
+    "n": "G. Mancini",
+    "p": 0.2829,
     "team": "Roma"
    },
    {
     "n": "T. Pobega",
-    "p": 0.2197,
+    "p": 0.2326,
     "team": "Bologna"
-   },
-   {
-    "n": "M. Hermoso",
-    "p": 0.2082,
-    "team": "Roma"
    }
   ]
  },
