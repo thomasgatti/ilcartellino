@@ -26,6 +26,13 @@ const DERBY = [['Real Madrid', 'Barcelona'], ['Real Madrid', 'Atlético Madrid']
   ['Paris Saint-Germain', 'Marseille'], ['Lyon', 'Saint-Étienne'], ['Nice', 'Monaco'], ['Lens', 'Lille'],
   ['Inter', 'AC Milan'], ['Juventus', 'Torino'], ['Roma', 'Lazio'], ['Inter', 'Juventus'], ['Genoa', 'Sampdoria'], ['Napoli', 'Roma']];
 const TOP = 7, MAX_AUTO = 8, AHEAD = 14 * day;
+// Big Six: tutti gli scontri diretti inglesi (campionato e coppe) hanno un posto garantito.
+// Non sono automaticamente derby: il flag derby mantiene il significato precedente.
+const BIG_SIX = new Set([9825, 8455, 8650, 8456, 10260, 8586]);
+const BIG_SIX_NAMES = new Set(['arsenal', 'chelsea', 'liverpool', 'manchester city', 'manchester united', 'tottenham hotspur', 'tottenham', 'man city', 'man united', 'man utd', 'spurs']);
+const bigSixTeam = t => BIG_SIX.has(+t?.id) || BIG_SIX_NAMES.has(String(t?.name || '').toLowerCase().trim().replace(/\s+fc$/, ''));
+const isBigSix = (country, h, a) => country === 'ENG' && bigSixTeam(h) && bigSixTeam(a);
+const SELECTION_VERSION = 2;
 
 const read = f => JSON.parse(fs.readFileSync(f, 'utf8'));
 const data = read(DATA);
@@ -38,7 +45,7 @@ const short = n => { const w = String(n || '').trim().split(/\s+/); return w.len
 
 // --- quando ricalcolare: ogni 3 ore, oppure se una partita inizia entro 2 ore senza formazioni ufficiali, oppure se c'è un esito da archiviare
 const due = ex.matches.some(m => (m.ko > now && m.ko - now < 2 * hour && !m.uff) || now > m.ko + 2.5 * hour) || !!process.env.EXTRA_RIFAI;
-if (!FORCE && now - (ex.updated || 0) < 3 * hour && !due) { console.log('EXTRA: niente da fare'); process.exit(0); }
+if (!FORCE && ex.selectionVersion === SELECTION_VERSION && now - (ex.updated || 0) < 3 * hour && !due) { console.log('EXTRA: niente da fare'); process.exit(0); }
 
 loadLib(['fotmob_scrape.js', 'fm_model.js', 'field_lineups.js']);
 const loadGz = f => JSON.parse(zlib.gunzipSync(fs.readFileSync(f)));
@@ -125,7 +132,8 @@ for (const [cid, [cname, country]] of Object.entries(COMPS)) {
     const rh = rank[f.home?.id] ?? 99, ra = rank[f.away?.id] ?? 99, derby = isDerby(f.home?.name, f.away?.name);
     const chosen = (cfg.aggiunte || []).includes(+f.id);
     if (!chosen && (cfg.escluse || []).includes(+f.id)) continue;
-    if (chosen || derby || (rh <= TOP && ra <= TOP)) cand.push({ id: +f.id, comp: cname, cid: +cid, country, ko, h: f.home.name, a: f.away.name, hid: f.home.id, aid: f.away.id, derby, chosen, score: rh + ra - (derby ? 6 : 0) });
+    const bigSix = isBigSix(country, f.home, f.away);
+    if (chosen || bigSix || derby || (rh <= TOP && ra <= TOP)) cand.push({ id: +f.id, comp: cname, cid: +cid, country, ko, h: f.home.name, a: f.away.name, hid: f.home.id, aid: f.away.id, derby, chosen, bigSix, score: rh + ra - (derby ? 6 : 0) });
   }
 }
 const CID = Object.fromEntries(Object.entries(COMPS).map(([cid, [cname, country]]) => [cname, [+cid, country]]));
@@ -136,7 +144,8 @@ for (const r of ex.storico.filter(r => RIFAI.has(r.id) && CID[r.comp] && !ex.mat
   cand.push({ id: r.id, comp: r.comp, cid: CID[r.comp][0], country: CID[r.comp][1], ko: r.ko, h: r.h, a: r.a, hid: T[0].id, aid: T[1].id, derby: false, chosen: true, rifai: true, storico: true, score: -99 });
 }
 cand.sort((a, b) => b.chosen - a.chosen || a.score - b.score);
-const picked = [...cand.filter(c => c.chosen), ...cand.filter(c => !c.chosen).slice(0, MAX_AUTO)].sort((a, b) => a.ko - b.ko);
+// Le scelte manuali e gli scontri Big Six non consumano gli otto posti ordinari.
+const picked = [...cand.filter(c => c.chosen || c.bigSix), ...cand.filter(c => !c.chosen && !c.bigSix).slice(0, MAX_AUTO)].sort((a, b) => a.ko - b.ko);
 console.log('EXTRA partite:', picked.map(c => `${c.h}-${c.a} (${c.comp})`).join(', ') || 'nessuna');
 
 // --- 3. modelli per paese
@@ -274,6 +283,7 @@ if (tenute.length) console.log('EXTRA tenute dal giro precedente:', tenute.join(
 const nessunCalendario = feedOk.size === 0;
 if (nessunCalendario) console.log('::warning title=EXTRA senza calendari::nessun calendario FotMob arrivato; partite tenute dal giro precedente');
 ex.matches = out.sort((a, b) => a.ko - b.ko);
+if (feedOk.has('Premier League')) ex.selectionVersion = SELECTION_VERSION;
 if (!nessunCalendario) ex.updated = Math.round(now);   // senza calendari non conta come aggiornamento: il giro dopo riprova
 fs.writeFileSync(DATA, JSON.stringify(data));
 const vivi = new Set(ex.matches.map(m => m.id));
