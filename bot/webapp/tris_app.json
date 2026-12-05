@@ -2326,22 +2326,22 @@
   "id": 401874975,
   "ko": 1796479200,
   "partita": "Monza - Como",
-  "uff": false,
-  "p3": 0.005867072744718476,
+  "uff": true,
+  "p3": 0.01581928343728,
   "trio": [
    {
-    "n": "E. Kouadio",
-    "p": 0.1982,
+    "n": "J. Ziólkowski",
+    "p": 0.3918,
     "team": "Monza"
    },
    {
-    "n": "L. Colombo",
-    "p": 0.1737,
+    "n": "L. Lucchesi",
+    "p": 0.2152,
     "team": "Monza"
    },
    {
     "n": "Y. Couto",
-    "p": 0.1469,
+    "p": 0.1618,
     "team": "Como"
    }
   ]
