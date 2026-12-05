@@ -2351,22 +2351,22 @@
   "id": 401875023,
   "ko": 1796490000,
   "partita": "Frosinone - Inter",
-  "uff": false,
-  "p3": 0.0027517675685948253,
+  "uff": true,
+  "p3": 0.006013419899549882,
   "trio": [
    {
-    "n": "I. Monterisi",
-    "p": 0.147,
+    "n": "G. Cittadini",
+    "p": 0.2049,
     "team": "Frosinone"
    },
    {
-    "n": "A. Oyono",
-    "p": 0.1362,
+    "n": "G. Bracaglia",
+    "p": 0.1799,
     "team": "Frosinone"
    },
    {
-    "n": "C. Augusto",
-    "p": 0.1185,
+    "n": "P. Sučić",
+    "p": 0.1407,
     "team": "Inter"
    }
   ]
