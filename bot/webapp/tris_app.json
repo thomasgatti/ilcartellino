@@ -2376,22 +2376,22 @@
   "id": 401874788,
   "ko": 1796499900,
   "partita": "Napoli - Lecce",
-  "uff": false,
-  "p3": 0.0032472352238436,
+  "uff": true,
+  "p3": 0.00590751537839039,
   "trio": [
    {
-    "n": "D. Veiga",
-    "p": 0.1843,
+    "n": "A. Dembélé",
+    "p": 0.225,
     "team": "Lecce"
    },
    {
-    "n": "Y. Maleh",
-    "p": 0.1746,
+    "n": "J. Siebert",
+    "p": 0.2005,
     "team": "Lecce"
    },
    {
-    "n": "F. Anguissa",
-    "p": 0.087,
+    "n": "C. Favasuli",
+    "p": 0.1129,
     "team": "Napoli"
    }
   ]
