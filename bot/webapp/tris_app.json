@@ -2426,23 +2426,23 @@
   "id": 401875029,
   "ko": 1796565600,
   "partita": "Lazio - Atalanta",
-  "uff": false,
-  "p3": 0.00545927718294018,
+  "uff": true,
+  "p3": 0.010080562817601585,
   "trio": [
    {
-    "n": "R. Floriani",
-    "p": 0.1728,
+    "n": "G. Scalvini",
+    "p": 0.2191,
+    "team": "Atalanta"
+   },
+   {
+    "n": "F. Kessié",
+    "p": 0.2135,
+    "team": "Atalanta"
+   },
+   {
+    "n": "A. Pedraza",
+    "p": 0.1858,
     "team": "Lazio"
-   },
-   {
-    "n": "D. Zappacosta",
-    "p": 0.1656,
-    "team": "Atalanta"
-   },
-   {
-    "n": "Éderson",
-    "p": 0.1645,
-    "team": "Atalanta"
    }
   ]
  },
