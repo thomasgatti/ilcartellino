@@ -2451,22 +2451,22 @@
   "id": 401875006,
   "ko": 1796576400,
   "partita": "Juventus - Udinese",
-  "uff": false,
-  "p3": 0.004547732196811521,
+  "uff": true,
+  "p3": 0.007177432701014057,
   "trio": [
    {
     "n": "N. Zaniolo",
-    "p": 0.1935,
+    "p": 0.2101,
     "team": "Udinese"
    },
    {
-    "n": "C. Kabasele",
-    "p": 0.1682,
+    "n": "J. Abankwah",
+    "p": 0.1897,
     "team": "Udinese"
    },
    {
-    "n": "G. Bremer",
-    "p": 0.1205,
+    "n": "F. Conceição",
+    "p": 0.1553,
     "team": "Juventus"
    }
   ]
