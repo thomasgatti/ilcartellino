@@ -2477,7 +2477,7 @@
   "ko": 1796586300,
   "partita": "Milan - Parma",
   "uff": true,
-  "p3": 0.012585876662964467,
+  "p3": 0.011453552586884363,
   "trio": [
    {
     "n": "D. Carlos",
@@ -2491,7 +2491,7 @@
    },
    {
     "n": "D. Moreira",
-    "p": 0.1704,
+    "p": 0.155,
     "team": "Milan"
    }
   ]
@@ -2502,21 +2502,21 @@
   "ko": 1796664600,
   "partita": "Venezia - Sassuolo",
   "uff": false,
-  "p3": 0.010463095153544582,
+  "p3": 0.01004977719640363,
   "trio": [
    {
-    "n": "M. Moreno",
-    "p": 0.2255,
+    "n": "K. Pérez",
+    "p": 0.2207,
     "team": "Venezia"
    },
    {
-    "n": "K. Pérez",
-    "p": 0.2235,
+    "n": "M. Moreno",
+    "p": 0.2205,
     "team": "Venezia"
    },
    {
     "n": "K. Thorstvedt",
-    "p": 0.179,
+    "p": 0.178,
     "team": "Sassuolo"
    }
   ]
@@ -2527,7 +2527,7 @@
   "ko": 1796672700,
   "partita": "Fiorentina - Cagliari",
   "uff": false,
-  "p3": 0.009008308162031646,
+  "p3": 0.008934799271887459,
   "trio": [
    {
     "n": "A. Deiola",
@@ -2536,12 +2536,12 @@
    },
    {
     "n": "Z. Pedro",
-    "p": 0.2166,
+    "p": 0.2176,
     "team": "Cagliari"
    },
    {
     "n": "J. Mário",
-    "p": 0.1517,
+    "p": 0.1498,
     "team": "Fiorentina"
    }
   ]
