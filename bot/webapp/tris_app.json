@@ -2476,22 +2476,22 @@
   "id": 401874995,
   "ko": 1796586300,
   "partita": "Milan - Parma",
-  "uff": false,
-  "p3": 0.005019396618042786,
+  "uff": true,
+  "p3": 0.012585876662964467,
   "trio": [
    {
+    "n": "D. Carlos",
+    "p": 0.2603,
+    "team": "Parma"
+   },
+   {
     "n": "M. Troilo",
-    "p": 0.2255,
+    "p": 0.2446,
     "team": "Parma"
    },
    {
-    "n": "E. Del Prato",
-    "p": 0.1519,
-    "team": "Parma"
-   },
-   {
-    "n": "K. De Winter",
-    "p": 0.1264,
+    "n": "D. Moreira",
+    "p": 0.1704,
     "team": "Milan"
    }
   ]
