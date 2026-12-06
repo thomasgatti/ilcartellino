@@ -2401,22 +2401,22 @@
   "id": 401875017,
   "ko": 1796556600,
   "partita": "Genoa - Torino",
-  "uff": false,
-  "p3": 0.008059119231644986,
+  "uff": true,
+  "p3": 0.01319528177184546,
   "trio": [
    {
-    "n": "P. Comuzzo",
-    "p": 0.199,
-    "team": "Torino"
-   },
-   {
     "n": "G. Gineitis",
-    "p": 0.1985,
+    "p": 0.248,
     "team": "Torino"
    },
    {
-    "n": "H. Traorè",
-    "p": 0.1759,
+    "n": "C. Casadei",
+    "p": 0.225,
+    "team": "Torino"
+   },
+   {
+    "n": "D. Sow",
+    "p": 0.2039,
     "team": "Genoa"
    }
   ]
