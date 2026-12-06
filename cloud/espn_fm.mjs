@@ -9,7 +9,7 @@
 //   Le partite già in pagina con id FotMob si ritrovano su ESPN per data e squadre (indizi letti da bot/webapp/data.json).
 // - ESPN non ha formazioni probabili: prima delle ufficiali si usa l'ultima formazione schierata dalla squadra nello stesso torneo
 //   (lineupType 'lastStarting11', «ultima formazione» sul sito). Le ufficiali ESPN escono circa un'ora prima del via.
-// - Niente arbitro (ESPN non lo dà), niente indisponibili. Disposizione in campo ricavata dal modulo e dai ruoli ESPN.
+// - Niente arbitro (ESPN non lo dà), niente indisponibili. Disposizione da formationPlace Opta e modulo; ripiego sui ruoli se gli slot non sono validi.
 // ESPN_REGISTRA=<cartella> salva ogni risposta ESPN; ESPN_RIPRODUCI=<cartella> le rilegge senza rete (prove in locale).
 import fs from 'node:fs'; import path from 'node:path'; import zlib from 'node:zlib'; import crypto from 'node:crypto';
 
@@ -141,7 +141,57 @@ function playerFm(teamId, a, used) {   // a: atleta ESPN → {id, name, pos (pos
 const DEPTH = a => !a ? 3 : a === 'G' ? 0 : /^CD/.test(a) ? 1 : /^(LB|RB|D)/.test(a) ? 1.1 : /WB/.test(a) ? 1.5 : /^DM/.test(a) ? 2 : /^CM|^M/.test(a) ? 3
   : /^(LM|RM)/.test(a) ? 3.2 : /^AM/.test(a) ? 4 : /^(LW|RW)/.test(a) ? 4.5 : /^(LF|RF|CF)/.test(a) ? 5 : /^(F|ST|S)$/.test(a) ? 5.5 : 3;
 const LAT = a => !a ? 1 : /^R|-R$/.test(a) ? 0 : /^L|-L$/.test(a) ? 2 : 1;
-function layout(formation, starters) {   // starters: [{abbr, place, ...}] → Map(oggetto → {x, y})
+// ESPN formationPlace = slot Opta, dipendente dal modulo, NON ordinamento numerico.
+ // Riferimento degli slot: mplsoccer (MIT), https://github.com/andrewRowlinson/mplsoccer/blob/master/mplsoccer/soccer/formations.py
+ // Righe qui dal lato destro al sinistro del giocatore; manteniamo la convenzione x piccola = destra.
+const OPTA_ROWS = {
+  '343': [[6,5,4],[2,7,8,3],[10,9,11]],
+  '352': [[6,5,4],[2,7,11,8,3],[10,9]],
+  '424': [[2,5,6,3],[4,8],[7,9,10,11]],
+  '433': [[2,5,6,3],[7,4,8],[10,9,11]],
+  '442': [[2,5,6,3],[7,4,8,11],[10,9]],
+  '451': [[2,5,6,3],[7,4,10,8,11],[9]],
+  '532': [[2,6,5,4,3],[7,8,11],[10,9]],
+  '541': [[2,6,5,4,3],[7,8,10,11],[9]],
+  '3142': [[5,4,6],[8],[2,7,11,3],[9,10]],
+  '3241': [[6,5,4],[2,3],[10,7,8,11],[9]],
+  '3331': [[6,5,4],[2,8,3],[10,7,11],[9]],
+  '3412': [[6,5,4],[2,7,8,3],[9],[10,11]],
+  '3421': [[6,5,4],[2,7,8,3],[10,11],[9]],
+  '3511': [[5,6,4],[2,7,11,8,3],[10],[9]],
+  '4132': [[2,5,6,3],[4],[7,8,11],[9,10]],
+  '4141': [[2,5,6,3],[4],[7,8,10,11],[9]],
+  '4222': [[2,5,6,3],[4,8],[7,11],[10,9]],
+  '4231': [[2,5,6,3],[8,4],[7,10,11],[9]],
+  '4312': [[2,5,6,3],[7,4,11],[8],[9,10]],
+  '4321': [[2,5,6,3],[8,4,7],[10,11],[9]],
+  '4411': [[2,5,6,3],[7,4,8,11],[10],[9]],
+  '31312': [[6,5,4],[7],[2,8,3],[9],[10,11]],
+  '41212': [[2,5,6,3],[4],[7,11],[8],[10,9]],
+};
+function optaLayout(formation, starters) {
+  const shape = String(formation || '').replace(/-/g, '');
+  const lines = OPTA_ROWS[shape];
+  if (!lines || starters.length !== 11) return null;
+  const bySlot = new Map(starters.map(p => [p.place, p]));
+  if (bySlot.size !== 11 || ![1, ...lines.flat()].every(n => bySlot.has(n))) return null;
+  const keeper = bySlot.get(1);
+  // Se ESPN manda slot incoerenti con il portiere, non fingiamo di averli decodificati.
+  if (starters.some(p => p.abbr === 'G') && keeper.abbr !== 'G') return null;
+  const out = new Map([[keeper, { x: .5, y: .1 }]]);
+  lines.forEach((row, i) => row.forEach((slot, j) => out.set(bySlot.get(slot), {
+    x: +((j + .5) / row.length).toFixed(3),
+    y: +(lines.length > 1 ? .29 + .58 * i / (lines.length - 1) : .5).toFixed(3),
+  })));
+  return out;
+}
+function layout(formation, starters) {
+  const exact = optaLayout(formation, starters);
+  if (exact) return exact;
+  log('formazione senza slot Opta validi o modulo non mappato:', formation, '— disposizione approssimativa');
+  return approximateLayout(formation, starters);
+}
+function approximateLayout(formation, starters) {   // fallback storico solo per slot mancanti o non validi
   const out = new Map(), gk = starters.find(p => p.abbr === 'G') || starters.slice().sort((a, b) => a.place - b.place)[0];
   out.set(gk, { x: .5, y: .1 });
   const field = starters.filter(p => p !== gk).sort((a, b) => DEPTH(a.abbr) - DEPTH(b.abbr) || LAT(a.abbr) - LAT(b.abbr) || a.place - b.place);
