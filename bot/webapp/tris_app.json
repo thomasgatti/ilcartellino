@@ -2501,22 +2501,22 @@
   "id": 401875011,
   "ko": 1796664600,
   "partita": "Venezia - Sassuolo",
-  "uff": false,
-  "p3": 0.01004977719640363,
+  "uff": true,
+  "p3": 0.014898557227581788,
   "trio": [
    {
     "n": "K. Pérez",
-    "p": 0.2207,
+    "p": 0.2461,
     "team": "Venezia"
    },
    {
     "n": "M. Moreno",
-    "p": 0.2205,
+    "p": 0.2456,
     "team": "Venezia"
    },
    {
     "n": "K. Thorstvedt",
-    "p": 0.178,
+    "p": 0.2125,
     "team": "Sassuolo"
    }
   ]
