@@ -2526,23 +2526,23 @@
   "id": 401875107,
   "ko": 1796672700,
   "partita": "Fiorentina - Cagliari",
-  "uff": false,
-  "p3": 0.008934799271887459,
+  "uff": true,
+  "p3": 0.022305966116226768,
   "trio": [
    {
     "n": "A. Deiola",
-    "p": 0.2363,
+    "p": 0.3045,
     "team": "Cagliari"
    },
    {
-    "n": "Z. Pedro",
-    "p": 0.2176,
-    "team": "Cagliari"
-   },
-   {
-    "n": "J. Mário",
-    "p": 0.1498,
+    "n": "C. Inao Oulaï",
+    "p": 0.2547,
     "team": "Fiorentina"
+   },
+   {
+    "n": "J. Fazzini",
+    "p": 0.248,
+    "team": "Cagliari"
    }
   ]
  },
