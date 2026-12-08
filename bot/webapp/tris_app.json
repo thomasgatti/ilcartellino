@@ -2602,22 +2602,22 @@
   "ko": 1796760000,
   "partita": "AEK Athens - Galatasaray",
   "uff": true,
-  "p3": 0.020507367434132333,
+  "p3": 0.018069613589720597,
   "trio": [
    {
-    "n": "D. Sánchez",
-    "p": 0.2753,
-    "team": "Galatasaray"
-   },
-   {
     "n": "M. Lemina",
-    "p": 0.2751,
+    "p": 0.2636,
     "team": "Galatasaray"
    },
    {
     "n": "M. Gaćinović",
-    "p": 0.2334,
+    "p": 0.2467,
     "team": "AEK Athens"
+   },
+   {
+    "n": "L. Torreira",
+    "p": 0.2395,
+    "team": "Galatasaray"
    }
   ]
  },
@@ -2627,21 +2627,21 @@
   "ko": 1796760000,
   "partita": "Roma - Sporting CP",
   "uff": true,
-  "p3": 0.01789293514278798,
+  "p3": 0.019633547861265047,
   "trio": [
    {
-    "n": "E. Felicíssimo",
-    "p": 0.2734,
-    "team": "Sporting CP"
-   },
-   {
     "n": "M. Araújo",
-    "p": 0.2478,
+    "p": 0.2899,
     "team": "Sporting CP"
    },
    {
-    "n": "L. Balerdi",
-    "p": 0.2276,
+    "n": "S. Andersen",
+    "p": 0.2607,
+    "team": "Sporting CP"
+   },
+   {
+    "n": "M. Koné",
+    "p": 0.2239,
     "team": "Roma"
    }
   ]
@@ -2726,23 +2726,23 @@
   "id": 401915371,
   "ko": 1796760000,
   "partita": "Manchester United - RB Leipzig",
-  "uff": false,
-  "p3": 0.01945458333085019,
+  "uff": true,
+  "p3": 0.02394133092579543,
   "trio": [
    {
-    "n": "B. Henrichs",
-    "p": 0.2734,
+    "n": "C. Baumgartner",
+    "p": 0.2906,
     "team": "RB Leipzig"
    },
    {
     "n": "L. Shaw",
-    "p": 0.2666,
+    "p": 0.2782,
     "team": "Manchester United"
    },
    {
-    "n": "H. Maguire",
-    "p": 0.2301,
-    "team": "Manchester United"
+    "n": "E. Banzuzi",
+    "p": 0.2552,
+    "team": "RB Leipzig"
    }
   ]
  },
