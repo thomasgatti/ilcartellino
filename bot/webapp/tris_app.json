@@ -2601,22 +2601,22 @@
   "id": 401915289,
   "ko": 1796760000,
   "partita": "AEK Athens - Galatasaray",
-  "uff": false,
-  "p3": 0.013013530874168953,
+  "uff": true,
+  "p3": 0.020507367434132333,
   "trio": [
    {
     "n": "D. Sánchez",
-    "p": 0.2515,
+    "p": 0.2753,
     "team": "Galatasaray"
    },
    {
-    "n": "L. Torreira",
-    "p": 0.2246,
+    "n": "M. Lemina",
+    "p": 0.2751,
     "team": "Galatasaray"
    },
    {
-    "n": "L. Majer",
-    "p": 0.1986,
+    "n": "M. Gaćinović",
+    "p": 0.2334,
     "team": "AEK Athens"
    }
   ]
@@ -2626,23 +2626,23 @@
   "id": 401915288,
   "ko": 1796760000,
   "partita": "Roma - Sporting CP",
-  "uff": false,
-  "p3": 0.017291629500118068,
+  "uff": true,
+  "p3": 0.01789293514278798,
   "trio": [
    {
+    "n": "E. Felicíssimo",
+    "p": 0.2734,
+    "team": "Sporting CP"
+   },
+   {
     "n": "M. Araújo",
-    "p": 0.2694,
+    "p": 0.2478,
     "team": "Sporting CP"
    },
    {
-    "n": "M. de Roon",
-    "p": 0.243,
+    "n": "L. Balerdi",
+    "p": 0.2276,
     "team": "Roma"
-   },
-   {
-    "n": "J. Simões",
-    "p": 0.2278,
-    "team": "Sporting CP"
    }
   ]
  },
@@ -2651,22 +2651,22 @@
   "id": 401915286,
   "ko": 1796760000,
   "partita": "Aston Villa - Paris Saint-Germain",
-  "uff": false,
-  "p3": 0.010318783048010998,
+  "uff": true,
+  "p3": 0.006050550239767286,
   "trio": [
    {
-    "n": "M. Cash",
-    "p": 0.2287,
+    "n": "B. Kamara",
+    "p": 0.197,
     "team": "Aston Villa"
    },
    {
-    "n": "J. Gomes",
-    "p": 0.2186,
+    "n": "L. Goretzka",
+    "p": 0.1754,
     "team": "Aston Villa"
    },
    {
-    "n": "N. Mendes",
-    "p": 0.178,
+    "n": "A. Hakimi",
+    "p": 0.1509,
     "team": "Paris Saint-Germain"
    }
   ]
@@ -2676,23 +2676,23 @@
   "id": 401915285,
   "ko": 1796760000,
   "partita": "Barcelona - Manchester City",
-  "uff": false,
-  "p3": 0.0215540253125403,
+  "uff": true,
+  "p3": 0.013843687233008679,
   "trio": [
    {
-    "n": "Gavi",
-    "p": 0.2791,
-    "team": "Barcelona"
+    "n": "A. Bouaddi",
+    "p": 0.2429,
+    "team": "Manchester City"
    },
    {
     "n": "E. Anderson",
-    "p": 0.2765,
+    "p": 0.2355,
     "team": "Manchester City"
    },
    {
-    "n": "E. Fernández",
-    "p": 0.2407,
-    "team": "Manchester City"
+    "n": "F. López",
+    "p": 0.2086,
+    "team": "Barcelona"
    }
   ]
  },
@@ -2701,22 +2701,22 @@
   "id": 401915284,
   "ko": 1796760000,
   "partita": "Bayern München - Slavia Prague",
-  "uff": false,
-  "p3": 0.006721684380641379,
+  "uff": true,
+  "p3": 0.00697429832890599,
   "trio": [
    {
-    "n": "A. N'Guessan",
-    "p": 0.1984,
-    "team": "Slavia Prague"
-   },
-   {
     "n": "W. Nowak",
-    "p": 0.1797,
+    "p": 0.2067,
     "team": "Slavia Prague"
    },
    {
-    "n": "S. Boey",
-    "p": 0.1625,
+    "n": "A. N'Guessan",
+    "p": 0.2053,
+    "team": "Slavia Prague"
+   },
+   {
+    "n": "D. Upamecano",
+    "p": 0.1416,
     "team": "Bayern München"
    }
   ]
@@ -2751,22 +2751,22 @@
   "id": 401915287,
   "ko": 1796760000,
   "partita": "Napoli - Club Brugge",
-  "uff": false,
-  "p3": 0.009572751058367569,
+  "uff": true,
+  "p3": 0.01884346825266508,
   "trio": [
    {
-    "n": "F. Potts",
-    "p": 0.2122,
+    "n": "C. Tsawa",
+    "p": 0.3068,
     "team": "Club Brugge"
    },
    {
-    "n": "C. Favasuli",
-    "p": 0.1982,
+    "n": "B. Badiashile",
+    "p": 0.2311,
     "team": "Napoli"
    },
    {
-    "n": "H. Vetlesen",
-    "p": 0.1962,
+    "n": "H. Lee",
+    "p": 0.2292,
     "team": "Club Brugge"
    }
   ]
