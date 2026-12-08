@@ -2551,22 +2551,22 @@
   "id": 401915290,
   "ko": 1796751900,
   "partita": "Viking - Feyenoord",
-  "uff": false,
-  "p3": 0.023719901226520942,
+  "uff": true,
+  "p3": 0.019688333491007726,
   "trio": [
    {
     "n": "H. Heggheim",
-    "p": 0.3018,
+    "p": 0.2825,
     "team": "Viking"
    },
    {
     "n": "K. Askildsen",
-    "p": 0.2657,
+    "p": 0.2513,
     "team": "Viking"
    },
    {
-    "n": "T. Kraaijeveld",
-    "p": 0.2551,
+    "n": "C. Vanhoutte",
+    "p": 0.2391,
     "team": "Feyenoord"
    }
   ]
@@ -2576,23 +2576,23 @@
   "id": 401915372,
   "ko": 1796751900,
   "partita": "Villarreal - Sabah FK",
-  "uff": false,
-  "p3": 0.014220473576210549,
+  "uff": true,
+  "p3": 0.010962161275278595,
   "trio": [
    {
-    "n": "S. Mouriño",
-    "p": 0.2417,
-    "team": "Villarreal"
-   },
-   {
     "n": "Almeida",
-    "p": 0.2295,
+    "p": 0.2334,
     "team": "Sabah FK"
    },
    {
     "n": "I. Lepinjica",
-    "p": 0.221,
+    "p": 0.2299,
     "team": "Sabah FK"
+   },
+   {
+    "n": "T. Buchanan",
+    "p": 0.1761,
+    "team": "Villarreal"
    }
   ]
  },
