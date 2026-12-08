@@ -2777,21 +2777,21 @@
   "ko": 1796838300,
   "partita": "Real Betis - Como",
   "uff": false,
-  "p3": 0.028891128241218967,
+  "p3": 0.021696121300334915,
   "trio": [
    {
-    "n": "J. Firpo",
-    "p": 0.3657,
-    "team": "Real Betis"
-   },
-   {
     "n": "Y. Couto",
-    "p": 0.2792,
+    "p": 0.2802,
     "team": "Como"
    },
    {
+    "n": "N. Deossa",
+    "p": 0.2671,
+    "team": "Real Betis"
+   },
+   {
     "n": "J. Ramón",
-    "p": 0.2439,
+    "p": 0.2499,
     "team": "Como"
    }
   ]
@@ -2802,11 +2802,11 @@
   "ko": 1796838300,
   "partita": "Slovan Bratislava - Shakhtar Donetsk",
   "uff": false,
-  "p3": 0.02075032468866024,
+  "p3": 0.01973977298742986,
   "trio": [
    {
     "n": "M. Gomes",
-    "p": 0.2811,
+    "p": 0.2807,
     "team": "Shakhtar Donetsk"
    },
    {
@@ -2816,7 +2816,7 @@
    },
    {
     "n": "P. Pokorný",
-    "p": 0.2481,
+    "p": 0.2363,
     "team": "Slovan Bratislava"
    }
   ]
@@ -2827,21 +2827,21 @@
   "ko": 1796846400,
   "partita": "Arsenal - Real Madrid",
   "uff": false,
-  "p3": 0.029525968616943458,
+  "p3": 0.023223080262161026,
   "trio": [
    {
     "n": "E. Camavinga",
-    "p": 0.3413,
+    "p": 0.324,
     "team": "Real Madrid"
    },
    {
     "n": "M. Cucurella",
-    "p": 0.2831,
+    "p": 0.253,
     "team": "Real Madrid"
    },
    {
     "n": "R. Calafiori",
-    "p": 0.2634,
+    "p": 0.2442,
     "team": "Arsenal"
    }
   ]
@@ -2852,22 +2852,22 @@
   "ko": 1796846400,
   "partita": "Borussia Dortmund - Inter",
   "uff": false,
-  "p3": 0.010380257595768928,
+  "p3": 0.011243126982584,
   "trio": [
    {
     "n": "P. Sučić",
-    "p": 0.2195,
+    "p": 0.2214,
     "team": "Inter"
    },
    {
-    "n": "W. Anton",
-    "p": 0.2042,
+    "n": "F. Mane",
+    "p": 0.21,
     "team": "Borussia Dortmund"
    },
    {
-    "n": "N. Barella",
-    "p": 0.1996,
-    "team": "Inter"
+    "n": "R. Bensebaini",
+    "p": 0.2084,
+    "team": "Borussia Dortmund"
    }
   ]
  },
@@ -2877,21 +2877,21 @@
   "ko": 1796846400,
   "partita": "LASK - Fenerbahçe",
   "uff": false,
-  "p3": 0.022412910090812883,
+  "p3": 0.023962094271020983,
   "trio": [
    {
     "n": "İ. Yüksek",
-    "p": 0.3134,
+    "p": 0.3287,
     "team": "Fenerbahçe"
    },
    {
     "n": "D. Elfadli",
-    "p": 0.2551,
+    "p": 0.259,
     "team": "LASK"
    },
    {
     "n": "N. Semedo",
-    "p": 0.2417,
+    "p": 0.2427,
     "team": "Fenerbahçe"
    }
   ]
@@ -2902,22 +2902,22 @@
   "ko": 1796846400,
   "partita": "Lens - Bodø/Glimt",
   "uff": false,
-  "p3": 0.00978368211028226,
+  "p3": 0.01602763075835725,
   "trio": [
    {
     "n": "A. Haidara",
-    "p": 0.2359,
+    "p": 0.2738,
     "team": "Lens"
    },
    {
-    "n": "S. Baidoo",
-    "p": 0.2039,
-    "team": "Lens"
-   },
-   {
-    "n": "F. André Bjørkan",
-    "p": 0.1753,
+    "n": "J. Gundersen",
+    "p": 0.2297,
     "team": "Bodø/Glimt"
+   },
+   {
+    "n": "Y. Titraoui",
+    "p": 0.2196,
+    "team": "Lens"
    }
   ]
  },
@@ -2927,21 +2927,21 @@
   "ko": 1796846400,
   "partita": "Liverpool - FC Porto",
   "uff": false,
-  "p3": 0.01196544344978563,
+  "p3": 0.008867355377153219,
   "trio": [
    {
     "n": "G. Veiga",
-    "p": 0.2592,
+    "p": 0.2331,
     "team": "FC Porto"
    },
    {
-    "n": "A. Costa",
-    "p": 0.2413,
+    "n": "J. Bednarek",
+    "p": 0.2209,
     "team": "FC Porto"
    },
    {
     "n": "M. Kerkez",
-    "p": 0.1649,
+    "p": 0.1484,
     "team": "Liverpool"
    }
   ]
@@ -2952,21 +2952,21 @@
   "ko": 1796846400,
   "partita": "PSV Eindhoven - Atlético Madrid",
   "uff": false,
-  "p3": 0.02316926358041282,
+  "p3": 0.024636116409879217,
   "trio": [
    {
     "n": "Á. Baena",
-    "p": 0.3023,
+    "p": 0.2994,
     "team": "Atlético Madrid"
    },
    {
-    "n": "M. Hjulmand",
-    "p": 0.2688,
+    "n": "J. Cardoso",
+    "p": 0.2809,
     "team": "Atlético Madrid"
    },
    {
     "n": "R. van Bommel",
-    "p": 0.2458,
+    "p": 0.2525,
     "team": "PSV Eindhoven"
    }
   ]
@@ -2977,22 +2977,22 @@
   "ko": 1796846400,
   "partita": "VfB Stuttgart - Lille",
   "uff": false,
-  "p3": 0.03139749929211434,
+  "p3": 0.021798975092456097,
   "trio": [
    {
-    "n": "J. Chabot",
-    "p": 0.3052,
-    "team": "VfB Stuttgart"
-   },
-   {
     "n": "B. André",
-    "p": 0.2988,
+    "p": 0.2921,
     "team": "Lille"
    },
    {
-    "n": "R. Perraud",
-    "p": 0.2968,
+    "n": "C. Verdonk",
+    "p": 0.2646,
     "team": "Lille"
+   },
+   {
+    "n": "A. Karazor",
+    "p": 0.2432,
+    "team": "VfB Stuttgart"
    }
   ]
  }
