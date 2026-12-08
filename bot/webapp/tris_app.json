@@ -2995,5 +2995,255 @@
     "team": "VfB Stuttgart"
    }
   ]
+ },
+ {
+  "comp": "sa",
+  "id": 401874775,
+  "ko": 1797018300,
+  "partita": "Udinese - Frosinone",
+  "uff": false,
+  "p3": 0.008288816379577754,
+  "trio": [
+   {
+    "n": "N. Zaniolo",
+    "p": 0.2223,
+    "team": "Udinese"
+   },
+   {
+    "n": "J. Karlström",
+    "p": 0.1843,
+    "team": "Udinese"
+   },
+   {
+    "n": "I. Monterisi",
+    "p": 0.1744,
+    "team": "Frosinone"
+   }
+  ]
+ },
+ {
+  "comp": "sa",
+  "id": 401874820,
+  "ko": 1797084000,
+  "partita": "Cagliari - Venezia",
+  "uff": false,
+  "p3": 0.010774295146192844,
+  "trio": [
+   {
+    "n": "R. Halhal",
+    "p": 0.2127,
+    "team": "Venezia"
+   },
+   {
+    "n": "A. Deiola",
+    "p": 0.2092,
+    "team": "Cagliari"
+   },
+   {
+    "n": "M. Moreno",
+    "p": 0.2088,
+    "team": "Venezia"
+   }
+  ]
+ },
+ {
+  "comp": "sa",
+  "id": 401874982,
+  "ko": 1797094800,
+  "partita": "Lecce - Sassuolo",
+  "uff": false,
+  "p3": 0.006847168890391715,
+  "trio": [
+   {
+    "n": "Y. Maleh",
+    "p": 0.19,
+    "team": "Lecce"
+   },
+   {
+    "n": "K. Thorstvedt",
+    "p": 0.1809,
+    "team": "Sassuolo"
+   },
+   {
+    "n": "O. Ngom",
+    "p": 0.1717,
+    "team": "Lecce"
+   }
+  ]
+ },
+ {
+  "comp": "sa",
+  "id": 401874821,
+  "ko": 1797104700,
+  "partita": "Como - Bologna",
+  "uff": false,
+  "p3": 0.014541847905344487,
+  "trio": [
+   {
+    "n": "T. Pobega",
+    "p": 0.2561,
+    "team": "Bologna"
+   },
+   {
+    "n": "Y. Couto",
+    "p": 0.2312,
+    "team": "Como"
+   },
+   {
+    "n": "N. Casale",
+    "p": 0.2117,
+    "team": "Bologna"
+   }
+  ]
+ },
+ {
+  "comp": "sa",
+  "id": 401875007,
+  "ko": 1797161400,
+  "partita": "Lazio - Roma",
+  "uff": false,
+  "p3": 0.009202202456819705,
+  "trio": [
+   {
+    "n": "B. Cristante",
+    "p": 0.214,
+    "team": "Roma"
+   },
+   {
+    "n": "L. Balerdi",
+    "p": 0.1981,
+    "team": "Roma"
+   },
+   {
+    "n": "R. Floriani",
+    "p": 0.1871,
+    "team": "Lazio"
+   }
+  ]
+ },
+ {
+  "comp": "sa",
+  "id": 401874766,
+  "ko": 1797170400,
+  "partita": "Inter - Torino",
+  "uff": false,
+  "p3": 0.0032855657445464872,
+  "trio": [
+   {
+    "n": "S. Coco",
+    "p": 0.1774,
+    "team": "Torino"
+   },
+   {
+    "n": "P. Comuzzo",
+    "p": 0.1568,
+    "team": "Torino"
+   },
+   {
+    "n": "C. Augusto",
+    "p": 0.1018,
+    "team": "Inter"
+   }
+  ]
+ },
+ {
+  "comp": "sa",
+  "id": 401874761,
+  "ko": 1797181200,
+  "partita": "Parma - Fiorentina",
+  "uff": false,
+  "p3": 0.005995787927742484,
+  "trio": [
+   {
+    "n": "M. Troilo",
+    "p": 0.2019,
+    "team": "Parma"
+   },
+   {
+    "n": "C. Ndour",
+    "p": 0.1613,
+    "team": "Fiorentina"
+   },
+   {
+    "n": "Á. Jiménez",
+    "p": 0.1587,
+    "team": "Fiorentina"
+   }
+  ]
+ },
+ {
+  "comp": "sa",
+  "id": 401875028,
+  "ko": 1797191100,
+  "partita": "Napoli - Milan",
+  "uff": false,
+  "p3": 0.00493228456988412,
+  "trio": [
+   {
+    "n": "K. De Winter",
+    "p": 0.1882,
+    "team": "Milan"
+   },
+   {
+    "n": "Y. Musah",
+    "p": 0.1737,
+    "team": "Milan"
+   },
+   {
+    "n": "F. Anguissa",
+    "p": 0.1301,
+    "team": "Napoli"
+   }
+  ]
+ },
+ {
+  "comp": "sa",
+  "id": 401875032,
+  "ko": 1797269400,
+  "partita": "Atalanta - Genoa",
+  "uff": false,
+  "p3": 0.005123437292518523,
+  "trio": [
+   {
+    "n": "K. Ehizibue",
+    "p": 0.1962,
+    "team": "Genoa"
+   },
+   {
+    "n": "A. Marcandalli",
+    "p": 0.1646,
+    "team": "Genoa"
+   },
+   {
+    "n": "Éderson",
+    "p": 0.1367,
+    "team": "Atalanta"
+   }
+  ]
+ },
+ {
+  "comp": "sa",
+  "id": 401874783,
+  "ko": 1797277500,
+  "partita": "Juventus - Monza",
+  "uff": false,
+  "p3": 0.004633416441398268,
+  "trio": [
+   {
+    "n": "E. Kouadio",
+    "p": 0.19,
+    "team": "Monza"
+   },
+   {
+    "n": "L. Colombo",
+    "p": 0.1651,
+    "team": "Monza"
+   },
+   {
+    "n": "G. Bremer",
+    "p": 0.1274,
+    "team": "Juventus"
+   }
+  ]
  }
 ]
