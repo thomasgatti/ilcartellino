@@ -407,7 +407,9 @@ function referee(th, ta, ko) {
   const d = DESIG.find(p => (p.ko == null || Math.abs(p.ko - ko) < 3 * day) && (fullEq(p.h, th.name) || teamScore(p.h, th.name)) && (fullEq(p.a, ta.name) || teamScore(p.a, ta.name)));
   if (!d) return {};
   const nome = d.arbitro || d.cognome.toLowerCase().replace(/(^|[\s'])(\p{L})/gu, (x, a, b) => a + b.toUpperCase());
-  return { Referee: { id: d.id ?? null, text: nome, fonte: 'Lega Serie A (designazioni AIA)' } };
+  // arbitro nuovo per l'archivio (es. Drigo, Mazzoni): id fisso ricavato dal nome, così le sue partite non si mescolano con altri arbitri
+  const idNuovo = 2e9 + [...nrm(nome).join(' ')].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 1e8, 7);
+  return { Referee: { id: d.id ?? idNuovo, text: nome, fonte: 'Lega Serie A (designazioni AIA)' } };
 }
 let HINTS = null;
 function hints() {
