@@ -116,6 +116,10 @@ jobs:
           cd bot/webapp
           python3 build_vercel.py
           cp vercel/sito/index.html ../../index.html
+      - name: Riepilogo della prova (squalificati e tris)
+        if: github.event_name == 'workflow_dispatch' && inputs.prova
+        run: node cloud/prova_riepilogo.mjs
+        continue-on-error: true
       - name: Salva la prova
         if: github.event_name == 'workflow_dispatch' && inputs.prova
         uses: actions/upload-artifact@v4

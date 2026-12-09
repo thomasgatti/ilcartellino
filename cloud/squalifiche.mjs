@@ -96,7 +96,7 @@ export function giocatoreId(e, rosa) {
   const punti = g => {
     const t = nrm(g.nome.replace(/-/g, ' '));
     for (let k = Math.min(3, t.length - 1); k >= 1; k--) if (t.slice(-k).join('') === cogJ) return 3;    // Giovanni Fabbian, Fisayo Dele-Bashiru
-    if (t.length > 1 && t.at(-1) === cog[0]) return 2;                                                   // Matías Soulé ← SOULE MALVANO
+    if (t.length > 1 && (t.at(-1) === cog[0] || t.at(-1) === cog.at(-1))) return 2;                     // Matías Soulé ← SOULE MALVANO, Danilo Veiga ← DE MELO VEIGA
     if (t.length === 1 && (cog.includes(t[0]) || nomi.includes(t[0]))) return 1;                       // nomi d'arte di una parola
     return 0;
   };
