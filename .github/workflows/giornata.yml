@@ -60,6 +60,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Designazioni arbitrali della Serie A (Lega Serie A)
+        run: node cloud/designazioni.mjs
+        continue-on-error: true
       - name: Attesa delle formazioni ufficiali (solo nell'ora prima del via)
         run: node cloud/attesa.mjs
         continue-on-error: true
@@ -128,6 +131,7 @@ jobs:
           git add -- index.html bot/webapp/index.html bot/webapp/data.json bot/webapp/lineups.txt bot/webapp/tris_app.json bot/webapp/vercel/risultati.json
           if [ -f bot/webapp/registro_previsioni.jsonl ]; then git add -- bot/webapp/registro_previsioni.jsonl; fi
           if [ -f bot/webapp/lineups_extra.txt ]; then git add -- bot/webapp/lineups_extra.txt; fi
+          if [ -f bot/webapp/designazioni.json ]; then git add -- bot/webapp/designazioni.json; fi
           git add -A -- bot/webapp/oddspapi_stato.json 2>/dev/null || true   # stato della quota OddsPapi (creato o tolto da quote_live.mjs)
           if ! git diff --cached --quiet; then
             git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Aggiorna formazioni ed esiti'

@@ -421,7 +421,8 @@ const ARBITRI = (() => { try { return read(path.join(app, 'arbitri.json')); } ca
 function updateReferee(round, m, j) {
   const name = j?.content?.matchFacts?.infoBox?.Referee?.text;
   let changed = false;
-  if (name && name !== m.ref) { m.ref = name; delete m.refnote; delete m.refstat; changed = true; }
+  // 9/12: un arbitro nuovo (designazioni della Lega Serie A con il ripiego ESPN) chiede di rifare le stime al primo giro utile
+  if (name && name !== m.ref) { m.ref = name; delete m.refnote; delete m.refstat; m.ref_ricalcola = 1; changed = true; }
   // medie dell'arbitro secondo FotMob (tutte le competizioni che segue): partite, gialli a gara, rossi totali
   const st = Object.fromEntries((j?.content?.matchFacts?.infoBox?.Referee?.stats || []).map(x => [x.type, x.value]));
   const manual = name && Object.entries(ARBITRI).find(([k]) => norm(k) === norm(name))?.[1];
@@ -464,8 +465,9 @@ async function inspect(round) {
         if (status.finished || !validLineup(lineup,'standard')) continue;
         const item = await prepareLineup(m.id,j,m.forfait);
         const quoteNuove = m.qg_ricalcola && !status.started && now < m.ko; if (m.qg_ricalcola && !quoteNuove) { delete m.qg_ricalcola; round.touched = true; }
-        if (item.line !== field.get(m.id) || quoteNuove) {
-          console.warn(`Partita ${m.id}: ${quoteNuove ? 'quote sulle ufficiali arrivate dopo la stima' : 'formazione ufficiale cambiata'} (${m.h}-${m.a}), ricalcolo`);
+        const arbitroNuovo = m.ref_ricalcola && !status.started && now < m.ko; if (m.ref_ricalcola) { delete m.ref_ricalcola; round.touched = true; }
+        if (item.line !== field.get(m.id) || quoteNuove || arbitroNuovo) {
+          console.warn(`Partita ${m.id}: ${quoteNuove ? 'quote sulle ufficiali arrivate dopo la stima' : arbitroNuovo ? 'arbitro designato dopo la stima' : 'formazione ufficiale cambiata'} (${m.h}-${m.a}), ricalcolo`);
           round.pending.push({...item, beforeKickoff: !status.started && now < m.ko, changed: true});
         }
         continue;
@@ -477,7 +479,8 @@ async function inspect(round) {
         continue;
       }
       const item = await prepareLineup(m.id,j,m.forfait);
-      if (validLineup(lineup,'standard') || item.line !== field.get(m.id) || item.abs.join(',') !== (m.abs || []).join(',')) {
+      if (validLineup(lineup,'standard') || item.line !== field.get(m.id) || item.abs.join(',') !== (m.abs || []).join(',') || m.ref_ricalcola) {
+        if (m.ref_ricalcola) { console.warn(`Partita ${m.id}: arbitro designato (${m.ref}), ricalcolo (${m.h}-${m.a})`); delete m.ref_ricalcola; }
         round.pending.push({...item,beforeKickoff});
       }
     } catch (e) { warn(m,e); }
