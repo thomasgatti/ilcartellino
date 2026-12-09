@@ -8,7 +8,10 @@ const urls = (process.argv[2] || '').split(/\s+/).filter(Boolean);
 const pick = process.argv[3] ? new Function('j', 'u', 't', 'return (' + process.argv[3] + ')') : null;
 for (const [i, u] of urls.entries()) {
   try {
-    const r = await fetch(u), t = await r.text();
+    const r = await fetch(u);
+    // PDF: si stampa il testo estratto (cloud/pdf_testo.mjs, serve pdfjs-dist installato nel workflow)
+    const t = /pdf/i.test(r.headers.get('content-type') || '') || /\.pdf$/i.test(u)
+      ? await (await import('./pdf_testo.mjs')).pdfText(Buffer.from(await r.arrayBuffer())) : await r.text();
     fs.writeFileSync(`sonda/${i}.txt`, `${r.status} ${u}\n${t}`);
     console.log(`\n=== ${r.status} ${t.length} ${u}`);
     let j = null; try { j = JSON.parse(t); } catch {}
