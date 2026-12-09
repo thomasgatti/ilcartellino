@@ -2776,22 +2776,22 @@
   "id": 401915283,
   "ko": 1796838300,
   "partita": "Real Betis - Como",
-  "uff": false,
-  "p3": 0.021696121300334915,
+  "uff": true,
+  "p3": 0.023870765107608483,
   "trio": [
    {
-    "n": "Y. Couto",
-    "p": 0.2802,
-    "team": "Como"
-   },
-   {
-    "n": "N. Deossa",
-    "p": 0.2671,
+    "n": "F. Bernal",
+    "p": 0.2996,
     "team": "Real Betis"
    },
    {
-    "n": "J. Ramón",
-    "p": 0.2499,
+    "n": "Y. Couto",
+    "p": 0.2682,
+    "team": "Como"
+   },
+   {
+    "n": "M. Caqueret",
+    "p": 0.2561,
     "team": "Como"
    }
   ]
@@ -2801,23 +2801,23 @@
   "id": 401915282,
   "ko": 1796838300,
   "partita": "Slovan Bratislava - Shakhtar Donetsk",
-  "uff": false,
-  "p3": 0.01973977298742986,
+  "uff": true,
+  "p3": 0.017422438063052003,
   "trio": [
    {
+    "n": "R. Ibrahim",
+    "p": 0.2789,
+    "team": "Slovan Bratislava"
+   },
+   {
     "n": "M. Gomes",
-    "p": 0.2807,
+    "p": 0.2342,
     "team": "Shakhtar Donetsk"
    },
    {
-    "n": "R. Ibrahim",
-    "p": 0.2565,
-    "team": "Slovan Bratislava"
-   },
-   {
-    "n": "P. Pokorný",
-    "p": 0.2363,
-    "team": "Slovan Bratislava"
+    "n": "V. Tobias",
+    "p": 0.2299,
+    "team": "Shakhtar Donetsk"
    }
   ]
  },
