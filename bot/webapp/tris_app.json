@@ -2876,23 +2876,23 @@
   "id": 401915281,
   "ko": 1796846400,
   "partita": "LASK - Fenerbahçe",
-  "uff": false,
-  "p3": 0.023962094271020983,
+  "uff": true,
+  "p3": 0.016229930046060704,
   "trio": [
    {
     "n": "İ. Yüksek",
-    "p": 0.3287,
+    "p": 0.3139,
     "team": "Fenerbahçe"
    },
    {
-    "n": "D. Elfadli",
-    "p": 0.259,
+    "n": "X. Mbuyamba",
+    "p": 0.2132,
     "team": "LASK"
    },
    {
-    "n": "N. Semedo",
-    "p": 0.2427,
-    "team": "Fenerbahçe"
+    "n": "Alemão",
+    "p": 0.2091,
+    "team": "LASK"
    }
   ]
  },
@@ -2902,21 +2902,21 @@
   "ko": 1796846400,
   "partita": "Lens - Bodø/Glimt",
   "uff": true,
-  "p3": 0.011712409539513637,
+  "p3": 0.008500882394038352,
   "trio": [
    {
-    "n": "A. Bulatović",
-    "p": 0.239,
+    "n": "J. Todibo",
+    "p": 0.2013,
     "team": "Lens"
    },
    {
-    "n": "S. Baidoo",
-    "p": 0.2121,
+    "n": "Y. Titraoui",
+    "p": 0.2011,
     "team": "Lens"
    },
    {
     "n": "S. Auklend",
-    "p": 0.1992,
+    "p": 0.1811,
     "team": "Bodø/Glimt"
    }
   ]
@@ -2926,22 +2926,22 @@
   "id": 401915369,
   "ko": 1796846400,
   "partita": "Liverpool - FC Porto",
-  "uff": false,
-  "p3": 0.008867355377153219,
+  "uff": true,
+  "p3": 0.014118908485657384,
   "trio": [
    {
-    "n": "G. Veiga",
-    "p": 0.2331,
-    "team": "FC Porto"
-   },
-   {
     "n": "J. Bednarek",
-    "p": 0.2209,
+    "p": 0.2535,
     "team": "FC Porto"
    },
    {
-    "n": "M. Kerkez",
-    "p": 0.1484,
+    "n": "A. Costa",
+    "p": 0.2514,
+    "team": "FC Porto"
+   },
+   {
+    "n": "J. Gomez",
+    "p": 0.191,
     "team": "Liverpool"
    }
   ]
