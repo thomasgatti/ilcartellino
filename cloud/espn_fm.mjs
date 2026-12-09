@@ -193,11 +193,15 @@ function optaLayout(formation, starters) {
   })));
   return out;
 }
+// 9/12: moduli in cui i posti ESPN (formationPlace) sono stati controllati sulle partite vere (ruolo scritto da ESPN per ogni posto,
+// 404 partite di Serie A, Premier, LaLiga, Bundesliga, Ligue 1 e Champions). Gli altri moduli di OPTA_ROWS non si sono mai visti:
+// la disposizione è segnata come indicativa («~» dopo il modulo; il sito lo scrive sotto il campo).
+const VERIFIED = new Set(['3421', '433', '4231', '352', '442', '343', '532', '4141', '541', '4411', '4321', '3142', '3412']);
 function layout(formation, starters) {
   const exact = optaLayout(formation, starters);
-  if (exact) return exact;
+  if (exact) return { L: exact, approx: !VERIFIED.has(String(formation || '').replace(/-/g, '')) };
   log('formazione senza slot Opta validi o modulo non mappato:', formation, '— disposizione approssimativa');
-  return approximateLayout(formation, starters);
+  return { L: approximateLayout(formation, starters), approx: true };
 }
 function approximateLayout(formation, starters) {   // fallback storico solo per slot mancanti o non validi
   const out = new Map(), gk = starters.find(p => p.abbr === 'G') || starters.slice().sort((a, b) => a.place - b.place)[0];
@@ -228,13 +232,13 @@ function teamLineup(roster, team, withSubs) {   // roster ESPN di una squadra �
   });
   const st = rows.filter(r => r.starter);
   if (st.length !== 11 || !validFormation(roster?.formation)) return null;
-  const L = layout(roster.formation, st);
+  const { L, approx } = layout(roster.formation, st);
   const one = (r, vl) => {
     const g = POS_ESPN(r.abbr), pos = r.abbr === 'G' ? 0 : r.f.pos ?? g ?? 2;
     return { id: r.f.id, name: r.f.name, shirtNumber: r.p.jersey ? +r.p.jersey : null, usualPlayingPositionId: pos, positionId: r.abbr === 'G' ? 11 : null,
       ...(vl ? { verticalLayout: vl } : {}), espnId: +r.p.athlete?.id };
   };
-  return { id: team.id, name: team.name, formation: roster.formation, starters: st.map(r => one(r, L.get(r))),
+  return { id: team.id, name: team.name, formation: roster.formation + (approx ? "~" : ""), starters: st.map(r => one(r, L.get(r))),
     subs: withSubs ? rows.filter(r => !r.starter).map(r => one(r, null)) : [], unavailable: [], rows };
 }
 
