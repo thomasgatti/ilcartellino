@@ -59,8 +59,11 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
   const old = fs.existsSync(OUT) ? JSON.parse(fs.readFileSync(OUT, 'utf8')) : { partite: [] };
   const refs = refsArchivio(), now = Date.now() / 1000;
   const round = +data.round, matches = data.matches || [];
-  const keep = (old.partite || []).filter(p => (p.ko ?? Infinity) > now - 3 * 86400 && p.giornata >= round - 1);   // restano finché servono
-  for (const n of [round, round + 1]) {
+  // restano 12 giorni dopo la partita (o dopo la lettura, se l'orario non si conosce): servono anche a cloud/scrape.mjs, che
+  // archivia le partite ESPN fino a 14 giorni dopo, con l'arbitro come nelle righe FotMob
+  const keep = (old.partite || []).filter(p => (p.ko ?? p.letto ?? 0) > now - 12 * 86400);
+  const giornate = process.env.DESIGNAZIONI_GIORNATE ? process.env.DESIGNAZIONI_GIORNATE.split(',').map(Number) : [round - 2, round - 1, round, round + 1];
+  for (const n of giornate) {
     if ((keep.filter(p => p.giornata === n).length >= 10)) continue;
     const pg = await page(n); if (!pg) { console.log(`DESIGNAZIONI ${n}ª: non ancora pubblicate`); continue; }
     const list = parseDesignazioni(pg.html); let nuove = 0;
@@ -68,7 +71,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
       const m = matches.find(m => sameTeam(m.h, d.h) && sameTeam(m.a, d.a));
       if (n === round && !m) continue;   // la notizia deve riguardare le partite in pagina (stessa stagione)
       const r = matchRef(d.cognome, refs);
-      const rec = { giornata: n, h: m?.h || d.h, a: m?.a || d.a, ko: m?.ko || null, id_partita: m?.id || null, cognome: d.cognome, arbitro: r?.name || null, id: r?.id || null };
+      const rec = { giornata: n, h: m?.h || d.h, a: m?.a || d.a, ko: m?.ko || null, id_partita: m?.id || null, cognome: d.cognome, arbitro: r?.name || null, id: r?.id || null, letto: Math.round(now) };
       const i = keep.findIndex(p => p.giornata === n && sameTeam(p.h, rec.h) && sameTeam(p.a, rec.a));
       if (i >= 0) keep[i] = rec; else keep.push(rec);
       nuove++;
