@@ -2826,22 +2826,22 @@
   "id": 401915367,
   "ko": 1796846400,
   "partita": "Arsenal - Real Madrid",
-  "uff": false,
-  "p3": 0.023223080262161026,
+  "uff": true,
+  "p3": 0.018338530549707185,
   "trio": [
    {
     "n": "E. Camavinga",
-    "p": 0.324,
+    "p": 0.3004,
     "team": "Real Madrid"
    },
    {
-    "n": "M. Cucurella",
-    "p": 0.253,
+    "n": "I. Konaté",
+    "p": 0.2527,
     "team": "Real Madrid"
    },
    {
-    "n": "R. Calafiori",
-    "p": 0.2442,
+    "n": "M. Lewis-Skelly",
+    "p": 0.2082,
     "team": "Arsenal"
    }
   ]
@@ -2851,22 +2851,22 @@
   "id": 401915368,
   "ko": 1796846400,
   "partita": "Borussia Dortmund - Inter",
-  "uff": false,
-  "p3": 0.011243126982584,
+  "uff": true,
+  "p3": 0.011985710401333916,
   "trio": [
    {
-    "n": "P. Sučić",
-    "p": 0.2214,
+    "n": "N. Barella",
+    "p": 0.2204,
+    "team": "Inter"
+   },
+   {
+    "n": "B. Pavard",
+    "p": 0.2198,
     "team": "Inter"
    },
    {
     "n": "F. Mane",
-    "p": 0.21,
-    "team": "Borussia Dortmund"
-   },
-   {
-    "n": "R. Bensebaini",
-    "p": 0.2084,
+    "p": 0.2132,
     "team": "Borussia Dortmund"
    }
   ]
@@ -2901,23 +2901,23 @@
   "id": 401915370,
   "ko": 1796846400,
   "partita": "Lens - Bodø/Glimt",
-  "uff": false,
-  "p3": 0.01602763075835725,
+  "uff": true,
+  "p3": 0.011712409539513637,
   "trio": [
    {
-    "n": "A. Haidara",
-    "p": 0.2738,
+    "n": "A. Bulatović",
+    "p": 0.239,
     "team": "Lens"
    },
    {
-    "n": "J. Gundersen",
-    "p": 0.2297,
+    "n": "S. Baidoo",
+    "p": 0.2121,
+    "team": "Lens"
+   },
+   {
+    "n": "S. Auklend",
+    "p": 0.1992,
     "team": "Bodø/Glimt"
-   },
-   {
-    "n": "Y. Titraoui",
-    "p": 0.2196,
-    "team": "Lens"
    }
   ]
  },
@@ -2951,22 +2951,22 @@
   "id": 401915366,
   "ko": 1796846400,
   "partita": "PSV Eindhoven - Atlético Madrid",
-  "uff": false,
-  "p3": 0.024636116409879217,
+  "uff": true,
+  "p3": 0.014376123144501308,
   "trio": [
    {
     "n": "Á. Baena",
-    "p": 0.2994,
+    "p": 0.2372,
     "team": "Atlético Madrid"
    },
    {
-    "n": "J. Cardoso",
-    "p": 0.2809,
+    "n": "R. Le Normand",
+    "p": 0.2353,
     "team": "Atlético Madrid"
    },
    {
     "n": "R. van Bommel",
-    "p": 0.2525,
+    "p": 0.222,
     "team": "PSV Eindhoven"
    }
   ]
@@ -2976,22 +2976,22 @@
   "id": 401915365,
   "ko": 1796846400,
   "partita": "VfB Stuttgart - Lille",
-  "uff": false,
-  "p3": 0.021798975092456097,
+  "uff": true,
+  "p3": 0.01321114546066254,
   "trio": [
    {
     "n": "B. André",
-    "p": 0.2921,
+    "p": 0.2681,
     "team": "Lille"
    },
    {
-    "n": "C. Verdonk",
-    "p": 0.2646,
+    "n": "R. Perraud",
+    "p": 0.2193,
     "team": "Lille"
    },
    {
-    "n": "A. Karazor",
-    "p": 0.2432,
+    "n": "N. Nartey",
+    "p": 0.1938,
     "team": "VfB Stuttgart"
    }
   ]
@@ -3027,22 +3027,22 @@
   "ko": 1797084000,
   "partita": "Cagliari - Venezia",
   "uff": false,
-  "p3": 0.010774295146192844,
+  "p3": 0.00879521720223608,
   "trio": [
    {
-    "n": "R. Halhal",
-    "p": 0.2127,
-    "team": "Venezia"
-   },
-   {
-    "n": "A. Deiola",
-    "p": 0.2092,
-    "team": "Cagliari"
-   },
-   {
     "n": "M. Moreno",
-    "p": 0.2088,
+    "p": 0.2196,
     "team": "Venezia"
+   },
+   {
+    "n": "K. Pérez",
+    "p": 0.2092,
+    "team": "Venezia"
+   },
+   {
+    "n": "J. Fazzini",
+    "p": 0.1651,
+    "team": "Cagliari"
    }
   ]
  },
@@ -3052,21 +3052,21 @@
   "ko": 1797094800,
   "partita": "Lecce - Sassuolo",
   "uff": false,
-  "p3": 0.006847168890391715,
+  "p3": 0.007576742928139392,
   "trio": [
    {
-    "n": "Y. Maleh",
-    "p": 0.19,
-    "team": "Lecce"
-   },
-   {
     "n": "K. Thorstvedt",
-    "p": 0.1809,
+    "p": 0.19,
     "team": "Sassuolo"
    },
    {
-    "n": "O. Ngom",
-    "p": 0.1717,
+    "n": "J. Siebert",
+    "p": 0.189,
+    "team": "Lecce"
+   },
+   {
+    "n": "Y. Maleh",
+    "p": 0.1819,
     "team": "Lecce"
    }
   ]
@@ -3102,21 +3102,21 @@
   "ko": 1797161400,
   "partita": "Lazio - Roma",
   "uff": false,
-  "p3": 0.009202202456819705,
+  "p3": 0.013677590529936012,
   "trio": [
    {
-    "n": "B. Cristante",
-    "p": 0.214,
-    "team": "Roma"
-   },
-   {
     "n": "L. Balerdi",
-    "p": 0.1981,
+    "p": 0.2898,
     "team": "Roma"
    },
    {
-    "n": "R. Floriani",
-    "p": 0.1871,
+    "n": "B. Cristante",
+    "p": 0.213,
+    "team": "Roma"
+   },
+   {
+    "n": "A. Pedraza",
+    "p": 0.191,
     "team": "Lazio"
    }
   ]
@@ -3152,22 +3152,22 @@
   "ko": 1797181200,
   "partita": "Parma - Fiorentina",
   "uff": false,
-  "p3": 0.005995787927742484,
+  "p3": 0.008115221069891354,
   "trio": [
    {
     "n": "M. Troilo",
-    "p": 0.2019,
+    "p": 0.2039,
     "team": "Parma"
    },
    {
-    "n": "C. Ndour",
-    "p": 0.1613,
+    "n": "C. Inao Oulaï",
+    "p": 0.1988,
     "team": "Fiorentina"
    },
    {
-    "n": "Á. Jiménez",
-    "p": 0.1587,
-    "team": "Fiorentina"
+    "n": "A. Ndiaye",
+    "p": 0.1726,
+    "team": "Parma"
    }
   ]
  },
@@ -3227,21 +3227,21 @@
   "ko": 1797277500,
   "partita": "Juventus - Monza",
   "uff": false,
-  "p3": 0.004633416441398268,
+  "p3": 0.004871871501612592,
   "trio": [
    {
     "n": "E. Kouadio",
-    "p": 0.19,
+    "p": 0.2098,
     "team": "Monza"
    },
    {
     "n": "L. Colombo",
-    "p": 0.1651,
+    "p": 0.1622,
     "team": "Monza"
    },
    {
     "n": "G. Bremer",
-    "p": 0.1274,
+    "p": 0.1234,
     "team": "Juventus"
    }
   ]

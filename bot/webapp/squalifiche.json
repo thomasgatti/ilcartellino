@@ -1,0 +1,457 @@
+{
+ "_nota": "Squalifiche della Serie A dai comunicati ufficiali del Giudice Sportivo (cloud/squalifiche.mjs). Valgono solo per la Serie A; «incerta» = abbinamento non sicuro, nessuna esclusione.",
+ "stagione": "2026-2027",
+ "aggiornato": 1796842630,
+ "comunicati": {
+  "giudice-sportivo-serie-a-enilive-2026-2027-1a-giornata": {
+   "giornata": 1,
+   "numero": 15,
+   "pubblicato": 1787667038,
+   "aggiornato": 1787667038.473,
+   "url": "https://images.legaseriea.it/image/private/fl_attachment/prd/lwhncyuvs1gftdvxuvwh.pdf",
+   "giocatori": []
+  },
+  "giudice-sportivo-serie-a-enilive-2026-2027-2a-giornata": {
+   "giornata": 2,
+   "numero": 21,
+   "pubblicato": 1788269479,
+   "aggiornato": 1788269479.393,
+   "url": "https://images.legaseriea.it/image/private/fl_attachment/prd/qzffvzeqcae9xul2j36q.pdf",
+   "giocatori": []
+  },
+  "giudice-sportivo-serie-a-enilive-2026-2027-3a-giornata": {
+   "giornata": 3,
+   "numero": 30,
+   "pubblicato": 1788871155,
+   "aggiornato": 1788871154.844,
+   "url": "https://images.legaseriea.it/image/private/fl_attachment/prd/wsvalrwojybkkujlsmbp.pdf",
+   "giocatori": [
+    {
+     "cognome": "GAETANO",
+     "nome": "Gianluca",
+     "squadra": "Atalanta",
+     "giornate": 1,
+     "titolo": "SQUALIFICA PER UNA GIORNATA EFFETTIVA DI GARA E AMMENDA DI €10.000,00"
+    }
+   ]
+  },
+  "giudice-sportivo-serie-a-enilive-2026-2027-4a-giornata": {
+   "giornata": 4,
+   "numero": 33,
+   "pubblicato": 1789482181,
+   "aggiornato": 1789482180.603,
+   "url": "https://images.legaseriea.it/image/private/fl_attachment/prd/xcgu1euzqbmjhytg6csr.pdf",
+   "giocatori": [
+    {
+     "cognome": "VASQUEZ IBARRA",
+     "nome": "Johan Felipe",
+     "squadra": "Genoa",
+     "giornate": 1,
+     "titolo": "SQUALIFICA PER UNA GIORNATA EFFETTIVA DI GARA"
+    }
+   ]
+  },
+  "giudice-sportivo-serie-a-enilive-2026-2027-5a-giornata": {
+   "giornata": 5,
+   "numero": 37,
+   "pubblicato": 1790076664,
+   "aggiornato": 1790076710.571,
+   "url": "https://images.legaseriea.it/image/private/fl_attachment/prd/oip5ouo4nillpwccgzaj.pdf",
+   "giocatori": []
+  },
+  "giudice-sportivo-serie-a-enilive-2026-2027-7a-giornata": {
+   "giornata": 7,
+   "numero": 49,
+   "pubblicato": 1792492713,
+   "aggiornato": 1792492719.677,
+   "url": "https://images.legaseriea.it/image/private/fl_attachment/prd/mapejn8noqpnevunrcsc.pdf",
+   "giocatori": []
+  },
+  "giudice-sportivo-serie-a-enilive-2026-2027-8a-giornata": {
+   "giornata": 8,
+   "numero": 52,
+   "pubblicato": 1793015584,
+   "aggiornato": 1793015583.915,
+   "url": "https://images.legaseriea.it/image/private/fl_attachment/prd/fovzyvyuivbgzuqqol5b.pdf",
+   "giocatori": [
+    {
+     "cognome": "GASPAR",
+     "nome": "Kialonda",
+     "squadra": "Lecce",
+     "giornate": 2,
+     "titolo": "SQUALIFICA PER DUE GIORNATE EFFETTIVE DI GARA E AMMONIZIONE"
+    }
+   ]
+  },
+  "giudice-sportivo-serie-a-enilive-2026-2027-10a-giornata": {
+   "giornata": 10,
+   "numero": 56,
+   "pubblicato": 1793705437,
+   "aggiornato": 1793705436.971,
+   "url": "https://images.legaseriea.it/image/private/fl_attachment/prd/mzgzboftudzyge3c2o2v.pdf",
+   "giocatori": [
+    {
+     "cognome": "MARIANUCCI",
+     "nome": "Luca",
+     "squadra": "Napoli",
+     "giornate": 1,
+     "titolo": "SQUALIFICA PER UNA GIORNATA EFFETTIVA DI GARA"
+    },
+    {
+     "cognome": "OBERT",
+     "nome": "Adam",
+     "squadra": "Cagliari",
+     "giornate": 1,
+     "titolo": "SQUALIFICA PER UNA GIORNATA EFFETTIVA DI GARA"
+    }
+   ]
+  },
+  "giudice-sportivo-serie-a-enilive-2026-2027-11a-giornata": {
+   "giornata": 11,
+   "numero": 60,
+   "pubblicato": 1794313497,
+   "aggiornato": 1794313513.362,
+   "url": "https://images.legaseriea.it/image/private/fl_attachment/prd/hnkha2es22pxw5twdsv0.pdf",
+   "giocatori": [
+    {
+     "cognome": "NDIAYE",
+     "nome": "Abdoulaye Niakhate",
+     "squadra": "Parma",
+     "giornate": 1,
+     "titolo": "SQUALIFICA PER UNA GIORNATA EFFETTIVA DI GARA"
+    },
+    {
+     "cognome": "BRACAGLIA",
+     "nome": "Gabriele",
+     "squadra": "Frosinone",
+     "giornate": 1,
+     "titolo": "SQUALIFICA PER UNA GIORNATA EFFETTIVA DI GARA"
+    }
+   ]
+  },
+  "giudice-sportivo-serie-a-enilive-2026-2027-12a-giornata": {
+   "giornata": 12,
+   "numero": 63,
+   "pubblicato": 1795527893,
+   "aggiornato": 1795527893.199,
+   "url": "https://images.legaseriea.it/image/private/fl_attachment/prd/ufzeqqgrwnkflkte41ju.pdf",
+   "giocatori": []
+  },
+  "giudice-sportivo-serie-a-enilive-2026-2027-13a-giornata": {
+   "giornata": 13,
+   "numero": 66,
+   "pubblicato": 1796126932,
+   "aggiornato": 1796126931.75,
+   "url": "https://images.legaseriea.it/image/private/fl_attachment/prd/zikkmcj8busqrfj56mcq.pdf",
+   "giocatori": [
+    {
+     "cognome": "KOLO MUANI",
+     "nome": "Randal",
+     "squadra": "Juventus",
+     "giornate": 2,
+     "titolo": "SQUALIFICA PER DUE GIORNATE EFFETTIVE DI GARA E AMMENDA DI €10.000,00"
+    },
+    {
+     "cognome": "DE MELO VEIGA",
+     "nome": "Danilo Filipe",
+     "squadra": "Lecce",
+     "giornate": 1,
+     "titolo": "SQUALIFICA PER UNA GIORNATA EFFETTIVA DI GARA"
+    }
+   ]
+  },
+  "giudice-sportivo-serie-a-enilive-2026-2027-14a-giornata": {
+   "giornata": 14,
+   "numero": 73,
+   "pubblicato": 1796816363,
+   "aggiornato": 1796816413.466,
+   "url": "https://images.legaseriea.it/image/private/fl_attachment/prd/wdngy8wf6yxpe3dgfrmt.pdf",
+   "giocatori": [
+    {
+     "cognome": "FABBIAN",
+     "nome": "Giovanni",
+     "squadra": "Parma",
+     "giornate": 2,
+     "titolo": "SQUALIFICA PER DUE GIORNATE EFFETTIVE DI GARA, AMMONIZIONE E AMMENDA DI"
+    },
+    {
+     "cognome": "MENDY",
+     "nome": "Paul",
+     "squadra": "Cagliari",
+     "giornate": 2,
+     "titolo": "SQUALIFICA PER DUE GIORNATE EFFETTIVE DI GARA E AMMENDA DI €10.000,00"
+    },
+    {
+     "cognome": "BOWIE",
+     "nome": "Kieron Tom",
+     "squadra": "Sassuolo",
+     "giornate": 1,
+     "titolo": "SQUALIFICA PER UNA GIORNATA EFFETTIVA DI GARA"
+    },
+    {
+     "cognome": "DELE-BASHIRU",
+     "nome": "Oluwafisayo Faruq",
+     "squadra": "Lazio",
+     "giornate": 1,
+     "titolo": "SQUALIFICA PER UNA GIORNATA EFFETTIVA DI GARA"
+    },
+    {
+     "cognome": "DEIOLA",
+     "nome": "Alessandro",
+     "squadra": "Cagliari",
+     "giornate": 1,
+     "titolo": "SQUALIFICA PER UNA GIORNATA EFFETTIVA DI GARA"
+    },
+    {
+     "cognome": "GASPAR",
+     "nome": "Kialonda",
+     "squadra": "Lecce",
+     "giornate": 1,
+     "titolo": "SQUALIFICA PER UNA GIORNATA EFFETTIVA DI GARA"
+    }
+   ]
+  }
+ },
+ "squalifiche": [
+  {
+   "cognome_uff": "KOLO MUANI",
+   "nome_uff": "Randal",
+   "squadra_uff": "Juventus",
+   "squadra_id": 9885,
+   "squadra": "Juventus",
+   "giocatore_id": 823825,
+   "giocatore": "Randal Kolo Muani",
+   "abbinamento": "certo",
+   "giornate": 2,
+   "comunicato": 66,
+   "giornata": 13,
+   "pubblicato": 1796126932,
+   "url": "https://images.legaseriea.it/image/private/fl_attachment/prd/zikkmcj8busqrfj56mcq.pdf",
+   "gare": [
+    {
+     "id": 401875006,
+     "ko": 1796576400,
+     "partita": "Juventus - Udinese",
+     "giocata": true
+    },
+    {
+     "id": 401874783,
+     "ko": 1797277500,
+     "partita": "Juventus - Monza",
+     "giocata": false
+    }
+   ],
+   "stato": "attiva",
+   "rientro": {
+    "id": 401874813,
+    "ko": 1797709500,
+    "partita": "Roma - Juventus"
+   }
+  },
+  {
+   "cognome_uff": "DE MELO VEIGA",
+   "nome_uff": "Danilo Filipe",
+   "squadra_uff": "Lecce",
+   "squadra_id": 9888,
+   "squadra": "Lecce",
+   "giocatore_id": 1306664,
+   "giocatore": "Danilo Veiga",
+   "abbinamento": "certo",
+   "giornate": 1,
+   "comunicato": 66,
+   "giornata": 13,
+   "pubblicato": 1796126932,
+   "url": "https://images.legaseriea.it/image/private/fl_attachment/prd/zikkmcj8busqrfj56mcq.pdf",
+   "gare": [
+    {
+     "id": 401874788,
+     "ko": 1796499900,
+     "partita": "Napoli - Lecce",
+     "giocata": true
+    }
+   ],
+   "stato": "scontata",
+   "rientro": {
+    "id": 401874982,
+    "ko": 1797094800,
+    "partita": "Lecce - Sassuolo"
+   }
+  },
+  {
+   "cognome_uff": "FABBIAN",
+   "nome_uff": "Giovanni",
+   "squadra_uff": "Parma",
+   "squadra_id": 10167,
+   "squadra": "Parma",
+   "giocatore_id": 1276505,
+   "giocatore": "Giovanni Fabbian",
+   "abbinamento": "certo",
+   "giornate": 2,
+   "comunicato": 73,
+   "giornata": 14,
+   "pubblicato": 1796816363,
+   "url": "https://images.legaseriea.it/image/private/fl_attachment/prd/wdngy8wf6yxpe3dgfrmt.pdf",
+   "gare": [
+    {
+     "id": 401874761,
+     "ko": 1797181200,
+     "partita": "Parma - Fiorentina",
+     "giocata": false
+    },
+    {
+     "id": 401874973,
+     "ko": 1797688800,
+     "partita": "Sassuolo - Parma",
+     "giocata": false
+    }
+   ],
+   "stato": "attiva"
+  },
+  {
+   "cognome_uff": "MENDY",
+   "nome_uff": "Paul",
+   "squadra_uff": "Cagliari",
+   "squadra_id": 8529,
+   "squadra": "Cagliari",
+   "giocatore_id": 1902196,
+   "giocatore": "Paul Mendy",
+   "abbinamento": "certo",
+   "giornate": 2,
+   "comunicato": 73,
+   "giornata": 14,
+   "pubblicato": 1796816363,
+   "url": "https://images.legaseriea.it/image/private/fl_attachment/prd/wdngy8wf6yxpe3dgfrmt.pdf",
+   "gare": [
+    {
+     "id": 401874820,
+     "ko": 1797084000,
+     "partita": "Cagliari - Venezia",
+     "giocata": false
+    },
+    {
+     "id": 401874785,
+     "ko": 1797775200,
+     "partita": "Torino - Cagliari",
+     "giocata": false
+    }
+   ],
+   "stato": "attiva"
+  },
+  {
+   "cognome_uff": "BOWIE",
+   "nome_uff": "Kieron Tom",
+   "squadra_uff": "Sassuolo",
+   "squadra_id": 7943,
+   "squadra": "Sassuolo",
+   "giocatore_id": 982617,
+   "giocatore": "Kieron Bowie",
+   "abbinamento": "certo",
+   "giornate": 1,
+   "comunicato": 73,
+   "giornata": 14,
+   "pubblicato": 1796816363,
+   "url": "https://images.legaseriea.it/image/private/fl_attachment/prd/wdngy8wf6yxpe3dgfrmt.pdf",
+   "gare": [
+    {
+     "id": 401874982,
+     "ko": 1797094800,
+     "partita": "Lecce - Sassuolo",
+     "giocata": false
+    }
+   ],
+   "stato": "attiva",
+   "rientro": {
+    "id": 401874973,
+    "ko": 1797688800,
+    "partita": "Sassuolo - Parma"
+   }
+  },
+  {
+   "cognome_uff": "DELE-BASHIRU",
+   "nome_uff": "Oluwafisayo Faruq",
+   "squadra_uff": "Lazio",
+   "squadra_id": 8543,
+   "squadra": "Lazio",
+   "giocatore_id": 1091907,
+   "giocatore": "Fisayo Dele-Bashiru",
+   "abbinamento": "certo",
+   "giornate": 1,
+   "comunicato": 73,
+   "giornata": 14,
+   "pubblicato": 1796816363,
+   "url": "https://images.legaseriea.it/image/private/fl_attachment/prd/wdngy8wf6yxpe3dgfrmt.pdf",
+   "gare": [
+    {
+     "id": 401875007,
+     "ko": 1797161400,
+     "partita": "Lazio - Roma",
+     "giocata": false
+    }
+   ],
+   "stato": "attiva",
+   "rientro": {
+    "id": 401875016,
+    "ko": 1797615000,
+    "partita": "Frosinone - Lazio"
+   }
+  },
+  {
+   "cognome_uff": "DEIOLA",
+   "nome_uff": "Alessandro",
+   "squadra_uff": "Cagliari",
+   "squadra_id": 8529,
+   "squadra": "Cagliari",
+   "giocatore_id": 449283,
+   "giocatore": "Alessandro Deiola",
+   "abbinamento": "certo",
+   "giornate": 1,
+   "comunicato": 73,
+   "giornata": 14,
+   "pubblicato": 1796816363,
+   "url": "https://images.legaseriea.it/image/private/fl_attachment/prd/wdngy8wf6yxpe3dgfrmt.pdf",
+   "gare": [
+    {
+     "id": 401874820,
+     "ko": 1797084000,
+     "partita": "Cagliari - Venezia",
+     "giocata": false
+    }
+   ],
+   "stato": "attiva",
+   "rientro": {
+    "id": 401874785,
+    "ko": 1797775200,
+    "partita": "Torino - Cagliari"
+   }
+  },
+  {
+   "cognome_uff": "GASPAR",
+   "nome_uff": "Kialonda",
+   "squadra_uff": "Lecce",
+   "squadra_id": 9888,
+   "squadra": "Lecce",
+   "giocatore_id": 1206806,
+   "giocatore": "Kialonda Gaspar",
+   "abbinamento": "certo",
+   "giornate": 1,
+   "comunicato": 73,
+   "giornata": 14,
+   "pubblicato": 1796816363,
+   "url": "https://images.legaseriea.it/image/private/fl_attachment/prd/wdngy8wf6yxpe3dgfrmt.pdf",
+   "gare": [
+    {
+     "id": 401874982,
+     "ko": 1797094800,
+     "partita": "Lecce - Sassuolo",
+     "giocata": false
+    }
+   ],
+   "stato": "attiva",
+   "rientro": {
+    "id": 401874996,
+    "ko": 1797623100,
+    "partita": "Lecce - Inter"
+   }
+  }
+ ]
+}
