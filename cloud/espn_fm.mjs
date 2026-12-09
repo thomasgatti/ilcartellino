@@ -16,7 +16,10 @@ import fs from 'node:fs'; import path from 'node:path'; import zlib from 'node:z
 const SITE = 'https://site.api.espn.com/apis/site/v2/sports/soccer/', STAND = 'https://site.api.espn.com/apis/v2/sports/soccer/';
 // FotMob → ESPN; le tre leghe di Nations League non si traducono (finestra chiusa fino a marzo 2027: calendario vuoto)
 export const ESPN_OF = { 55: 'ita.1', 42: 'uefa.champions', 73: 'uefa.europa', 47: 'eng.1', 87: 'esp.1', 54: 'ger.1', 53: 'fra.1',
-  132: 'eng.fa', 133: 'eng.league_cup', 138: 'esp.copa_del_rey', 209: 'ger.dfb_pokal', 134: 'fra.coupe_de_france', 141: 'ita.coppa_italia' };
+  132: 'eng.fa', 133: 'eng.league_cup', 138: 'esp.copa_del_rey', 209: 'ger.dfb_pokal', 134: 'fra.coupe_de_france', 141: 'ita.coppa_italia',
+  // 9/12: gli altri campionati dell'archivio (cloud/scrape.mjs), per continuare lo storico dei giocatori di Champions ed EXTRA
+  10216: 'uefa.europa.conf', 57: 'ned.1', 61: 'por.1', 71: 'tur.1', 40: 'bel.1', 135: 'gre.1', 38: 'aut.1', 122: 'cze.1', 64: 'sco.1', 69: 'sui.1',
+  46: 'den.1', 441: 'ukr.1', 176: 'svk.1', 48: 'eng.2' };
 const FM_OF = Object.fromEntries(Object.entries(ESPN_OF).map(([k, v]) => [v, +k]));
 const NAZ = new Set([9806, 9807, 9808]);
 const COMP_FM = { 'Premier League': 47, 'LaLiga': 87, 'Bundesliga': 54, 'Ligue 1': 53, 'FA Cup': 132, 'EFL Cup': 133, 'Copa del Rey': 138,
@@ -370,7 +373,7 @@ async function leagues(lg) {
   if (NAZ.has(lg)) return { details: { id: lg, name: 'Nations League' }, fixtures: { allMatches: [] }, table: [] };
   const slug = ESPN_OF[lg]; if (!slug) return null;
   const now = Date.now() / 1000;
-  const [cal, evs, table] = await Promise.all([calendar(slug), events(slug, now - 4 * day, now + 17 * day), standings(slug)]);
+  const [cal, evs, table] = await Promise.all([calendar(slug), events(slug, now - (+process.env.ESPN_PASSATO_GIORNI || 4) * day, now + 17 * day), standings(slug)]);
   const gp = new Map(), rows = [], legend = new Map();
   for (const e of table) {
     const t = teamFm(e.team, lg), s = n => { const v = e.stats?.find(x => x.name === n); return v ? +v.value : 0; };
