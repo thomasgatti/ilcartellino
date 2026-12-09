@@ -30,11 +30,13 @@ const log = (...a) => console.log('ESPN:', ...a);
 let base = null;
 const cache = new Map();
 const keyOf = url => crypto.createHash('sha1').update(url).digest('hex').slice(0, 16) + '.json';
-// 9/12: le risposte restano valide 45 secondi. Prima restavano in memoria per tutto il giro: cloud/attesa.mjs, che controlla ogni minuto
-// l'uscita delle ufficiali, rileggeva sempre la prima risposta e non le vedeva mai (le scopriva solo il giro dopo, fino a 20 minuti più tardi).
-const TTL = 45000, born = new Map();
+// 9/12: ESPN_TTL (ms) fa scadere le risposte in memoria. cloud/attesa.mjs, che controlla ogni minuto l'uscita delle ufficiali, usa 45 s:
+// prima rileggeva sempre la prima risposta e non le vedeva mai (le scopriva solo il giro dopo, fino a 20 minuti più tardi).
+// Negli altri script le risposte valgono per tutto il giro, come prima (meno richieste a ESPN).
+const born = new Map();
 function ej(url) {
-  if (cache.has(url) && Date.now() - born.get(url) > TTL) cache.delete(url);
+  const ttl = +process.env.ESPN_TTL || Infinity;
+  if (cache.has(url) && Date.now() - born.get(url) > ttl) cache.delete(url);
   if (!cache.has(url)) born.set(url, Date.now()), cache.set(url, (async () => {
     if (REPLAY) { const f = path.join(REPLAY, keyOf(url)); return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')).j : null; }
     for (let k = 0; k < 3; k++) {
