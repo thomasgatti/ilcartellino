@@ -6,6 +6,7 @@
 // Costa minuti di Actions solo mentre aspetta (repository privato: finestra stretta apposta). ATTESA_NO=1 lo salta (prove).
 import fs from 'node:fs';
 import './lib_node.mjs';
+process.env.ESPN_TTL ||= '45000';   // 9/12: con il ripiego ESPN ogni controllo deve rileggere la scheda, non la copia in memoria
 
 const now = () => Date.now() / 1000, MAX = 17 * 60, PASSO = 60;
 if (process.env.ATTESA_NO === '1') process.exit(0);

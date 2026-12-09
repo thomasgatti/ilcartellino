@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-<meta name="build" content="2026-12-08T22:40:52Z">
+<meta name="build" content="2026-12-09T01:19:00Z">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -939,7 +939,7 @@ function classificaHtml(m) {
     ${g.rows.map(r => { const s = hi(r[1], r); return `<tr class="${s ? 'me' : ''}" ${s ? `style="--tc:${col(s) || 'var(--ink)'}"` : ''}><td class="ps"><i style="background:${r[9] || 'transparent'}"></i>${r[0]}</td><td class="tm">${s ? `<span class="dot"></span>` : ''}${esc(r[1])}</td><td>${r[2]}</td><td class="vnp">${r[3]}</td><td class="vnp">${r[4]}</td><td class="vnp">${r[5]}</td><td class="gl">${r[6]}</td><td>${r[7] > 0 ? '+' : ''}${r[7]}</td><td class="pt">${r[8]}</td></tr>`; }).join('')}
     </tbody></table>
     ${g.legend && g.legend.length ? `<div class="clsleg">${g.legend.map(([t, c2]) => `<span><i style="background:${c2}"></i>${esc(t)}</span>`).join('')}</div>` : ''}</div>`).join('') +
-    `<p class="note">Classifica di FotMob${C.updated ? ', aggiornata ' + fmtDay(C.updated).toLowerCase() + ' alle ' + fmtTime(C.updated) : ''}.</p>`;
+    `<p class="note">Classifica di ${allMatches().some(x => x.id > 1e8) ? 'ESPN' : 'FotMob'}${C.updated ? ', aggiornata ' + fmtDay(C.updated).toLowerCase() + ' alle ' + fmtTime(C.updated) : ''}.</p>`;
 }
 const allMatches = () => [...ALL.matches, ...(CUP ? CUP.matches : []), ...(NAZ ? NAZ.matches : []), ...(XCUP ? XCUP.matches : [])];
 const compOf = id => NAZ && NAZ.matches.some(m => m.id === id) ? 'naz' : CUP && CUP.matches.some(m => m.id === id) ? 'ucl' : XCUP && XCUP.matches.some(m => m.id === id) ? 'extra' : 'sa';
@@ -1047,8 +1047,8 @@ function appTrisAtKickoff(m) {
 const trioPct = p => Number.isFinite(p) ? (p * 100).toFixed(1).replace('.', ',') + '%' : '–';
 function probNote(m) {
   const tipo = m.src === 'provv' ? 'PROVVISORIE' : 'PROBABILI';
-  const fonte = m.src === 'provv' ? 'ultima formazione e presenze da titolare nelle ultime giornate' : m.src === 'fotmob' ? 'FotMob' : 'consenso di 4 giornali';
-  const poi = m.src === 'provv' ? "le probabili dei giornali arrivano verso fine settimana e le ufficiali circa un'ora prima del calcio d'inizio" : "le ufficiali arrivano circa un'ora prima del calcio d'inizio";
+  const fonte = m.src === 'provv' ? 'ultima formazione e presenze da titolare nelle ultime giornate' : m.src === 'fotmob' ? (m.id > 1e8 ? 'ESPN' : 'FotMob') : 'consenso di 4 giornali';   // 9/12: gli id ESPN (≈ 4·10^8) dicono la fonte vera
+  const poi = m.src === 'provv' ? "le ufficiali arrivano circa un'ora prima del calcio d'inizio" : "le ufficiali arrivano circa un'ora prima del calcio d'inizio";
   return `<p class="probnote"><b>Formazioni ${tipo}</b> (${fonte}): ${poi}, quindi probabilità e tris cambieranno.</p>`;
 }
 function statusPill(m) {
@@ -1105,12 +1105,12 @@ function campoHtml(m, trio) {
     return `<div class="pitchwrap"><div class="pitchhead"><h3>Formazioni ufficiali</h3><span class="pill uff">Ufficiali</span></div><div class="picker">${team(m.espnXI[0], m.h, m.hc)}${team(m.espnXI[1], m.a, m.ac)}</div><p class="note">Titolari confermati da ESPN. Il campo con le percentuali compare al prossimo aggiornamento del modello.</p></div>`;
   }
   const lu = m.lu;
-  if (!lu || !lu.h.length) return `<p class="note">La formazione non è ancora disponibile: compare appena FotMob pubblica i possibili titolari (di solito 1-2 giorni prima della partita).</p>`;
+  if (!lu || !lu.h.length) return `<p class="note">La formazione non è ancora disponibile: compare con l’ultima formazione schierata da ciascuna squadra, poi diventa quella ufficiale circa un’ora prima del calcio d’inizio.</p>`;
   const uff = lu.t === 'standard' || m.uff;
   const prob = lu.t === 'predicted';
   const titolo = uff ? 'Formazioni ufficiali' : prob ? 'Formazioni probabili' : 'Possibili 11 titolari';
   const etichetta = uff ? 'Ufficiali' : prob ? '⚠ Probabili' : '⚠ Possibili titolari';
-  const nota = uff ? 'Titolari confermati.' : lu.t === 'lastStarting11' ? "Per ora è l'ultima formazione schierata da ciascuna squadra: diventerà quella probabile e poi quella ufficiale, circa un'ora prima del calcio d'inizio." : "Formazione probabile di FotMob: le ufficiali arrivano circa un'ora prima del calcio d'inizio.";
+  const nota = uff ? 'Titolari confermati.' : lu.t === 'lastStarting11' ? "Per ora è l'ultima formazione schierata da ciascuna squadra: quella ufficiale arriva circa un'ora prima del calcio d'inizio." : "Formazione probabile di FotMob: le ufficiali arrivano circa un'ora prima del calcio d'inizio.";
   const ps = players(m), last = s => String(s).normalize('NFD').replace(/[^\p{L} ]/gu, '').toLowerCase().trim().split(' ').pop();
   const tri = new Set(trio.map(x => x.n));
   const find = (name, side) => ps.find(x => x.side === side && last(x.n) === last(name));
@@ -1230,7 +1230,7 @@ function select(id) {
   panel.innerHTML = `
     <div class="mhead">
       <div class="mteams"><span class="mt">${teamMark(m.h, m.hc, true)}${m.h}</span><span class="mvs">–</span><span class="mt">${teamMark(m.a, m.ac, true)}${m.a}</span></div>
-      <div class="mwhen"><span>${fmtDay(m.ko)}, <b>${fmtTime(m.ko)}</b></span>${statusPill(m)}${m.derby ? '<span class="tag">Derby</span>' : ''}${m.hot ? '<span class="tag hot">Partita che conta</span>' : ''}${m.lgname ? `<span class="tag">${esc(m.lgname)}</span>` : ''}</div>${m.posta?.length ? `<div class="posta"><div class="pk">Posta in palio${m.girone ? ' · ' + esc(m.girone) : ''}</div><ul>${m.posta.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}${!m.pl.length ? '<p class="note">Il tris compare quando FotMob pubblica le formazioni (di solito 1-2 giorni prima della partita).</p>' : m.uff ? '' : waiting ? '<p class="note">Undici ufficiali disponibili. Le stime dei singoli si aggiornano al prossimo calcolo del modello.</p>' : locked(m) ? '' : probNote(m)}
+      <div class="mwhen"><span>${fmtDay(m.ko)}, <b>${fmtTime(m.ko)}</b></span>${statusPill(m)}${m.derby ? '<span class="tag">Derby</span>' : ''}${m.hot ? '<span class="tag hot">Partita che conta</span>' : ''}${m.lgname ? `<span class="tag">${esc(m.lgname)}</span>` : ''}</div>${m.posta?.length ? `<div class="posta"><div class="pk">Posta in palio${m.girone ? ' · ' + esc(m.girone) : ''}</div><ul>${m.posta.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}${!m.pl.length ? '<p class="note">Il tris compare quando sono disponibili le formazioni (di solito 2-3 giorni prima della partita).</p>' : m.uff ? '' : waiting ? '<p class="note">Undici ufficiali disponibili. Le stime dei singoli si aggiornano al prossimo calcolo del modello.</p>' : locked(m) ? '' : probNote(m)}
     </div>
     <div class="stats">
       <div class="stat"><span class="k">Arbitro</span><span class="v">${m.ref}</span>${m.refnote ? `<span class="k2">${m.refnote}</span>` : ''}</div>
