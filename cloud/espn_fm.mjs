@@ -41,7 +41,7 @@ function ej(url) {
       try {
         const r = await base(url, { signal: AbortSignal.timeout(15000) });
         if (r.ok) { const j = await r.json(); if (REC) { fs.mkdirSync(REC, { recursive: true }); fs.writeFileSync(path.join(REC, keyOf(url)), JSON.stringify({ url, j })); } return j; }
-        if (r.status === 400 || r.status === 404) return null;
+        if ((r.status === 400 || r.status === 404) && k > 0) return null;   // 9/12: un 404 passeggero di ESPN si riprova una volta prima di arrendersi
       } catch {}
       await sleep(800 * (k + 1));
     }
