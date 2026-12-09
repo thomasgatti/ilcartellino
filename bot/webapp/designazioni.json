@@ -1,0 +1,226 @@
+{
+ "_nota": "Designazioni AIA della Serie A lette dalla Lega Serie A (cloud/designazioni.mjs). arbitro/id: nome e id FotMob dall'archivio.",
+ "aggiornato": 1796781621,
+ "partite": [
+  {
+   "giornata": 13,
+   "h": "VENEZIA",
+   "a": "BOLOGNA",
+   "ko": null,
+   "id_partita": null,
+   "cognome": "COLOMBO",
+   "arbitro": "Andrea Colombo",
+   "id": 1001071417,
+   "letto": 1796781621
+  },
+  {
+   "giornata": 13,
+   "h": "FROSINONE",
+   "a": "PARMA",
+   "ko": null,
+   "id_partita": null,
+   "cognome": "BONACINA",
+   "arbitro": "Kevin Bonacina",
+   "id": 1001069037,
+   "letto": 1796781621
+  },
+  {
+   "giornata": 13,
+   "h": "TORINO",
+   "a": "LAZIO",
+   "ko": null,
+   "id_partita": null,
+   "cognome": "CHIFFI",
+   "arbitro": "Daniele Chiffi",
+   "id": 1001069629,
+   "letto": 1796781621
+  },
+  {
+   "giornata": 13,
+   "h": "INTER",
+   "a": "GENOA",
+   "ko": null,
+   "id_partita": null,
+   "cognome": "AYROLDI",
+   "arbitro": "Giovanni Ayroldi",
+   "id": 1001079040,
+   "letto": 1796781621
+  },
+  {
+   "giornata": 13,
+   "h": "UDINESE",
+   "a": "FIORENTINA",
+   "ko": null,
+   "id_partita": null,
+   "cognome": "LA PENNA",
+   "arbitro": "Federico La Penna",
+   "id": 1001080241,
+   "letto": 1796781621
+  },
+  {
+   "giornata": 13,
+   "h": "SASSUOLO",
+   "a": "NAPOLI",
+   "ko": null,
+   "id_partita": null,
+   "cognome": "GUIDA",
+   "arbitro": "Marco Guida",
+   "id": 1001073239,
+   "letto": 1796781621
+  },
+  {
+   "giornata": 13,
+   "h": "ROMA",
+   "a": "MONZA",
+   "ko": null,
+   "id_partita": null,
+   "cognome": "COLLU",
+   "arbitro": "Giuseppe Collu",
+   "id": 1001072382,
+   "letto": 1796781621
+  },
+  {
+   "giornata": 13,
+   "h": "COMO",
+   "a": "JUVENTUS",
+   "ko": null,
+   "id_partita": null,
+   "cognome": "MARIANI",
+   "arbitro": "Maurizio Mariani",
+   "id": 1001079030,
+   "letto": 1796781621
+  },
+  {
+   "giornata": 13,
+   "h": "LECCE",
+   "a": "ATALANTA",
+   "ko": null,
+   "id_partita": null,
+   "cognome": "DRIGO",
+   "arbitro": null,
+   "id": null,
+   "letto": 1796781621
+  },
+  {
+   "giornata": 13,
+   "h": "CAGLIARI",
+   "a": "MILAN",
+   "ko": null,
+   "id_partita": null,
+   "cognome": "DI BELLO",
+   "arbitro": "Marco Di Bello",
+   "id": 1001071238,
+   "letto": 1796781621
+  },
+  {
+   "giornata": 14,
+   "h": "BOLOGNA",
+   "a": "ROMA",
+   "ko": null,
+   "id_partita": null,
+   "cognome": "MARCENARO",
+   "arbitro": "Matteo Marcenaro",
+   "id": 1001070792,
+   "letto": 1796781621
+  },
+  {
+   "giornata": 14,
+   "h": "MONZA",
+   "a": "COMO",
+   "ko": null,
+   "id_partita": null,
+   "cognome": "MAZZONI",
+   "arbitro": null,
+   "id": null,
+   "letto": 1796781621
+  },
+  {
+   "giornata": 14,
+   "h": "FROSINONE",
+   "a": "INTER",
+   "ko": null,
+   "id_partita": null,
+   "cognome": "MARINELLI",
+   "arbitro": "Livio Marinelli",
+   "id": 1001080502,
+   "letto": 1796781621
+  },
+  {
+   "giornata": 14,
+   "h": "NAPOLI",
+   "a": "LECCE",
+   "ko": null,
+   "id_partita": null,
+   "cognome": "ZUFFERLI",
+   "arbitro": "Luca Zufferli",
+   "id": 1001070166,
+   "letto": 1796781621
+  },
+  {
+   "giornata": 14,
+   "h": "GENOA",
+   "a": "TORINO",
+   "ko": null,
+   "id_partita": null,
+   "cognome": "DI LORETO",
+   "arbitro": null,
+   "id": null,
+   "letto": 1796781621
+  },
+  {
+   "giornata": 14,
+   "h": "LAZIO",
+   "a": "ATALANTA",
+   "ko": null,
+   "id_partita": null,
+   "cognome": "SACCHI J.L.",
+   "arbitro": "Juan Luca Sacchi",
+   "id": 1001077179,
+   "letto": 1796781621
+  },
+  {
+   "giornata": 14,
+   "h": "JUVENTUS",
+   "a": "UDINESE",
+   "ko": null,
+   "id_partita": null,
+   "cognome": "ABISSO",
+   "arbitro": "Rosario Abisso",
+   "id": 1001072415,
+   "letto": 1796781621
+  },
+  {
+   "giornata": 14,
+   "h": "MILAN",
+   "a": "PARMA",
+   "ko": null,
+   "id_partita": null,
+   "cognome": "CHIFFI",
+   "arbitro": "Daniele Chiffi",
+   "id": 1001069629,
+   "letto": 1796781621
+  },
+  {
+   "giornata": 14,
+   "h": "VENEZIA",
+   "a": "SASSUOLO",
+   "ko": null,
+   "id_partita": null,
+   "cognome": "DOVERI",
+   "arbitro": "Daniele Doveri",
+   "id": 1001072626,
+   "letto": 1796781621
+  },
+  {
+   "giornata": 14,
+   "h": "FIORENTINA",
+   "a": "CAGLIARI",
+   "ko": null,
+   "id_partita": null,
+   "cognome": "BONACINA",
+   "arbitro": "Kevin Bonacina",
+   "id": 1001069037,
+   "letto": 1796781621
+  }
+ ]
+}
