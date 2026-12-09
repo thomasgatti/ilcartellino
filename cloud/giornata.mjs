@@ -102,12 +102,34 @@ function applyLayoutVs(m, j) {
 const norm = n => n.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^\p{L}]/gu, '');
 loadLib(['field_lineups.js']);
 
+// 9/12: squalifiche della Serie A dai comunicati del Giudice Sportivo (cloud/squalifiche.mjs → squalifiche.json). Contano solo
+// quelle con abbinamento «certo» e ancora «attive»; valgono per le gare di Serie A che il giocatore deve saltare.
+const SQUAL = (() => { try { return read(path.join(app, 'squalifiche.json')).squalifiche || []; } catch { return []; } })();
+const sqTeam = (s, nomi) => nomi.some(n => n && s.squadra && norm(n) === norm(s.squadra));
+// squalificati per una partita in pagina (m: id, ko, nomi delle squadre) o per una scheda (j: lega, squadre, orario)
+function squalificati({ id, ko, teams = [], nomi = [] }) {
+  return SQUAL.filter(s => s.abbinamento === 'certo' && s.stato === 'attiva' && s.giocatore_id &&
+    (s.gare || []).some(g => !g.giocata && (g.id === id || (Math.abs(g.ko - ko) < 3 * hour && (teams.includes(s.squadra_id) || sqTeam(s, nomi))))))
+    .map(s => ({ id: +s.giocatore_id, nome: s.giocatore, team: s.squadra_id }));
+}
+const squalificatiScheda = (id, j) => +(j.general?.leagueId ?? j.general?.parentLeagueId) !== 55 ? [] :
+  squalificati({ id, ko: Date.parse(j.general?.matchTimeUTCDate) / 1000, teams: (j.header?.teams || []).map(t => +t.id), nomi: (j.header?.teams || []).map(t => t.name) });
+const sqKey = list => list.map(x => x.id).sort((a, b) => a - b).join(',');
+
 async function prepareLineup(id, raw, verifiedOut = []) {
   const j = structuredClone(raw);
   const lineup = j.content.lineup;
   const excluded = new Set();
+  const sq = squalificatiScheda(id, j);
+  if (lineup.lineupType === 'standard') {
+    // le ufficiali hanno la precedenza: se c'è uno squalificato si tiene, ma lo si segnala (abbinamento o calendario da controllare)
+    const xi = new Set([lineup.homeTeam, lineup.awayTeam].flatMap(t => [...(t?.starters || []), ...(t?.subs || [])]).map(p => +p.id));
+    for (const s of sq) if (xi.has(s.id)) console.log(`::warning title=Squalificato nella distinta ufficiale::${s.nome} nella partita ${id}: vale la distinta, controllare squalifiche.json`);
+  }
   if (lineup.lineupType !== 'standard') {
     for (const id of verifiedOut) excluded.add(id);
+    for (const s of sq) excluded.add(s.id);
+    if (sq.length) console.log(`Partita ${id}: squalificati esclusi dalla formazione non ufficiale: ${sq.map(s => s.nome).join(', ')}`);
     for (const team of [lineup.homeTeam, lineup.awayTeam]) {
       for (const player of team.unavailable || []) {
         const reason = player.unavailability;
@@ -122,7 +144,7 @@ async function prepareLineup(id, raw, verifiedOut = []) {
     }
   }
   const abs = [...excluded].sort((a,b) => a-b);
-  const item = {id,j,excluded,abs};
+  const item = {id,j,excluded,abs,sq:lineup.lineupType === 'standard' ? [] : sq};
   prepared.set(id,item);
   item.line = globalThis.fieldExport(await globalThis.fieldLineups([id]));
   if (!item.line) throw new Error('Formazione in campo mancante');
@@ -442,8 +464,10 @@ function updateReferee(round, m, j) {
 }
 
 async function inspect(round) {
+  // 9/12: una squalifica nuova (o tolta) per una partita non ancora iniziata e senza ufficiali rifà subito la stima, a qualsiasi distanza dal via
+  const sqCambiate = m => round.comp === 'sa' && !m.uff && now < m.ko && sqKey(squalificati({id:m.id, ko:m.ko, nomi:[m.h, m.a]})) !== (m.sq_ids || []).join(',');
   const window = round.matches.filter(m => now < m.ko + 7 * 24 * hour && (
-    (now >= m.ko - 60 * hour && (!m.uff || now < m.ko + 45 * 60)) || (now >= m.ko + 75 * 60 && (!seen.has(m.id) || now < m.ko + 48 * hour))));
+    (now >= m.ko - 60 * hour && (!m.uff || now < m.ko + 45 * 60)) || (now >= m.ko + 75 * 60 && (!seen.has(m.id) || now < m.ko + 48 * hour)) || sqCambiate(m)));
   round.pending = [];
   round.finished = [];
   for (const m of window) {
@@ -453,7 +477,7 @@ async function inspect(round) {
       if (!status.started && updateReferee(round,m,j)) round.touched = true;
       if (!status.started && m.pl?.length) { const before = JSON.stringify(m.pl.map(r => r[5])); try { applyLayoutVs(m, j); } catch (err) { warn(m, err); }
         if (JSON.stringify(m.pl.map(r => r[5])) !== before) round.touched = true; }
-      if (now < m.ko - 36 * hour) continue;            // tra 60 e 36 ore prima: solo l'arbitro
+      if (now < m.ko - 36 * hour && !sqCambiate(m)) continue;            // tra 60 e 36 ore prima: solo l'arbitro (o una squalifica nuova)
       if (status.finished && !seen.has(m.id)) round.finished.push({m,j});
       // nelle 48 ore dopo la fine FotMob a volte corregge i cartellini (9/11: giallo di Musah passato a Diawara): riarchivia
       else if (status.finished && cardsChanged(m,j)) round.finished.push({m,j});
@@ -553,8 +577,11 @@ function applyForecast(round, exportRows) {
   for (const m of newMatches) {
     const e = exportRows.find(e => e.id === m.id);
     const old = former.get(m.id);
-    const {abs} = prepared.get(m.id);
+    const {abs, sq} = prepared.get(m.id);
     m.uff = Number(e.lt === 'standard');
+    // squalificati tolti da questa stima (id per riconoscere i cambi, nomi per la pagina); controllo: nessuno deve restare fra i giocatori
+    if (sq?.length) { m.sq_ids = sq.map(x => x.id).sort((a, b) => a - b); m.sq = sq.map(x => x.nome); } else { delete m.sq_ids; delete m.sq; }
+    for (const x of sq || []) if (m.pl.some(r => norm(r[0]) === norm(short(x.nome)))) console.log(`::warning title=Squalificato ancora in formazione::${x.nome} in ${m.h}-${m.a}`);
     m.src = e.lt === 'lastStarting11' ? 'provv' : 'fotmob';
     if (abs.length) m.abs = abs;
     try { applyLayoutVs(m, prepared.get(m.id).j); } catch (err) { warn(m, err); }
