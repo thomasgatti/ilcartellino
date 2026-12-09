@@ -30,8 +30,12 @@ const log = (...a) => console.log('ESPN:', ...a);
 let base = null;
 const cache = new Map();
 const keyOf = url => crypto.createHash('sha1').update(url).digest('hex').slice(0, 16) + '.json';
+// 9/12: le risposte restano valide 45 secondi. Prima restavano in memoria per tutto il giro: cloud/attesa.mjs, che controlla ogni minuto
+// l'uscita delle ufficiali, rileggeva sempre la prima risposta e non le vedeva mai (le scopriva solo il giro dopo, fino a 20 minuti più tardi).
+const TTL = 45000, born = new Map();
 function ej(url) {
-  if (!cache.has(url)) cache.set(url, (async () => {
+  if (cache.has(url) && Date.now() - born.get(url) > TTL) cache.delete(url);
+  if (!cache.has(url)) born.set(url, Date.now()), cache.set(url, (async () => {
     if (REPLAY) { const f = path.join(REPLAY, keyOf(url)); return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')).j : null; }
     for (let k = 0; k < 3; k++) {
       try {
@@ -53,7 +57,7 @@ const nrm = s => String(s || '').replace(/['’`ʼ]/g, '').replace(/ı/g, 'i').r
 const wPre = (a, b) => a.length >= 3 && b.length >= 3 && (a.startsWith(b) || b.startsWith(a));
 const STOP = new Set(['fc', 'cf', 'ac', 'as', 'ss', 'us', 'ssc', 'afc', 'sc', 'sv', 'vfb', 'vfl', 'tsg', 'fk', 'sk', 'nk', 'cd', 'ud', 'rc', 'rcd', 'sd', 'ca', 'club',
   'calcio', 'de', 'the', 'and', '1', '04', '05', '1899', '1846', '1907', '1909', '1913', 'bc', 'sl', 'if', 'bk', 'aik', 'kv', 'krc', 'ogc', 'osc', 'losc', 'stade']);
-const ALIAS = { internazionale: 'inter', 'bayern munich': 'bayern munchen', 'fc cologne': 'koln', cologne: 'koln', 'sporting lisbon': 'sporting cp',
+const ALIAS = { internazionale: 'inter', 'stade rennais': 'rennes', 'bayern munich': 'bayern munchen', 'fc cologne': 'koln', cologne: 'koln', 'sporting lisbon': 'sporting cp',
   'wolverhampton wanderers': 'wolverhampton wanderers', 'nottingham forest': 'nottingham forest', 'atletico de madrid': 'atletico madrid', 'man utd': 'manchester united' };
 const teamToks = n => { const j = nrm(n).join(' '); return nrm(ALIAS[j] || j).filter(t => !STOP.has(t)); };
 const fullEq = (a, b) => { const x = teamToks(a).join(' '), y = teamToks(b).join(' '); return x && x === y; };
@@ -82,7 +86,7 @@ let IDX = null;
 function idx() {
   if (IDX) return IDX;
   const dir = process.env.CARTELLINO_ARCHIVIO || path.resolve('dati/fotmob');
-  const teams = new Map(), players = new Map(), lgTeams = new Map();
+  const teams = new Map(), players = new Map(), lgTeams = new Map(), allNames = new Map();
   const files = fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => /_(2025-2026|2026-2027)\.json\.gz$/.test(f)) : [];
   for (const f of files) for (const m of Object.values(JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(dir, f)))))) {
     for (const t of [m.h, m.a]) {
@@ -98,10 +102,11 @@ function idx() {
       if (m.ts >= p.last) { p.name = r[1]; p.last = m.ts; }
       if (r[3] != null) p.pos[r[3]] = (p.pos[r[3]] || 0) + 1;
       P.set(r[0], p);
+      if (!allNames.has(r[0])) allNames.set(r[0], new Set()); allNames.get(r[0]).add(r[1]);   // tutti i nomi avuti in archivio (es. «Pedro Goncalves» e poi «Pote»)
     }
   }
   log(`archivio per gli abbinamenti: ${teams.size} squadre da ${files.length} file`);
-  return IDX = { teams, players, lgTeams };
+  return IDX = { teams, players, lgTeams, allNames };
 }
 const teamCache = new Map();
 function teamFm(t, lg) {   // t: squadra ESPN {id, displayName, ...} → {id FotMob, name FotMob}
@@ -126,7 +131,8 @@ const POS_ESPN = a => !a ? null : a === 'G' ? 0 : /^(CD|LB|RB|LWB|RWB|WB|D|SW)/.
 function playerFm(teamId, a, used) {   // a: atleta ESPN → {id, name, pos (posizione abituale FotMob)}
   const P = idx().players.get(teamId);
   const names = [a.fullName, a.displayName].filter(Boolean);
-  const sc = [...(P?.values() || [])].filter(p => !used?.has(p.id)).map(p => ({ p, s: Math.max(...names.map(n => nameScore(n, p.name))) })).filter(x => x.s);
+  const all = idx().allNames;   // 9/12: si confrontano tutti i nomi che il giocatore ha avuto in archivio, non solo l'ultimo
+  const sc = [...(P?.values() || [])].filter(p => !used?.has(p.id)).map(p => ({ p, s: Math.max(...names.flatMap(n => [...(all.get(p.id) || [p.name])].map(fm => nameScore(n, fm)))) })).filter(x => x.s);
   const top = Math.max(0, ...sc.map(x => x.s)), cands = sc.filter(x => x.s === top).sort((x, y) => y.p.last - x.p.last);
   // nome e cognome compatibili: il più recente; solo cognome (o una parola lunga in comune): soltanto se è l'unico
   const best = top >= 3 || cands.length === 1 ? cands[0] : null;
@@ -158,7 +164,7 @@ const OPTA_ROWS = {
   '3331': [[6,5,4],[2,8,3],[10,7,11],[9]],
   '3412': [[6,5,4],[2,7,8,3],[9],[10,11]],
   '3421': [[6,5,4],[2,7,8,3],[10,11],[9]],
-  '3511': [[5,6,4],[2,7,11,8,3],[10],[9]],
+  '3511': [[6,5,4],[2,7,11,8,3],[10],[9]],   // 9/12: difesa da destra a sinistra 6-5-4 (CD-R, CD, CD-L) come negli altri moduli a tre
   '4132': [[2,5,6,3],[4],[7,8,11],[9,10]],
   '4141': [[2,5,6,3],[4],[7,8,10,11],[9]],
   '4222': [[2,5,6,3],[4,8],[7,11],[10,9]],
