@@ -321,7 +321,7 @@ async function details(eventId) {
       status: { utcTime: new Date(ko * 1000).toISOString(), started, finished, cancelled, awarded: false, scoreStr: started ? `${score(Hc)} - ${score(Ac)}` : undefined,
         liveTime: { short: cp.status?.displayClock || '' }, reason: { short: ty.shortDetail || '' } } },
     content: { lineup: { matchId: +eventId, lineupType: type, homeTeam: strip(H), awayTeam: strip(A) },
-      matchFacts: { infoBox: {}, events: { events: evs } }, playerStats: type === 'standard' && started ? playerStats : null, ...(stats ? { stats } : {}) },
+      matchFacts: { infoBox: referee(th, ta, ko), events: { events: evs } }, playerStats: type === 'standard' && started ? playerStats : null, ...(stats ? { stats } : {}) },
   };
 }
 
@@ -392,6 +392,16 @@ async function leagues(lg) {
 }
 
 // ---------- partite già in pagina con id FotMob → evento ESPN ----------
+// 9/12: arbitro designato (Serie A) da bot/webapp/designazioni.json, scritto da cloud/designazioni.mjs con le designazioni della Lega Serie A.
+// Nome e id sono quelli dell'archivio FotMob, come nelle schede di FotMob: il modello ritrova così le medie dell'arbitro.
+let DESIG = null;
+function referee(th, ta, ko) {
+  if (!DESIG) { try { DESIG = JSON.parse(fs.readFileSync(path.resolve('bot/webapp/designazioni.json'), 'utf8')).partite || []; } catch { DESIG = []; } }
+  const d = DESIG.find(p => (p.ko == null || Math.abs(p.ko - ko) < 3 * day) && (fullEq(p.h, th.name) || teamScore(p.h, th.name)) && (fullEq(p.a, ta.name) || teamScore(p.a, ta.name)));
+  if (!d) return {};
+  const nome = d.arbitro || d.cognome.toLowerCase().replace(/(^|[\s'])(\p{L})/gu, (x, a, b) => a + b.toUpperCase());
+  return { Referee: { id: d.id ?? null, text: nome, fonte: 'Lega Serie A (designazioni AIA)' } };
+}
 let HINTS = null;
 function hints() {
   if (HINTS) return HINTS;
