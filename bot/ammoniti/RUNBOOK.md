@@ -917,3 +917,27 @@ Domanda del proprietario: perché le modifiche al cartellino si vedono subito e 
 - **Primo giro reale (9/12)**: 160 partite nuove in 21 campionati, Serie A 12 (Lecce-Atalanta e Cagliari-Milan della 13ª, tutta la 14ª) con l'arbitro. Ricostruito il modello: 240 righe nuove di Serie A, gialli attesi 28,2 contro 32 veri. Si riprende anche il download quotidiano delle quote di football-data (era saltato dal 1/12 perché il passo prima falliva).
 - **Disposizione indicativa**: i moduli con i posti ESPN verificati sulle partite vere sono in `VERIFIED` (`espn_fm.mjs`); per gli altri, o quando i posti non tornano, il modulo esce con «~» e il sito scrive sotto il campo «Disposizione in campo indicativa». Titolari e percentuali non cambiano.
 - Restano: arbitri della Champions; quote «giocatore ammonito» (OddsPapi, metà dicembre); rami vecchi da cancellare a mano su GitHub (il proxy della sessione non permette di cancellarli).
+
+## Squalifiche della Serie A dai comunicati del Giudice Sportivo (9/12/2026)
+- Problema: con FotMob chiuso le formazioni non ufficiali arrivano da ESPN, che non dà gli indisponibili. Gli squalificati restavano nell'ultima formazione, fra i selezionabili e potevano entrare nel tris. Casi della 15ª: Fabbian (Parma, 2 giornate), Mendy (Cagliari, 2), Bowie (Sassuolo), Dele-Bashiru (Lazio), Deiola (Cagliari), Gaspar (Lecce), dal comunicato n. 73. Più Kolo Muani (Juventus, 2 giornate dal n. 66).
+- `cloud/squalifiche.mjs` (passo del workflow Giornata prima di `giornata.mjs`, con `npm install pdfjs-dist@4.10.38`):
+  - Legge i comunicati ufficiali della stagione dall'archivio documenti della Lega: `https://dapi.legaseriea.it/v2/content/it-it/documents/giudice-sportivo-serie-a-enilive-<2026-2027>-<N>a-giornata` → `file.downloadUrl` (PDF; l'indirizzo senza `fl_attachment` risponde 401). Il testo esce da `cloud/pdf_testo.mjs`.
+  - Prende solo la sezione «b) CALCIATORI», le righe sotto «SQUALIFICA PER <n> GIORNAT… EFFETTIV… DI GARA» o «SQUALIFICA FINO AL / A TUTTO IL <data>».
+  - Abbina per id. Squadra: nome → id dell'archivio o del calendario. Giocatore: cognome e nomi → id dell'archivio fra i giocatori la cui ultima squadra è quella. Si accettano «Dele-Bashiru», «Soulé ← SOULE MALVANO» e «Veiga ← DE MELO VEIGA». Se non è unico, l'abbinamento è «incerto» e non si esclude nessuno (es. «PEREZ MUNOZ Enrique» = Kike Pérez, «PEREIRA GONÇALVES Pedro»).
+  - Gare da saltare: le prime n gare di Serie A della squadra dopo la pubblicazione del comunicato, in ordine di data, senza le rinviate. Giocate dall'archivio, prossime dal calendario. Una seconda squalifica parte dopo la prima. Stato «attiva» o «scontata», con la gara del rientro.
+  - Scrive `bot/webapp/squalifiche.json`. I comunicati già letti restano in memoria; si rileggono solo quelli delle ultime due giornate (rettifiche).
+- `cloud/giornata.mjs`:
+  - In `prepareLineup` toglie gli squalificati certi e attivi di quella partita dalle formazioni non ufficiali (titolari, panchina e `extra` di `fmPredict3`). Vale per la prima generazione e per ogni aggiornamento, quindi i giocatori non restano fra i selezionabili né nel tris.
+  - Solo Serie A (`leagueId` 55). Le ufficiali hanno la precedenza: se uno squalificato è in distinta resta, con un avviso nel log.
+  - Una squalifica nuova o tolta per una partita non iniziata rifà subito la stima, anche oltre le 36/60 ore (`m.sq_ids`).
+  - Nella partita: `m.sq` (nomi) e `m.sq_ids` (chiavi nuove; la pagina non le legge).
+- Prova (Giornata in «Solo prova» sul ramo, con il nuovo passo «Riepilogo della prova» = `cloud/prova_riepilogo.mjs`):
+  - Comunicati letti dalla 1ª alla 14ª; i 6 casi più Kolo Muani abbinati tutti con certezza.
+  - Kolo Muani: Juventus-Udinese segnata come già saltata, escluso da Juventus-Monza, rientro a Roma-Juventus.
+  - Fabbian e Mendy: due gare ciascuno (Parma-Fiorentina e Sassuolo-Parma; Cagliari-Venezia e Torino-Cagliari).
+  - Veiga: squalifica scontata a Napoli-Lecce, resta in Lecce-Sassuolo.
+  - Rifatte le 5 partite interessate; nessuno squalificato fra i giocatori. Deiola esce dal tris di Cagliari-Venezia.
+  - Le altre partite non cambiano. Modello e pesi invariati.
+- Limiti:
+  - Le decisioni d'appello (Corte Sportiva d'Appello) non sono lette: se riducono una squalifica, il blocco resta finché non è scontato per il comunicato originale.
+  - Champions e altre coppe: nessuna fonte ufficiale letta, quindi nessun blocco.
