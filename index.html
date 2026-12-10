@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-<meta name="build" content="2026-12-10T11:41:19Z">
+<meta name="build" content="2026-12-10T11:45:14Z">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -944,11 +944,12 @@ function classificaHtml(m) {
 const allMatches = () => [...ALL.matches, ...(CUP ? CUP.matches : []), ...(NAZ ? NAZ.matches : []), ...(XCUP ? XCUP.matches : [])];
 const compOf = id => NAZ && NAZ.matches.some(m => m.id === id) ? 'naz' : CUP && CUP.matches.some(m => m.id === id) ? 'ucl' : XCUP && XCUP.matches.some(m => m.id === id) ? 'extra' : 'sa';
 const COMP_NAME = { sa: 'Serie A', ucl: 'Champions', extra: 'EXTRA', naz: 'Nazionali' };
-// Champions, Nazionali ed EXTRA compaiono nel menu da 2 giorni prima della prima partita fino a 36 ore dopo l'ultima
+// Champions e Nazionali compaiono nel menu da 2 giorni prima della prima partita fino a 36 ore dopo l'ultima;
+// EXTRA (10/12, richiesta del proprietario) appena c'è una partita in programma, a qualsiasi distanza, e fino a 36 ore dopo l'ultima
 // anteprima: con ?tutte nell'indirizzo (e fino a sabato 14/11, per la revisione grafica) si vedono tutte le sezioni
 const ANTEPRIMA = /[?&]tutte\b/.test(location.search) || Date.now() < Date.parse('2026-11-14T00:00:00Z');
 const compVisible = c => { if (c === 'sa') return true; if (c === 'angoli') return !!ANG; if (ANTEPRIMA) return !!cupOf(c); const ms = (cupOf(c) || {}).matches, now = Date.now() / 1000;
-  return !!(ms && ms.some(m => m.ko > now - 36 * 3600 && m.ko < now + 48 * 3600)); };
+  return !!(ms && ms.some(m => m.ko > now - 36 * 3600 && (c === 'extra' || m.ko < now + 48 * 3600))); };
 // non usato più dall'interfaccia: il fattore personale manuale è stato tolto (state.boost resta vuoto)
 const ROLE = { D: 'Difensore', M: 'Centrocampista', F: 'Attaccante' };
 const fmtTime = ts => new Intl.DateTimeFormat('it-IT', { timeZone: 'Europe/Rome', hour: '2-digit', minute: '2-digit' }).format(ts * 1000);
