@@ -45,7 +45,8 @@ const get = async u => { for (let k = 0; k < 4; k++) { try { const r = await fet
 const short = n => { const w = String(n || '').trim().split(/\s+/); return w.length > 1 ? w[0][0] + '. ' + w.slice(1).join(' ') : w[0]; };
 
 // --- quando ricalcolare: ogni 3 ore, oppure se una partita inizia entro 2 ore senza formazioni ufficiali, oppure se c'è un esito da archiviare
-const due = ex.matches.some(m => (m.ko > now && m.ko - now < 2 * hour && !m.uff) || now > m.ko + 2.5 * hour) || !!process.env.EXTRA_RIFAI;
+const due = ex.matches.some(m => (m.ko > now && m.ko - now < 2 * hour && !m.uff) || now > m.ko + 2.5 * hour) || !!process.env.EXTRA_RIFAI
+  || ex.storico.some(r => r.ko >= Date.UTC(2026, 11, 1) / 1000 && (r.cv || 0) < CARTELLINI_V);   // 10/12: esiti da rileggere (cartellini ESPN)
 if (!FORCE && ex.selectionVersion === SELECTION_VERSION && now - (ex.updated || 0) < 3 * hour && !due) { console.log('EXTRA: niente da fare'); process.exit(0); }
 
 loadLib(['fotmob_scrape.js', 'fm_model.js', 'field_lineups.js']);
