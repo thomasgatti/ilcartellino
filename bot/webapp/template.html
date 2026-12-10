@@ -734,7 +734,6 @@ html { overflow-y: scroll; scrollbar-gutter: stable; }
 .toprow .comps { min-width: 0; }
 .vai-nba { flex: none; display: inline-flex; align-items: center; gap: 6px; font: 700 14px var(--body); white-space: nowrap; text-decoration: none; color: #fff; padding: 7px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.18); background: linear-gradient(90deg, #c8102e, #1d428a); box-shadow: 0 0 12px rgba(200,16,46,.3); }
 .vai-nba:hover, .vai-nba:focus-visible { filter: brightness(1.12); }
-:root[data-comp="extra"] #meta span { background: rgba(10, 8, 48, .78); color: #eef0ff; padding: 3px 10px; border-radius: 999px; box-shadow: 0 0 0 1px rgba(255,255,255,.08); backdrop-filter: blur(3px); }
 #sez-angoli { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
 :root[data-comp="angoli"] footer .how { display: none; }
 .ang-teams .chip { box-shadow: 0 0 0 1px rgba(255,255,255,.4); }
@@ -1579,7 +1578,7 @@ function focusPanel(btn) {
 }
 function paintHeader() {
   document.getElementById('hdr-round').textContent = state.comp === 'extra' ? '· EXTRA' : state.comp === 'naz' ? '· Nazionali' : state.comp === 'ucl' ? `· Champions ${DATA.round}ª` : `· Giornata ${DATA.round}ª`;
-  document.getElementById('meta').innerHTML = state.comp === 'extra' ? '<span>Big match esteri e coppe nazionali</span>' : `<span>${state.comp === 'naz' ? 'UEFA Nations League' : state.comp === 'ucl' ? 'Champions' : 'Serie A'} <b>${DATA.season}</b></span>`;
+  document.getElementById('meta').innerHTML = state.comp === 'extra' ? `<span>EXTRA <b>${DATA.season}</b></span>` : `<span>${state.comp === 'naz' ? 'UEFA Nations League' : state.comp === 'ucl' ? 'Champions' : 'Serie A'} <b>${DATA.season}</b></span>`;
   document.getElementById('lnote').textContent = DATA.lineups_note || '';
 }
 const compInView = c => { const b = document.getElementById('comp-' + c), bar = b.parentElement; bar.scrollLeft = b.offsetLeft - bar.offsetLeft - (bar.clientWidth - b.clientWidth) / 2; };
