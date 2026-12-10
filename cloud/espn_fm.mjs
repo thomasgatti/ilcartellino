@@ -263,6 +263,8 @@ async function lastXI(slug, espnTeam, before, team) {
   return null;
 }
 
+// RAMO DI PROVA (non unire): arbitri indicati dal proprietario per le stime private
+const ARB_PRIV = { 401915493: 'Daniel Siebert', 401915793: 'Gustavo Fernandes Correia' };
 async function details(eventId) {
   const j = await ej(SITE + 'all/summary?event=' + eventId);
   const cp = j?.header?.competitions?.[0]; if (!cp) return null;
@@ -343,7 +345,7 @@ async function details(eventId) {
       status: { utcTime: new Date(ko * 1000).toISOString(), started, finished, cancelled, awarded: false, scoreStr: started ? `${score(Hc)} - ${score(Ac)}` : undefined,
         liveTime: { short: cp.status?.displayClock || '' }, reason: { short: ty.shortDetail || '' } } },
     content: { lineup: { matchId: +eventId, lineupType: type, homeTeam: strip(H), awayTeam: strip(A) },
-      matchFacts: { infoBox: referee(th, ta, ko), events: { events: evs } }, playerStats: type === 'standard' && started ? playerStats : null, ...(stats ? { stats } : {}) },
+      matchFacts: { infoBox: ARB_PRIV[eventId] ? { Referee: { text: ARB_PRIV[eventId] } } : referee(th, ta, ko), events: { events: evs } }, playerStats: type === 'standard' && started ? playerStats : null, ...(stats ? { stats } : {}) },
   };
 }
 
