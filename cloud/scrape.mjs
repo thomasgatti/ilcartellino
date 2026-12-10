@@ -9,6 +9,7 @@ import fs from 'node:fs'; import path from 'node:path'; import zlib from 'node:z
 // versione di una partita sostituisce quella ESPN.
 process.env.ESPN_PASSATO_GIORNI ||= '14';
 loadLib(['fotmob_scrape.js', 'deep_scrape.js']);
+const { CARTELLINI_V } = await import('./espn_fm.mjs');
 const OUT = process.argv[2] || 'dati', MAXMIN = +(process.argv[3] || 300), T0 = Date.now(); fs.mkdirSync(OUT, { recursive: true });
 const S = (a, b) => { const r = []; for (let y = a; y <= b; y++) r.push(y + '/' + (y + 1)); return r; };
 export const SPEC = { 55: S(2020, 2026), 42: S(2021, 2026), 73: S(2023, 2026), 10216: S(2023, 2026),
@@ -29,13 +30,15 @@ outer: for (const [lg, seasons] of Object.entries(process.env.SCRAPE_SET === 'na
   const L = await get('/api/data/leagues?id=' + lg + '&season=' + encodeURIComponent(s)); if (!Array.isArray(L?.fixtures?.allMatches)) { calKo++; console.log(L ? 'calendario senza partite (risposta incompleta)' : 'niente calendario', lg, s); continue; } calOk++;   // 17/11: un JSON senza calendario non conta come arrivato
   const espn = L.details?.fonte === 'espn';
   if (espn && s !== seasons[seasons.length - 1]) continue;   // ESPN dà solo la stagione in corso
-  const todo = (L.fixtures?.allMatches || []).filter(m => m.status?.finished && !m.status?.cancelled && !have[m.id]).map(m => +m.id);
+  // 10/12: le partite ESPN salvate con la lettura vecchia dei cartellini (rigori segnati scambiati per rossi) si riscaricano una volta
+  const vecchia = x => x?.fonte === 'espn' && (x.cv || 0) < CARTELLINI_V;
+  const todo = (L.fixtures?.allMatches || []).filter(m => m.status?.finished && !m.status?.cancelled && (!have[m.id] || vecchia(have[m.id]))).map(m => +m.id);
   let i = 0, n = 0;
   await Promise.all([0, 1, 2, 3].map(async () => { while (i < todo.length) { const id = todo[i++]; const j = await get('/api/data/matchDetails?matchId=' + id); if (!j) { detKo++; continue; }
     try { const m = fmParse(j, s); m.lg = +lg; m.x = deepExtra(j);
-      if (j.general?.fonte === 'espn') { for (const r of m.pl) { r[8] = r[9] = r[10] = r[11] = r[14] = null; } m.x = null; m.fonte = 'espn'; }
+      if (j.general?.fonte === 'espn') { for (const r of m.pl) { r[8] = r[9] = r[10] = r[11] = r[14] = null; } m.x = null; m.fonte = 'espn'; m.cv = CARTELLINI_V; }
       // la stessa partita con l'altro id (ESPN o FotMob): vale quella FotMob, più completa
-      const twin = Object.keys(have).find(k => have[k].h?.[0] === m.h[0] && have[k].a?.[0] === m.a[0] && Math.abs(have[k].ts - m.ts) < 6 * 3600);
+      const twin = Object.keys(have).find(k => +k !== id && have[k].h?.[0] === m.h[0] && have[k].a?.[0] === m.a[0] && Math.abs(have[k].ts - m.ts) < 6 * 3600);
       if (twin) { if (m.fonte === 'espn' || have[twin].fonte !== 'espn') { await sleep(80); continue; } delete have[twin]; }
       // 17/11: nelle 48 ore dopo la partita si salva solo un tabellino completo (punteggi, cronaca, minuti dei titolari), altrimenti
       // si riprova al prossimo giro, perché una partita salvata non viene più riscaricata. Dopo si salva com'è: per alcuni campionati

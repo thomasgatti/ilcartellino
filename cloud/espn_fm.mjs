@@ -223,7 +223,10 @@ function approximateLayout(formation, starters) {   // fallback storico solo per
 
 // ---------- tabellino ----------
 const clockMin = e => { const m = String(e?.clock?.displayValue || '').match(/^(\d+)'?(?:\+(\d+))?/); return m ? [+m[1], +(m[2] || 0)] : [Math.round((e?.clock?.value || 0) / 60), 0]; };
-const cardOf = t => /second yellow|yellow.*red/i.test(t) ? 'YellowRed' : /red/i.test(t) ? 'Red' : /yellow/i.test(t) ? 'Yellow' : null;
+// 10/12: serve la parola «card». Prima /red/ prendeva anche «Penalty - Scored» (scoRED): ogni rigore segnato diventava un rosso
+// al rigorista (Guirassy in Dortmund-Inter del 9/12), negli esiti e nell'archivio delle partite ESPN dal 1/12.
+export const CARTELLINI_V = 2;   // versione della lettura dei cartellini ESPN (esiti e archivio si rileggono una volta se più vecchi)
+export const cardOf = t => !/\bcard\b/i.test(t) ? null : /second yellow|yellow.*red/i.test(t) ? 'YellowRed' : /red/i.test(t) ? 'Red' : /yellow/i.test(t) ? 'Yellow' : null;
 const stat = (p, n) => { const v = (p.stats || []).find(s => s.name === n)?.value; return Number.isFinite(+v) ? +v : 0; };
 const validFormation = f => /^\d(?:-\d){1,4}$/.test(f || '') && f.split('-').reduce((s, n) => s + +n, 0) === 10;
 

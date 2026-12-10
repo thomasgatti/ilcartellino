@@ -10,6 +10,7 @@ import { loadLib } from './lib_node.mjs';
 import { makeTagger } from './etichette.mjs';
 import { loadContesto } from './contesto.mjs';
 import { updateQuoteLive } from './quote_live.mjs';
+import { CARTELLINI_V } from './espn_fm.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const app = path.join(root, 'bot/webapp');
@@ -679,16 +680,43 @@ function archiveResult(round, m, j) {
     falli:Object.fromEntries(Object.entries(fl).map(([p,row]) => [p,row[0]])),
     falli_subiti:Object.fromEntries(Object.entries(fl).map(([p,row]) => [p,row[1]])),
     sostituzioni:sub,...(Array.isArray(corners) && corners.length === 2 && corners.every(Number.isFinite) ? {angoli:corners} : {}),
-    ...(m.odds ? {quote_1x2:m.odds} : {}), ...(m.line != null ? {linea_cartellini:m.line, ...(m.line_est ? {linea_stimata:1} : {})} : {}),tris_app:prior.trio.map(({n,p}) => ({n,p})),...(typeof prior.uff === 'boolean' ? {tris_app_uff:prior.uff} : {}),tris_app_revisione:prior.revised,aggiornato:new Date().toISOString(),
+    ...(m.odds ? {quote_1x2:m.odds} : {}), ...(m.line != null ? {linea_cartellini:m.line, ...(m.line_est ? {linea_stimata:1} : {})} : {}),tris_app:prior.trio.map(({n,p}) => ({n,p})),...(typeof prior.uff === 'boolean' ? {tris_app_uff:prior.uff} : {}),tris_app_revisione:prior.revised,aggiornato:new Date().toISOString(),...(j.general?.fonte === 'espn' ? {cv:CARTELLINI_V} : {}),
   });
   seen.add(m.id);
   console.log('Archiviata',m.h,m.a,rawScore);
+}
+
+// 10/12: rilettura una tantum degli esiti archiviati dal 1/12 (dati ESPN) con la lettura vecchia dei cartellini, che trasformava
+// ogni rigore segnato in un rosso al rigorista (e un cartellino in meno o in più cambia gli ammoniti del tris nello storico).
+// Si ricalcola solo l'elenco degli ammoniti, con gli stessi nomi dei falli dell'esito; tris, probabilità e il resto non cambiano.
+// Le partite ancora in pagina nelle 48 ore dopo il via le rilegge il controllo normale (cardsChanged → archiveResult).
+const ESPN_DAL = Date.UTC(2026, 11, 1) / 1000;
+async function ricontrollaEsiti(inPagina) {
+  let n = 0;
+  for (const r of results.filter(r => r.ko >= ESPN_DAL && (r.cv || 0) < CARTELLINI_V && r.ko < now - 3 * hour && !inPagina.has(r.matchId))) {
+    try {
+      const j = await matchDetails(r.matchId);
+      if (!j?.header?.status?.finished || j.general?.fonte !== 'espn') { r.cv = CARTELLINI_V; continue; }
+      const chiavi = new Map(Object.keys(r.falli || {}).map(k => [norm(k), k]));
+      const nuovi = [...new Set((j.content?.matchFacts?.events?.events || []).filter(e => e.type === 'Card' && e.player?.name && ['Yellow','YellowRed','Red'].includes(e.card))
+        .map(e => chiavi.get(norm(short(e.player.name)))).filter(Boolean))];
+      if (chiavi.size < 22) { console.warn(`Ricontrollo ${r.partita}: falli dell'esito incompleti, salto`); continue; }
+      const prima = r.ammoniti;
+      if (JSON.stringify([...prima].sort()) !== JSON.stringify([...nuovi].sort())) {
+        console.log(`Esito corretto (cartellini ESPN): ${r.partita} · tolti ${prima.filter(x => !nuovi.includes(x)).join(', ') || '–'} · aggiunti ${nuovi.filter(x => !prima.includes(x)).join(', ') || '–'}`);
+        r.ammoniti = nuovi; r.corretto = new Date().toISOString(); n++;
+      }
+      r.cv = CARTELLINI_V;
+    } catch (e) { console.warn(`Ricontrollo ${r.partita}: ${e.message}`); }
+  }
+  return n;
 }
 
 try {
   const changedIds = [];
   const trisIds = [];
   let finished = 0;
+  finished += await ricontrollaEsiti(new Set(rounds.flatMap(r => r.matches.filter(m => now < m.ko + 48 * hour).map(m => m.id))));
   for (const round of rounds) {
     await inspect(round);
     for (const {m,j} of round.finished) {

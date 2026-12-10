@@ -6,6 +6,7 @@
 import fs from 'node:fs'; import path from 'node:path'; import zlib from 'node:zlib';
 import { loadLib } from './lib_node.mjs';
 import { makeTagger } from './etichette.mjs';
+import { CARTELLINI_V } from './espn_fm.mjs';
 
 const HIST = process.argv[2] || 'dati/fotmob', XDIR = process.argv[3] || 'dati/extra';
 const DATA = 'bot/webapp/data.json', CFG = 'bot/webapp/extra_scelte.json';
@@ -72,7 +73,8 @@ function esito(m, j) {
   return { id: m.id, comp: m.comp, h: m.h, a: m.a, hc: m.hc, ac: m.ac, ko: m.ko, finale: `${H[0].score}-${H[1].score}`, tris: m.tris, ...(m.rifatto ? { rifatto: 1 } : {}),
     angoli_prev: m.corners ? [m.corners.h.mu, m.corners.a.mu] : m.angoli_prev ?? null,
     lati: m.pl ? Object.fromEntries(Object.entries(m.pl.reduce((o, r) => ((o[r[0]] ||= new Set()).add(r[1]), o), {})).map(([n, v]) => [n, [...v]])) : m.lati,
-    ammoniti: cards, sostituzioni: subs, sost_lato: subsLato, angoli: Array.isArray(corners) && corners.every(Number.isFinite) ? corners : null };
+    ammoniti: cards, sostituzioni: subs, sost_lato: subsLato, angoli: Array.isArray(corners) && corners.every(Number.isFinite) ? corners : null,
+    ...(j.general?.fonte === 'espn' ? { cv: CARTELLINI_V } : {}) };
 }
 // 3/12: EXTRA_RIFAI=id,id ricalcola partite già iniziate o finite sulle formazioni ufficiali (titolari veri), come se il ricalcolo
 // fosse arrivato prima del via (2/12 il ripiego ESPN è andato online dopo il fischio d'inizio). In questo giro non si archiviano.
@@ -101,9 +103,12 @@ for (const m of [...ex.matches]) {
 // Correzioni di FotMob nelle 48 ore dopo l'archiviazione (o dopo il via per gli esiti senza `archiviato`), dal giro successivo.
 // Si confrontano punteggio, cartellini, cambi e angoli. Se la nuova risposta ha la cronaca vuota mentre l'esito ne aveva una,
 // la si applica solo se si ripete uguale al giro dopo (una risposta vuota passeggera non azzera un esito valido).
-for (const r of ex.storico.filter(r => !appena.has(r.id) && now < (r.archiviato || r.ko) + 2 * day)) {
+// 10/12: in più, una volta, gli esiti dal 1/12 letti con la vecchia lettura ESPN dei cartellini (rigori segnati scambiati per rossi).
+const vecchiaLettura = r => r.ko >= Date.UTC(2026, 11, 1) / 1000 && (r.cv || 0) < CARTELLINI_V;
+for (const r of ex.storico.filter(r => !appena.has(r.id) && (now < (r.archiviato || r.ko) + 2 * day || vecchiaLettura(r)))) {
   try {
     const j = await get('/api/data/matchDetails?matchId=' + r.id), n = j && esito(r, j); if (!n) continue;
+    if (j.general?.fonte === 'espn' || vecchiaLettura(r)) r.cv = CARTELLINI_V;
     const firma = x => JSON.stringify([x.finale, x.ammoniti, x.sost_lato || x.sostituzioni, x.angoli]);
     if (firma(n) === firma(r)) { delete r.in_attesa; continue; }
     const svuota = !n.ammoniti.length && !Object.keys(n.sostituzioni).length && (r.ammoniti.length || Object.keys(r.sostituzioni || {}).length);
