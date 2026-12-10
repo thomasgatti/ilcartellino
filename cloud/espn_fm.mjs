@@ -292,8 +292,20 @@ async function details(eventId) {
       evs.push({ type: 'Substitution', time, overloadTime: over, isHome, swap: [pin, pout] });
       subIn.set(+e.participants[0].athlete.id, time); subOut.set(+e.participants[1].athlete.id, time);
     } else if (cardOf(t)) {
-      const p = who(0); if (!p) continue;
-      const card = cardOf(t); if (card !== 'Yellow') redAt.set(+e.participants[0].athlete.id, time);
+      let p = who(0); if (!p) continue;
+      // 10/12: ESPN a volte cambia il giocatore collegato al cartellino ma lascia la cronaca com'era (Arsenal-Real Madrid del 9/12:
+      // cronaca «Denzel Dumfries (Real Madrid) is shown the yellow card», giocatore collegato Konaté, che nessun'altra fonte ammonisce).
+      // Se la cronaca nomina un altro giocatore della stessa squadra che è in distinta, vale la cronaca.
+      const nt = (e.text || '').match(/^(?:second yellow card to )?(.+?) \([^()]+\)(?: is shown the| has been sent off| for |\.|$)/i)?.[1];
+      if (nt && type === 'standard') {
+        const k = x => String(x || '').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^a-z]/g, '');
+        const hit = [...byEspn.values()].filter(b => b.home === isHome && k(b.r.p.athlete?.displayName) === k(nt));
+        if (hit.length === 1 && hit[0].r.f.id !== p.id) {
+          console.warn(`ESPN ${eventId}: cartellino del ${time}' collegato a ${p.name}, la cronaca dice ${hit[0].r.f.name}: vale la cronaca`);
+          p = { id: hit[0].r.f.id, name: hit[0].r.f.name };
+        }
+      }
+      const card = cardOf(t); if (card !== 'Yellow') redAt.set(+([...byEspn].find(([, b]) => b.r.f.id === p.id)?.[0] ?? e.participants[0].athlete.id), time);
       evs.push({ type: 'Card', card, time, overloadTime: over, isHome, player: p, playerId: p.id });
     } else if (/^goal|own goal|penalty - scored/i.test(t) && e.scoringPlay) {
       evs.push({ type: 'Goal', time, overloadTime: over, isHome, player: who(0) });
