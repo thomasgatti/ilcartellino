@@ -698,9 +698,14 @@ async function ricontrollaEsiti(inPagina) {
       const j = await matchDetails(r.matchId);
       if (!j?.header?.status?.finished || j.general?.fonte !== 'espn') { r.cv = CARTELLINI_V; continue; }
       const chiavi = new Map(Object.keys(r.falli || {}).map(k => [norm(k), k]));
-      const nuovi = [...new Set((j.content?.matchFacts?.events?.events || []).filter(e => e.type === 'Card' && e.player?.name && ['Yellow','YellowRed','Red'].includes(e.card))
-        .map(e => chiavi.get(norm(short(e.player.name)))).filter(Boolean))];
-      if (chiavi.size < 22) { console.warn(`Ricontrollo ${r.partita}: falli dell'esito incompleti, salto`); continue; }
+      const carte = (j.content?.matchFacts?.events?.events || []).filter(e => e.type === 'Card' && e.player?.name && ['Yellow','YellowRed','Red'].includes(e.card));
+      // nome dell'esito: per cognome abbreviato, o per cognome se è unico (i nomi dell'archivio possono essere cambiati da allora)
+      const chiave = name => { const a = chiavi.get(norm(short(name))); if (a) return a;
+        const c = norm(name.split(' ').slice(1).join(' ') || name), hit = [...chiavi].filter(([k]) => k.endsWith(c));
+        return hit.length === 1 ? hit[0][1] : null; };
+      const persi = carte.filter(e => !chiave(e.player.name)).map(e => e.player.name);
+      if (chiavi.size < 22 || persi.length) { console.warn(`Ricontrollo ${r.partita}: ${persi.length ? 'cartellini non abbinati (' + persi.join(', ') + ')' : 'falli dell\'esito incompleti'}, esito lasciato com'è`); r.cv = CARTELLINI_V; continue; }
+      const nuovi = [...new Set(carte.map(e => chiave(e.player.name)))];
       const prima = r.ammoniti;
       if (JSON.stringify([...prima].sort()) !== JSON.stringify([...nuovi].sort())) {
         console.log(`Esito corretto (cartellini ESPN): ${r.partita} · tolti ${prima.filter(x => !nuovi.includes(x)).join(', ') || '–'} · aggiunti ${nuovi.filter(x => !prima.includes(x)).join(', ') || '–'}`);
