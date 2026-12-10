@@ -8,7 +8,9 @@ const urls = (process.argv[2] || '').split(/\s+/).filter(Boolean);
 const pick = process.argv[3] ? new Function('j', 'u', 't', 'return (' + process.argv[3] + ')') : null;
 for (const [i, u] of urls.entries()) {
   try {
-    const r = await fetch(u);
+    // «espn:/api/data/...»: passa dal ripiego ESPN→FotMob (cloud/espn_fm.mjs), per vedere che cosa legge il bot
+    const viaEspn = u.startsWith('espn:'); if (viaEspn) delete process.env.ESPN_NO; else process.env.ESPN_NO = '1';
+    const r = await fetch(viaEspn ? u.slice(5) : u);
     // PDF: si stampa il testo estratto (cloud/pdf_testo.mjs, serve pdfjs-dist installato nel workflow)
     const pdf = /pdf/i.test(r.headers.get('content-type') || '') || /\.pdf$/i.test(u);
     const buf = pdf ? Buffer.from(await r.arrayBuffer()) : null;
