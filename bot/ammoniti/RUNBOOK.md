@@ -941,3 +941,17 @@ Domanda del proprietario: perché le modifiche al cartellino si vedono subito e 
 - Limiti:
   - Le decisioni d'appello (Corte Sportiva d'Appello) non sono lette: se riducono una squalifica, il blocco resta finché non è scontato per il comunicato originale.
   - Champions e altre coppe: nessuna fonte ufficiale letta, quindi nessun blocco.
+
+## Cartellini ESPN: rigori segnati presi per rossi, cronaca contro giocatore collegato (10/12/2026)
+- Segnalazione dell'utente: un rosso a Guirassy (Dortmund-Inter) e un giallo a Konaté (Arsenal-Real Madrid) che nessuna fonte riporta.
+- **Rigori.** `cardOf` in `cloud/espn_fm.mjs` riconosceva il rosso con `/red/`, che prendeva anche «Penalty - Scored» (scoRED). Così ogni rigore segnato dal 1/12 diventava un rosso al rigorista, che contava come ammonito.
+  - Casi trovati (verificati sulla cronaca ESPN): Guirassy, De Bruyne (Napoli-Brugge), Jović (AEK-Galatasaray), Grimaldo (PSV-Atlético e, in EXTRA, Atlético-Betis), Raphinha (EXTRA, Barcellona-Atlético).
+  - Ora serve la parola «card».
+- **Konaté.** Il 10/12 verso le 10 ESPN ha cambiato il giocatore collegato al giallo del 90'+1' da Dumfries a Konaté, ma la sua cronaca dice ancora «Denzel Dumfries (Real Madrid) is shown the yellow card». La rilettura delle 48 ore aveva seguito il cambio.
+  - Regola nuova: se la cronaca nomina un altro giocatore della stessa squadra che è in distinta, vale la cronaca (avviso nel log).
+- **Correzioni automatiche, una volta sola** (`CARTELLINI_V = 2`, chiave `cv` su esiti, esiti EXTRA e partite ESPN dell'archivio):
+  - esiti dal 1/12 fuori dalla pagina: si ricalcola solo l'elenco degli ammoniti, che resta com'è se un cartellino non si abbina (es. «Pote» = Pedro Gonçalves);
+  - partite ancora in pagina: rilettura normale delle 48 ore;
+  - EXTRA dal 1/12;
+  - archivio (`scrape.mjs`): le partite ESPN con la lettura vecchia si riscaricano.
+- **Prova** («Solo prova» sul ramo): corretti Napoli-Brugge, AEK-Galatasaray, PSV-Atlético, Arsenal-Real Madrid (Dumfries) e Dortmund-Inter; in EXTRA Atlético-Betis e Barcellona-Atlético. Gli altri esiti dal 1/12 sono invariati. I tris prepartita non cambiano: cambia solo chi è stato ammonito.
