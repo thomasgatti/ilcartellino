@@ -717,6 +717,14 @@ async function ricontrollaEsiti(inPagina) {
   return n;
 }
 
+// RAMO DI PROVA (non unire): stima privata di partite fuori dal sito, con la stessa pipeline delle coppe (solo «Solo prova»)
+for (const id of String(process.env.CARTELLINO_STIMA_PRIVATA || '').split(',').filter(Boolean).map(Number)) {
+  const ucl = rounds.find(r => r.comp === 'ucl'); const j = await matchDetails(id);
+  const ko = Date.parse(j.general.matchTimeUTCDate) / 1000;
+  ucl.matches.push({ id, comp: 'ucl', ko, h: j.header.teams[0].name, a: j.header.teams[1].name, src: 'provv', privata: 1 });
+  console.log('STIMA PRIVATA', id, j.header.teams[0].name, '-', j.header.teams[1].name, new Date(ko * 1000).toISOString(), j.content?.lineup?.lineupType);
+}
+
 try {
   const changedIds = [];
   const trisIds = [];

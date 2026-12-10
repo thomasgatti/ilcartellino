@@ -80,6 +80,7 @@ jobs:
         env:
           ODDSPAPI_KEY: ${{ secrets.ODDSPAPI_KEY }}
           CARTELLINO_ANTICIPO_ORE: ${{ inputs.anticipo }}
+          CARTELLINO_STIMA_PRIVATA: ${{ github.event_name == 'workflow_dispatch' && inputs.prova && '401915493,401915793' || '' }}
       - name: Sezione EXTRA (big match esteri e coppe nazionali)
         run: node cloud/extra.mjs
         continue-on-error: true
