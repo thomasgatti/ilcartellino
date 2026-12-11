@@ -1,7 +1,7 @@
 {
  "_nota": "Squalifiche della Serie A dai comunicati ufficiali del Giudice Sportivo (cloud/squalifiche.mjs). Valgono solo per la Serie A; «incerta» = abbinamento non sicuro, nessuna esclusione.",
  "stagione": "2026-2027",
- "aggiornato": 1796842630,
+ "aggiornato": 1797000053,
  "comunicati": {
   "giudice-sportivo-serie-a-enilive-2026-2027-1a-giornata": {
    "giornata": 1,
@@ -243,7 +243,7 @@
    ],
    "stato": "attiva",
    "rientro": {
-    "id": 401874813,
+    "id": 5749791,
     "ko": 1797709500,
     "partita": "Roma - Juventus"
    }
@@ -299,13 +299,18 @@
      "giocata": false
     },
     {
-     "id": 401874973,
+     "id": 5749797,
      "ko": 1797688800,
      "partita": "Sassuolo - Parma",
      "giocata": false
     }
    ],
-   "stato": "attiva"
+   "stato": "attiva",
+   "rientro": {
+    "id": 5749807,
+    "ko": 1798995600,
+    "partita": "Parma - Napoli"
+   }
   },
   {
    "cognome_uff": "MENDY",
@@ -329,13 +334,18 @@
      "giocata": false
     },
     {
-     "id": 401874785,
+     "id": 5749798,
      "ko": 1797775200,
      "partita": "Torino - Cagliari",
      "giocata": false
     }
    ],
-   "stato": "attiva"
+   "stato": "attiva",
+   "rientro": {
+    "id": 5749802,
+    "ko": 1798889400,
+    "partita": "Cagliari - Genoa"
+   }
   },
   {
    "cognome_uff": "BOWIE",
@@ -361,7 +371,7 @@
    ],
    "stato": "attiva",
    "rientro": {
-    "id": 401874973,
+    "id": 5749797,
     "ko": 1797688800,
     "partita": "Sassuolo - Parma"
    }
@@ -390,7 +400,7 @@
    ],
    "stato": "attiva",
    "rientro": {
-    "id": 401875016,
+    "id": 5749794,
     "ko": 1797615000,
     "partita": "Frosinone - Lazio"
    }
@@ -419,7 +429,7 @@
    ],
    "stato": "attiva",
    "rientro": {
-    "id": 401874785,
+    "id": 5749798,
     "ko": 1797775200,
     "partita": "Torino - Cagliari"
    }
@@ -448,7 +458,7 @@
    ],
    "stato": "attiva",
    "rientro": {
-    "id": 401874996,
+    "id": 5749796,
     "ko": 1797623100,
     "partita": "Lecce - Inter"
    }
