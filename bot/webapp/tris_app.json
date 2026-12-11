@@ -3001,22 +3001,22 @@
   "id": 401874775,
   "ko": 1797018300,
   "partita": "Udinese - Frosinone",
-  "uff": false,
-  "p3": 0.0077806253697196145,
+  "uff": true,
+  "p3": 0.013970150980195764,
   "trio": [
    {
+    "n": "G. Cittadini",
+    "p": 0.2614,
+    "team": "Frosinone"
+   },
+   {
     "n": "N. Zaniolo",
-    "p": 0.1973,
+    "p": 0.2149,
     "team": "Udinese"
    },
    {
     "n": "P. Masini",
-    "p": 0.192,
-    "team": "Frosinone"
-   },
-   {
-    "n": "G. Bracaglia",
-    "p": 0.177,
+    "p": 0.2144,
     "team": "Frosinone"
    }
   ]
