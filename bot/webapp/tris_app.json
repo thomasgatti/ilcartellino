@@ -3002,21 +3002,21 @@
   "ko": 1797018300,
   "partita": "Udinese - Frosinone",
   "uff": false,
-  "p3": 0.008288816379577754,
+  "p3": 0.0077806253697196145,
   "trio": [
    {
     "n": "N. Zaniolo",
-    "p": 0.2223,
+    "p": 0.1973,
     "team": "Udinese"
    },
    {
-    "n": "J. Karlström",
-    "p": 0.1843,
-    "team": "Udinese"
+    "n": "P. Masini",
+    "p": 0.192,
+    "team": "Frosinone"
    },
    {
-    "n": "I. Monterisi",
-    "p": 0.1744,
+    "n": "G. Bracaglia",
+    "p": 0.177,
     "team": "Frosinone"
    }
   ]
@@ -3027,21 +3027,21 @@
   "ko": 1797084000,
   "partita": "Cagliari - Venezia",
   "uff": false,
-  "p3": 0.00879521720223608,
+  "p3": 0.004595515247024128,
   "trio": [
    {
     "n": "M. Moreno",
-    "p": 0.2196,
+    "p": 0.1744,
     "team": "Venezia"
    },
    {
     "n": "K. Pérez",
-    "p": 0.2092,
+    "p": 0.1689,
     "team": "Venezia"
    },
    {
     "n": "J. Fazzini",
-    "p": 0.1651,
+    "p": 0.1344,
     "team": "Cagliari"
    }
   ]
@@ -3052,21 +3052,21 @@
   "ko": 1797094800,
   "partita": "Lecce - Sassuolo",
   "uff": false,
-  "p3": 0.007576742928139392,
+  "p3": 0.006462005421436769,
   "trio": [
    {
     "n": "K. Thorstvedt",
-    "p": 0.19,
+    "p": 0.1804,
     "team": "Sassuolo"
    },
    {
     "n": "J. Siebert",
-    "p": 0.189,
+    "p": 0.1792,
     "team": "Lecce"
    },
    {
-    "n": "Y. Maleh",
-    "p": 0.1819,
+    "n": "O. Ngom",
+    "p": 0.1723,
     "team": "Lecce"
    }
   ]
@@ -3077,21 +3077,21 @@
   "ko": 1797104700,
   "partita": "Como - Bologna",
   "uff": false,
-  "p3": 0.014541847905344487,
+  "p3": 0.0135892711021469,
   "trio": [
    {
     "n": "T. Pobega",
-    "p": 0.2561,
+    "p": 0.2571,
     "team": "Bologna"
    },
    {
     "n": "Y. Couto",
-    "p": 0.2312,
+    "p": 0.2235,
     "team": "Como"
    },
    {
     "n": "N. Casale",
-    "p": 0.2117,
+    "p": 0.2039,
     "team": "Bologna"
    }
   ]

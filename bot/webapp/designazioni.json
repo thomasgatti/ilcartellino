@@ -1,6 +1,6 @@
 {
  "_nota": "Designazioni AIA della Serie A lette dalla Lega Serie A (cloud/designazioni.mjs). arbitro/id: nome e id FotMob dall'archivio.",
- "aggiornato": 1796781621,
+ "aggiornato": 1796990477,
  "partite": [
   {
    "giornata": 13,
@@ -221,6 +221,116 @@
    "arbitro": "Kevin Bonacina",
    "id": 1001069037,
    "letto": 1796781621
+  },
+  {
+   "giornata": 15,
+   "h": "Udinese",
+   "a": "Frosinone",
+   "ko": 1797018300,
+   "id_partita": 401874775,
+   "cognome": "CALZAVARA",
+   "arbitro": "Andrea Calzavara",
+   "id": 1001071574,
+   "letto": 1796990477
+  },
+  {
+   "giornata": 15,
+   "h": "Cagliari",
+   "a": "Venezia",
+   "ko": 1797084000,
+   "id_partita": 401874820,
+   "cognome": "FELICIANI",
+   "arbitro": "Ermanno Feliciani",
+   "id": 1001077082,
+   "letto": 1796990477
+  },
+  {
+   "giornata": 15,
+   "h": "Lecce",
+   "a": "Sassuolo",
+   "ko": 1797094800,
+   "id_partita": 401874982,
+   "cognome": "MARIANI",
+   "arbitro": "Maurizio Mariani",
+   "id": 1001079030,
+   "letto": 1796990477
+  },
+  {
+   "giornata": 15,
+   "h": "Como",
+   "a": "Bologna",
+   "ko": 1797104700,
+   "id_partita": 401874821,
+   "cognome": "GUIDA",
+   "arbitro": "Marco Guida",
+   "id": 1001073239,
+   "letto": 1796990477
+  },
+  {
+   "giornata": 15,
+   "h": "Lazio",
+   "a": "Roma",
+   "ko": 1797161400,
+   "id_partita": 401875007,
+   "cognome": "MARESCA",
+   "arbitro": "Fabio Maresca",
+   "id": 1001071337,
+   "letto": 1796990477
+  },
+  {
+   "giornata": 15,
+   "h": "Inter",
+   "a": "Torino",
+   "ko": 1797170400,
+   "id_partita": 401874766,
+   "cognome": "ZUFFERLI",
+   "arbitro": "Luca Zufferli",
+   "id": 1001070166,
+   "letto": 1796990477
+  },
+  {
+   "giornata": 15,
+   "h": "Parma",
+   "a": "Fiorentina",
+   "ko": 1797181200,
+   "id_partita": 401874761,
+   "cognome": "MASSA",
+   "arbitro": "Davide Massa",
+   "id": 1001080488,
+   "letto": 1796990477
+  },
+  {
+   "giornata": 15,
+   "h": "Napoli",
+   "a": "Milan",
+   "ko": 1797191100,
+   "id_partita": 401875028,
+   "cognome": "MARCENARO",
+   "arbitro": "Matteo Marcenaro",
+   "id": 1001070792,
+   "letto": 1796990477
+  },
+  {
+   "giornata": 15,
+   "h": "Atalanta",
+   "a": "Genoa",
+   "ko": 1797269400,
+   "id_partita": 401875032,
+   "cognome": "PAIRETTO",
+   "arbitro": "Luca Pairetto",
+   "id": 1001075261,
+   "letto": 1796990477
+  },
+  {
+   "giornata": 15,
+   "h": "Juventus",
+   "a": "Monza",
+   "ko": 1797277500,
+   "id_partita": 401874783,
+   "cognome": "MARCHETTI",
+   "arbitro": "Matteo Marchetti",
+   "id": 1001071901,
+   "letto": 1796990477
   }
  ]
 }
