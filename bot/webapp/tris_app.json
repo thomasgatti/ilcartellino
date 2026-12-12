@@ -3051,23 +3051,23 @@
   "id": 401874982,
   "ko": 1797094800,
   "partita": "Lecce - Sassuolo",
-  "uff": false,
-  "p3": 0.006462005421436769,
+  "uff": true,
+  "p3": 0.010961428141896816,
   "trio": [
    {
-    "n": "K. Thorstvedt",
-    "p": 0.1804,
+    "n": "Y. Maleh",
+    "p": 0.2317,
+    "team": "Lecce"
+   },
+   {
+    "n": "I. Van Der Brempt",
+    "p": 0.2024,
     "team": "Sassuolo"
    },
    {
-    "n": "J. Siebert",
-    "p": 0.1792,
-    "team": "Lecce"
-   },
-   {
-    "n": "O. Ngom",
-    "p": 0.1723,
-    "team": "Lecce"
+    "n": "D. Ćaleta-Car",
+    "p": 0.2015,
+    "team": "Sassuolo"
    }
   ]
  },
