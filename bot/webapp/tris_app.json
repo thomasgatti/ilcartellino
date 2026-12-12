@@ -3102,21 +3102,21 @@
   "ko": 1797161400,
   "partita": "Lazio - Roma",
   "uff": false,
-  "p3": 0.013677590529936012,
+  "p3": 0.01861698314253262,
   "trio": [
    {
     "n": "L. Balerdi",
-    "p": 0.2898,
+    "p": 0.3183,
     "team": "Roma"
    },
    {
     "n": "B. Cristante",
-    "p": 0.213,
+    "p": 0.235,
     "team": "Roma"
    },
    {
     "n": "A. Pedraza",
-    "p": 0.191,
+    "p": 0.2145,
     "team": "Lazio"
    }
   ]
@@ -3127,21 +3127,21 @@
   "ko": 1797170400,
   "partita": "Inter - Torino",
   "uff": false,
-  "p3": 0.0032855657445464872,
+  "p3": 0.0020309696126553155,
   "trio": [
    {
+    "n": "G. Gineitis",
+    "p": 0.1463,
+    "team": "Torino"
+   },
+   {
     "n": "S. Coco",
-    "p": 0.1774,
+    "p": 0.143,
     "team": "Torino"
    },
    {
-    "n": "P. Comuzzo",
-    "p": 0.1568,
-    "team": "Torino"
-   },
-   {
-    "n": "C. Augusto",
-    "p": 0.1018,
+    "n": "N. Barella",
+    "p": 0.0837,
     "team": "Inter"
    }
   ]
@@ -3152,21 +3152,21 @@
   "ko": 1797181200,
   "partita": "Parma - Fiorentina",
   "uff": false,
-  "p3": 0.008115221069891354,
+  "p3": 0.008663277425494763,
   "trio": [
    {
     "n": "M. Troilo",
-    "p": 0.2039,
+    "p": 0.2078,
     "team": "Parma"
    },
    {
     "n": "C. Inao Oulaï",
-    "p": 0.1988,
+    "p": 0.2036,
     "team": "Fiorentina"
    },
    {
     "n": "A. Ndiaye",
-    "p": 0.1726,
+    "p": 0.1765,
     "team": "Parma"
    }
   ]
@@ -3177,21 +3177,21 @@
   "ko": 1797191100,
   "partita": "Napoli - Milan",
   "uff": false,
-  "p3": 0.00493228456988412,
+  "p3": 0.007106771961470869,
   "trio": [
    {
-    "n": "K. De Winter",
-    "p": 0.1882,
+    "n": "D. Moreira",
+    "p": 0.2187,
     "team": "Milan"
    },
    {
     "n": "Y. Musah",
-    "p": 0.1737,
+    "p": 0.1938,
     "team": "Milan"
    },
    {
-    "n": "F. Anguissa",
-    "p": 0.1301,
+    "n": "B. Gilmour",
+    "p": 0.1445,
     "team": "Napoli"
    }
   ]
