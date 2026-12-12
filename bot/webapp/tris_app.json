@@ -3076,23 +3076,23 @@
   "id": 401874821,
   "ko": 1797104700,
   "partita": "Como - Bologna",
-  "uff": false,
-  "p3": 0.0135892711021469,
+  "uff": true,
+  "p3": 0.016993205480490443,
   "trio": [
    {
     "n": "T. Pobega",
-    "p": 0.2571,
+    "p": 0.2863,
     "team": "Bologna"
    },
    {
-    "n": "Y. Couto",
+    "n": "A. Theate",
+    "p": 0.2289,
+    "team": "Bologna"
+   },
+   {
+    "n": "J. Addai",
     "p": 0.2235,
     "team": "Como"
-   },
-   {
-    "n": "N. Casale",
-    "p": 0.2039,
-    "team": "Bologna"
    }
   ]
  },
