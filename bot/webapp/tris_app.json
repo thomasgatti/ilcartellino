@@ -3026,22 +3026,22 @@
   "id": 401874820,
   "ko": 1797084000,
   "partita": "Cagliari - Venezia",
-  "uff": false,
-  "p3": 0.004595515247024128,
+  "uff": true,
+  "p3": 0.004264744422556881,
   "trio": [
    {
-    "n": "M. Moreno",
-    "p": 0.1744,
+    "n": "J. Jesus",
+    "p": 0.1691,
     "team": "Venezia"
    },
    {
-    "n": "K. Pérez",
-    "p": 0.1689,
+    "n": "A. Bella-Kotchap",
+    "p": 0.1485,
     "team": "Venezia"
    },
    {
-    "n": "J. Fazzini",
-    "p": 0.1344,
+    "n": "N. Grandu",
+    "p": 0.1464,
     "team": "Cagliari"
    }
   ]
