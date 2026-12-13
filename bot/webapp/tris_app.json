@@ -3202,21 +3202,21 @@
   "ko": 1797269400,
   "partita": "Atalanta - Genoa",
   "uff": false,
-  "p3": 0.005123437292518523,
+  "p3": 0.006496330195464353,
   "trio": [
    {
     "n": "K. Ehizibue",
-    "p": 0.1962,
+    "p": 0.2068,
     "team": "Genoa"
    },
    {
     "n": "A. Marcandalli",
-    "p": 0.1646,
+    "p": 0.1695,
     "team": "Genoa"
    },
    {
-    "n": "Éderson",
-    "p": 0.1367,
+    "n": "G. Scalvini",
+    "p": 0.1597,
     "team": "Atalanta"
    }
   ]
@@ -3227,21 +3227,21 @@
   "ko": 1797277500,
   "partita": "Juventus - Monza",
   "uff": false,
-  "p3": 0.004871871501612592,
+  "p3": 0.0037453648110108853,
   "trio": [
    {
     "n": "E. Kouadio",
-    "p": 0.2098,
+    "p": 0.1931,
     "team": "Monza"
    },
    {
     "n": "L. Colombo",
-    "p": 0.1622,
+    "p": 0.1498,
     "team": "Monza"
    },
    {
     "n": "G. Bremer",
-    "p": 0.1234,
+    "p": 0.1117,
     "team": "Juventus"
    }
   ]
