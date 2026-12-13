@@ -1,7 +1,7 @@
 {
  "_nota": "Squalifiche della Serie A dai comunicati ufficiali del Giudice Sportivo (cloud/squalifiche.mjs). Valgono solo per la Serie A; «incerta» = abbinamento non sicuro, nessuna esclusione.",
  "stagione": "2026-2027",
- "aggiornato": 1797169254,
+ "aggiornato": 1797188476,
  "comunicati": {
   "giudice-sportivo-serie-a-enilive-2026-2027-1a-giornata": {
    "giornata": 1,
@@ -296,7 +296,7 @@
      "id": 401874761,
      "ko": 1797181200,
      "partita": "Parma - Fiorentina",
-     "giocata": false
+     "giocata": true
     },
     {
      "id": 401874973,
