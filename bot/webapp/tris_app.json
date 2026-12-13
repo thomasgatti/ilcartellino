@@ -3126,22 +3126,22 @@
   "id": 401874766,
   "ko": 1797170400,
   "partita": "Inter - Torino",
-  "uff": false,
-  "p3": 0.0020309696126553155,
+  "uff": true,
+  "p3": 0.0027553445226883803,
   "trio": [
    {
-    "n": "G. Gineitis",
-    "p": 0.1463,
-    "team": "Torino"
-   },
-   {
     "n": "S. Coco",
-    "p": 0.143,
+    "p": 0.1583,
     "team": "Torino"
    },
    {
-    "n": "N. Barella",
-    "p": 0.0837,
+    "n": "G. Gineitis",
+    "p": 0.1493,
+    "team": "Torino"
+   },
+   {
+    "n": "L. Martínez",
+    "p": 0.1005,
     "team": "Inter"
    }
   ]
