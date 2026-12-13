@@ -3176,22 +3176,22 @@
   "id": 401875028,
   "ko": 1797191100,
   "partita": "Napoli - Milan",
-  "uff": false,
-  "p3": 0.007106771961470869,
+  "uff": true,
+  "p3": 0.009762979680237618,
   "trio": [
    {
     "n": "D. Moreira",
-    "p": 0.2187,
+    "p": 0.2365,
     "team": "Milan"
    },
    {
     "n": "Y. Musah",
-    "p": 0.1938,
+    "p": 0.2077,
     "team": "Milan"
    },
    {
     "n": "B. Gilmour",
-    "p": 0.1445,
+    "p": 0.1713,
     "team": "Napoli"
    }
   ]
