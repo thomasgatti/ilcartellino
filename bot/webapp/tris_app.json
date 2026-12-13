@@ -3101,22 +3101,22 @@
   "id": 401875007,
   "ko": 1797161400,
   "partita": "Lazio - Roma",
-  "uff": false,
-  "p3": 0.01861698314253262,
+  "uff": true,
+  "p3": 0.033432861077677574,
   "trio": [
    {
     "n": "L. Balerdi",
-    "p": 0.3183,
+    "p": 0.3712,
     "team": "Roma"
    },
    {
-    "n": "B. Cristante",
-    "p": 0.235,
+    "n": "M. Hermoso",
+    "p": 0.327,
     "team": "Roma"
    },
    {
-    "n": "A. Pedraza",
-    "p": 0.2145,
+    "n": "R. Floriani",
+    "p": 0.2374,
     "team": "Lazio"
    }
   ]
