@@ -3152,21 +3152,21 @@
   "ko": 1797181200,
   "partita": "Parma - Fiorentina",
   "uff": true,
-  "p3": 0.018531159765566844,
+  "p3": 0.018993023000163124,
   "trio": [
    {
     "n": "C. Inao Oulaï",
-    "p": 0.3093,
+    "p": 0.3141,
     "team": "Fiorentina"
    },
    {
     "n": "A. Ndiaye",
-    "p": 0.2368,
+    "p": 0.2358,
     "team": "Parma"
    },
    {
     "n": "L. Ranieri",
-    "p": 0.2181,
+    "p": 0.2211,
     "team": "Fiorentina"
    }
   ]
