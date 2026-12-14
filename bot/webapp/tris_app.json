@@ -3201,23 +3201,23 @@
   "id": 401875032,
   "ko": 1797269400,
   "partita": "Atalanta - Genoa",
-  "uff": false,
-  "p3": 0.006496330195464353,
+  "uff": true,
+  "p3": 0.008956695872980685,
   "trio": [
    {
     "n": "K. Ehizibue",
-    "p": 0.2068,
+    "p": 0.225,
     "team": "Genoa"
+   },
+   {
+    "n": "F. Kessié",
+    "p": 0.1857,
+    "team": "Atalanta"
    },
    {
     "n": "A. Marcandalli",
-    "p": 0.1695,
+    "p": 0.1848,
     "team": "Genoa"
-   },
-   {
-    "n": "G. Scalvini",
-    "p": 0.1597,
-    "team": "Atalanta"
    }
   ]
  },
