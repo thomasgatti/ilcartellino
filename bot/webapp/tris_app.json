@@ -3226,22 +3226,22 @@
   "id": 401874783,
   "ko": 1797277500,
   "partita": "Juventus - Monza",
-  "uff": false,
-  "p3": 0.0037453648110108853,
+  "uff": true,
+  "p3": 0.011882441682646669,
   "trio": [
    {
+    "n": "J. Ziólkowski",
+    "p": 0.3731,
+    "team": "Monza"
+   },
+   {
     "n": "E. Kouadio",
-    "p": 0.1931,
+    "p": 0.2123,
     "team": "Monza"
    },
    {
-    "n": "L. Colombo",
-    "p": 0.1498,
-    "team": "Monza"
-   },
-   {
-    "n": "G. Bremer",
-    "p": 0.1117,
+    "n": "F. Conceição",
+    "p": 0.1293,
     "team": "Juventus"
    }
   ]
