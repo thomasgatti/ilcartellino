@@ -3202,22 +3202,22 @@
   "ko": 1797269400,
   "partita": "Atalanta - Genoa",
   "uff": true,
-  "p3": 0.008956695872980685,
+  "p3": 0.009043501562454847,
   "trio": [
    {
     "n": "K. Ehizibue",
-    "p": 0.225,
+    "p": 0.226,
+    "team": "Genoa"
+   },
+   {
+    "n": "A. Marcandalli",
+    "p": 0.1858,
     "team": "Genoa"
    },
    {
     "n": "F. Kessié",
     "p": 0.1857,
     "team": "Atalanta"
-   },
-   {
-    "n": "A. Marcandalli",
-    "p": 0.1848,
-    "team": "Genoa"
    }
   ]
  },
