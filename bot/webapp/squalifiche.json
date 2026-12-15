@@ -1,7 +1,7 @@
 {
  "_nota": "Squalifiche della Serie A dai comunicati ufficiali del Giudice Sportivo (cloud/squalifiche.mjs). Valgono solo per la Serie A; «incerta» = abbinamento non sicuro, nessuna esclusione.",
  "stagione": "2026-2027",
- "aggiornato": 1797284454,
+ "aggiornato": 1797349261,
  "comunicati": {
   "giudice-sportivo-serie-a-enilive-2026-2027-1a-giornata": {
    "giornata": 1,
@@ -206,6 +206,36 @@
      "cognome": "GASPAR",
      "nome": "Kialonda",
      "squadra": "Lecce",
+     "giornate": 1,
+     "titolo": "SQUALIFICA PER UNA GIORNATA EFFETTIVA DI GARA"
+    }
+   ]
+  },
+  "giudice-sportivo-serie-a-enilive-2026-2027-15a-giornata": {
+   "giornata": 15,
+   "numero": 76,
+   "pubblicato": 1797348184,
+   "aggiornato": 1797348193.706,
+   "url": "https://images.legaseriea.it/image/private/fl_attachment/prd/vh3bbhwhqywgdh4nvazv.pdf",
+   "giocatori": [
+    {
+     "cognome": "COMUZZO",
+     "nome": "Pietro",
+     "squadra": "Torino",
+     "giornate": 1,
+     "titolo": "SQUALIFICA PER UNA GIORNATA EFFETTIVA DI GARA"
+    },
+    {
+     "cognome": "MONTERISI",
+     "nome": "Ilario",
+     "squadra": "Frosinone",
+     "giornate": 1,
+     "titolo": "SQUALIFICA PER UNA GIORNATA EFFETTIVA DI GARA"
+    },
+    {
+     "cognome": "POBEGA",
+     "nome": "Tommaso",
+     "squadra": "Bologna",
      "giornate": 1,
      "titolo": "SQUALIFICA PER UNA GIORNATA EFFETTIVA DI GARA"
     }
@@ -452,6 +482,78 @@
     "ko": 1797623100,
     "partita": "Lecce - Inter"
    }
+  },
+  {
+   "cognome_uff": "COMUZZO",
+   "nome_uff": "Pietro",
+   "squadra_uff": "Torino",
+   "squadra_id": 9804,
+   "squadra": "Torino",
+   "giocatore_id": 1529222,
+   "giocatore": "Pietro Comuzzo",
+   "abbinamento": "certo",
+   "giornate": 1,
+   "comunicato": 76,
+   "giornata": 15,
+   "pubblicato": 1797348184,
+   "url": "https://images.legaseriea.it/image/private/fl_attachment/prd/vh3bbhwhqywgdh4nvazv.pdf",
+   "gare": [
+    {
+     "id": 401874785,
+     "ko": 1797775200,
+     "partita": "Torino - Cagliari",
+     "giocata": false
+    }
+   ],
+   "stato": "attiva"
+  },
+  {
+   "cognome_uff": "MONTERISI",
+   "nome_uff": "Ilario",
+   "squadra_uff": "Frosinone",
+   "squadra_id": 9891,
+   "squadra": "Frosinone",
+   "giocatore_id": 1117058,
+   "giocatore": "Ilario Monterisi",
+   "abbinamento": "certo",
+   "giornate": 1,
+   "comunicato": 76,
+   "giornata": 15,
+   "pubblicato": 1797348184,
+   "url": "https://images.legaseriea.it/image/private/fl_attachment/prd/vh3bbhwhqywgdh4nvazv.pdf",
+   "gare": [
+    {
+     "id": 401875016,
+     "ko": 1797615000,
+     "partita": "Frosinone - Lazio",
+     "giocata": false
+    }
+   ],
+   "stato": "attiva"
+  },
+  {
+   "cognome_uff": "POBEGA",
+   "nome_uff": "Tommaso",
+   "squadra_uff": "Bologna",
+   "squadra_id": 9857,
+   "squadra": "Bologna",
+   "giocatore_id": 790732,
+   "giocatore": "Tommaso Pobega",
+   "abbinamento": "certo",
+   "giornate": 1,
+   "comunicato": 76,
+   "giornata": 15,
+   "pubblicato": 1797348184,
+   "url": "https://images.legaseriea.it/image/private/fl_attachment/prd/vh3bbhwhqywgdh4nvazv.pdf",
+   "gare": [
+    {
+     "id": 401874836,
+     "ko": 1797766200,
+     "partita": "Fiorentina - Bologna",
+     "giocata": false
+    }
+   ],
+   "stato": "attiva"
   }
  ]
 }
