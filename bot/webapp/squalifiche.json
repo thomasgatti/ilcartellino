@@ -1,7 +1,7 @@
 {
  "_nota": "Squalifiche della Serie A dai comunicati ufficiali del Giudice Sportivo (cloud/squalifiche.mjs). Valgono solo per la Serie A; «incerta» = abbinamento non sicuro, nessuna esclusione.",
  "stagione": "2026-2027",
- "aggiornato": 1797349261,
+ "aggiornato": 1797364889,
  "comunicati": {
   "giudice-sportivo-serie-a-enilive-2026-2027-1a-giornata": {
    "giornata": 1,
@@ -276,35 +276,6 @@
     "id": 401874813,
     "ko": 1797709500,
     "partita": "Roma - Juventus"
-   }
-  },
-  {
-   "cognome_uff": "DE MELO VEIGA",
-   "nome_uff": "Danilo Filipe",
-   "squadra_uff": "Lecce",
-   "squadra_id": 9888,
-   "squadra": "Lecce",
-   "giocatore_id": 1306664,
-   "giocatore": "Danilo Veiga",
-   "abbinamento": "certo",
-   "giornate": 1,
-   "comunicato": 66,
-   "giornata": 13,
-   "pubblicato": 1796126932,
-   "url": "https://images.legaseriea.it/image/private/fl_attachment/prd/zikkmcj8busqrfj56mcq.pdf",
-   "gare": [
-    {
-     "id": 401874788,
-     "ko": 1796499900,
-     "partita": "Napoli - Lecce",
-     "giocata": true
-    }
-   ],
-   "stato": "scontata",
-   "rientro": {
-    "id": 401874982,
-    "ko": 1797094800,
-    "partita": "Lecce - Sassuolo"
    }
   },
   {
