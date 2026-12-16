@@ -7,6 +7,7 @@ import fs from 'node:fs'; import path from 'node:path'; import zlib from 'node:z
 import { loadLib } from './lib_node.mjs';
 import { makeTagger } from './etichette.mjs';
 import { CARTELLINI_V } from './espn_fm.mjs';
+import { execFileSync } from 'node:child_process'; import { fileURLToPath } from 'node:url';
 
 const HIST = process.argv[2] || 'dati/fotmob', XDIR = process.argv[3] || 'dati/extra';
 const DATA = 'bot/webapp/data.json', CFG = 'bot/webapp/extra_scelte.json';
@@ -194,6 +195,32 @@ const cornerOut = c => {
 };
 
 // --- 4. previsioni
+// 16/12: Coppa Italia fra due squadre di Serie A → modello completo della Serie A (cloud/coppa_sa.mjs, lo stesso di giornata.mjs:
+// avversario diretto, testa calda, contesto quote, etichette). Le altre partite restano sul modello per paese.
+const serieA = new Set(); { const t = comps[55]?.table?.[0]?.data; for (const r of t?.table?.all || t?.tables?.flatMap(x => x.table?.all || []) || []) serieA.add(+r.id); }
+const coppaSA = picked.filter(c => c.comp === 'Coppa Italia' && serieA.has(+c.hid) && serieA.has(+c.aid));
+const SA = {};
+if (coppaSA.length) try {
+  const txt = execFileSync('node', [path.join(path.dirname(fileURLToPath(import.meta.url)), "coppa_sa.mjs"), coppaSA.map(c => c.id).join(','), HIST],
+    { encoding: 'utf8', timeout: 6 * 60e3, maxBuffer: 64 << 20, stdio: ['ignore', 'pipe', 'inherit'] });
+  const line = txt.split('\n').reverse().find(l => l.startsWith('COPPA_SA '));
+  for (const m of JSON.parse(line.slice(9))) if (m.pl?.length) SA[m.id] = m;
+  console.log('EXTRA modello Serie A:', coppaSA.map(c => `${c.h}-${c.a}${SA[c.id] ? '' : ' (non riuscito)'}`).join(', '));
+} catch (e) { console.log('::warning title=EXTRA Coppa Italia::modello Serie A non riuscito, resta il modello per paese: ' + String(e.message || e).slice(0, 160)); }
+// tris come lo sceglie la pagina (template.html: slotP, combos, jointK, parità): 2 + 1, regola del sostituto, prime 7 per squadra
+const SUBQ = data.subq || { D: 0.019, M: 0.042, F: 0.039 };
+function trisPagina(pl) {
+  const slot = r => { const p = r[2], st = r[6] ?? 100, q = SUBQ[r[3]] ?? 0.03; return st >= 100 ? 1 - (1 - p) * (1 - q) : p + Math.max(0, st / 100 - p) * q; };
+  const ps = pl.map(r => ({ r, p: slot(r) })).sort((a, b) => b.p - a.p), res = [];
+  for (const two of ['h', 'a']) {
+    const A = ps.filter(x => x.r[1] === two).slice(0, 7), B = ps.filter(x => x.r[1] !== two).slice(0, 7);
+    for (let i = 0; i < A.length; i++) for (let j = i + 1; j < A.length; j++) for (const b of B) res.push({ t: [A[i], A[j], b].sort((x, y) => y.p - x.p), p3: A[i].p * A[j].p * b.p * 1.16, two });
+  }
+  res.sort((a, b) => b.p3 - a.p3); if (!res.length) return [];
+  const E = sd => ps.filter(x => x.r[1] === sd).reduce((a, x) => a + x.p, 0), alt = res.find(c => c.two !== res[0].two);
+  const best = alt && alt.p3 >= res[0].p3 * .95 && E(alt.two) > E(res[0].two) ? alt : res[0];
+  return best.t.map(({ r, p }) => ({ n: r[0], s: r[1], p: +p.toFixed(4), r: r[3], num: r[4] }));
+}
 const CAMPO = path.join(path.dirname(DATA), 'lineups_extra.txt');
 const campo = new Map(fs.existsSync(CAMPO) ? fs.readFileSync(CAMPO, 'utf8').split(/\r?\n/).filter(Boolean).map(l => [+l.split('|')[0], l]) : []);
 const byCountry = {}; for (const c of picked) (byCountry[c.country] ||= []).push(c);
@@ -231,13 +258,18 @@ for (const [country, list] of Object.entries(byCountry)) {
         if (t.length) tags[short(x.name)] = t;
       }
     } catch (e) { console.log('EXTRA senza formazioni', c.h, c.a, String(e).slice(0, 80)); }
-    const best = side => pl.filter(p => p[1] === side);
-    let tris = [];
-    if (best('h').length && best('a').length) {
-      const A = [...best('h').slice(0, 2), best('a')[0]], B = [...best('a').slice(0, 2), best('h')[0]];
-      const prod = t => t.reduce((s, p) => s * p[2], 1);
-      tris = (prod(A) >= prod(B) ? A : B).map(p => ({ n: p[0], s: p[1], p: p[2], r: p[3], num: p[4] }));
+    // Coppa Italia fra squadre di Serie A: righe del modello completo [nome, lato, p, ruolo, numero, avversario diretto, titolare %]
+    const sa = SA[c.id];
+    if (sa) {
+      const j = await get('/api/data/matchDetails?matchId=' + c.id), numN = {};
+      for (const T of [j?.content?.lineup?.homeTeam, j?.content?.lineup?.awayTeam]) for (const p of [...(T?.starters || []), ...(T?.subs || [])]) numN[short(p.name)] = p.shirtNumber;
+      const nomi = sa.pl.map(r => r[0]), vsN = v => { const s = short(v); if (!v || nomi.includes(s)) return s || '';
+        const cg = s.replace(/^\S+\.\s/, ''), hit = nomi.filter(n => n.replace(/^\S+\.\s/, '') === cg); return hit.length === 1 ? hit[0] : s; };
+      pl = sa.pl.map(r => [r[0], r[1], r[4], r[2], numN[r[0]] ?? null, vsN(r[5]), r[6]]).sort((a, b) => b[2] - a[2]);
+      for (const r of sa.pl) if (r[8]?.length) tags[r[0]] = [...new Set([...(tags[r[0]] || []), ...r[8]])];
+      lt = sa.lt || lt;
     }
+    const tris = pl.length ? trisPagina(pl) : [];
     if (!pl.length) lt = null;           // FotMob segna 'standard' anche quando non ci sono ancora titolari
     // 3/12: formazione in campo anche per gli EXTRA (lineups_extra.txt → m.lu in build.py), come per Serie A e Champions
     if (pl.length) try { const line = globalThis.fieldExport(await globalThis.fieldLineups([c.id])); if (line) campo.set(c.id, line); } catch {}
@@ -257,7 +289,7 @@ for (const [country, list] of Object.entries(byCountry)) {
       else console.log('EXTRA: ricalcolo non riuscito per', c.h, c.a, 'formazione', lt);
       continue;
     }
-    out.push({ id: c.id, comp: c.comp, ko: c.ko, h: c.h, a: c.a, hid: c.hid, aid: c.aid, hc: c.hc || old?.hc || null, ac: c.ac || old?.ac || null, derby: c.derby ? 1 : 0, scelta: c.chosen ? 1 : 0, lt, uff, ref, odds, lgAvg,
+    out.push({ id: c.id, comp: c.comp, ko: c.ko, h: c.h, a: c.a, hid: c.hid, aid: c.aid, hc: c.hc || old?.hc || null, ac: c.ac || old?.ac || null, derby: c.derby ? 1 : 0, scelta: c.chosen ? 1 : 0, ...(sa ? { modello: 'serie_a' } : {}), lt, uff, ref, odds, lgAvg,
       tags: Object.keys(tags).length ? tags : old?.tags || {}, tris: tris.length ? tris : old?.tris || [], ...(c.rifai && uff ? { rifatto: 1 } : old?.rifatto ? { rifatto: 1 } : {}), pl: pl.length ? pl.slice(0, 22) : old?.pl || [], corners: cornerOut(cm && cm(c.hid, c.aid)) || old?.corners || null });
   }
 }
