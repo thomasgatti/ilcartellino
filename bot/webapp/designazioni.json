@@ -1,6 +1,6 @@
 {
  "_nota": "Designazioni AIA della Serie A lette dalla Lega Serie A (cloud/designazioni.mjs). arbitro/id: nome e id FotMob dall'archivio.",
- "aggiornato": 1796990477,
+ "aggiornato": 1797422487,
  "partite": [
   {
    "giornata": 13,
@@ -331,6 +331,116 @@
    "arbitro": "Matteo Marchetti",
    "id": 1001071901,
    "letto": 1796990477
+  },
+  {
+   "giornata": 16,
+   "h": "Frosinone",
+   "a": "Lazio",
+   "ko": 1797615000,
+   "id_partita": 401875016,
+   "cognome": "SOZZA",
+   "arbitro": "Simone Sozza",
+   "id": 1001081233,
+   "letto": 1797422487
+  },
+  {
+   "giornata": 16,
+   "h": "Lecce",
+   "a": "Inter",
+   "ko": 1797623100,
+   "id_partita": 401874996,
+   "cognome": "SACCHI J.L.",
+   "arbitro": "Juan Luca Sacchi",
+   "id": 1001077179,
+   "letto": 1797422487
+  },
+  {
+   "giornata": 16,
+   "h": "Sassuolo",
+   "a": "Parma",
+   "ko": 1797688800,
+   "id_partita": 401874973,
+   "cognome": "ABISSO",
+   "arbitro": "Rosario Abisso",
+   "id": 1001072415,
+   "letto": 1797422487
+  },
+  {
+   "giornata": 16,
+   "h": "Milan",
+   "a": "Como",
+   "ko": 1797699600,
+   "id_partita": 401875044,
+   "cognome": "MARINELLI",
+   "arbitro": "Livio Marinelli",
+   "id": 1001080502,
+   "letto": 1797422487
+  },
+  {
+   "giornata": 16,
+   "h": "Roma",
+   "a": "Juventus",
+   "ko": 1797709500,
+   "id_partita": 401874813,
+   "cognome": "COLOMBO",
+   "arbitro": "Andrea Colombo",
+   "id": 1001071417,
+   "letto": 1797422487
+  },
+  {
+   "giornata": 16,
+   "h": "Fiorentina",
+   "a": "Bologna",
+   "ko": 1797766200,
+   "id_partita": 401874836,
+   "cognome": "CHIFFI",
+   "arbitro": "Daniele Chiffi",
+   "id": 1001069629,
+   "letto": 1797422487
+  },
+  {
+   "giornata": 16,
+   "h": "Torino",
+   "a": "Cagliari",
+   "ko": 1797775200,
+   "id_partita": 401874785,
+   "cognome": "DI MARCO",
+   "arbitro": "Davide Di Marco",
+   "id": 1001073660,
+   "letto": 1797422487
+  },
+  {
+   "giornata": 16,
+   "h": "Venezia",
+   "a": "Monza",
+   "ko": 1797775200,
+   "id_partita": 401875118,
+   "cognome": "FABBRI",
+   "arbitro": "Michael Fabbri",
+   "id": 1001079034,
+   "letto": 1797422487
+  },
+  {
+   "giornata": 16,
+   "h": "Genoa",
+   "a": "Udinese",
+   "ko": 1797786000,
+   "id_partita": 401875045,
+   "cognome": "DOVERI",
+   "arbitro": "Daniele Doveri",
+   "id": 1001072626,
+   "letto": 1797422487
+  },
+  {
+   "giornata": 16,
+   "h": "Atalanta",
+   "a": "Napoli",
+   "ko": 1797795900,
+   "id_partita": 401874777,
+   "cognome": "MARIANI",
+   "arbitro": "Maurizio Mariani",
+   "id": 1001079030,
+   "letto": 1797422487
   }
  ]
 }
