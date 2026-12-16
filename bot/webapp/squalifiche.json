@@ -1,7 +1,7 @@
 {
  "_nota": "Squalifiche della Serie A dai comunicati ufficiali del Giudice Sportivo (cloud/squalifiche.mjs). Valgono solo per la Serie A; «incerta» = abbinamento non sicuro, nessuna esclusione.",
  "stagione": "2026-2027",
- "aggiornato": 1797364889,
+ "aggiornato": 1797421267,
  "comunicati": {
   "giudice-sportivo-serie-a-enilive-2026-2027-1a-giornata": {
    "giornata": 1,
@@ -336,7 +336,12 @@
      "giocata": false
     }
    ],
-   "stato": "attiva"
+   "stato": "attiva",
+   "rientro": {
+    "id": 401875057,
+    "ko": 1798889400,
+    "partita": "Cagliari - Genoa"
+   }
   },
   {
    "cognome_uff": "BOWIE",
