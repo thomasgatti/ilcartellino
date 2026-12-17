@@ -970,3 +970,12 @@ Domanda del proprietario: perché le modifiche al cartellino si vedono subito e 
 - `data.json → valore = { updated, uso: {mese, n}, fx, lette, matches: [{id, c, lega, ko, h, a, hc, ac, agg, nb, pinOk, s: [{mk, e, pin, fair, b, q, val}], tab}], storico: [... + finale, s[i].ok] }`.
 - Pagina: pulsante «◆ Valore» (indirizzo `#valore`), tema blu notte e oro. Segnali per partita, partite controllate senza valore, storico con riquadri e una tendina per giorno, «Come si legge». Classi `val-*` (la classe `.pl` era già usata: si sovrapponeva sul telefono). Prova con dati simulati a 1300 e 390 px, passaggi fra Valore, Angoli e Serie A, nessun errore.
 - Da verificare: al primo giro vero le partite di Serie A trovate su OddsPapi con i nomi italiani (abbinamento a trigrammi, soglia 0,9); dopo un paio di mesi, se il guadagno per segnale è positivo su almeno 200 segnali. Se il bilancio fra angoli e valore supera le 250 richieste: abbassare `VALORE_MAX`.
+
+## NBA, 17/12/2026 — Triple: sistema base e sistema grosso, linee migliori
+
+- Richiesta del proprietario: il sistema a 3 giocatori con linee 1,5 e 2,5 dà quote troppo basse; vuole sistemi come quelli che gioca (più linee per giocatore, quote alte).
+- Prova sulle 26 notti salvate (fotografie `uscita` del registro nel ramo `dati`, 20/11-17/12; esiti dall'archivio; 0,05 € a combinazione), 216 configurazioni (giocatori 3-4, quota minima della prima linea, numero di linee, probabilità minima, criterio di scelta):
+  - attuale (3 giocatori, 1,5 e 2,5, over 1,5 ≥ 55%, per probabilità × quota): preso 6 notti su 18, spesi 7,20 €, vinti 18,92 €;
+  - 4 giocatori, in tutte le varianti: peggio (con 4 basta che uno resti sotto la prima linea); il vecchio a 4 (fino a 4 linee, ≥ 45%): 2 su 18, 149,40 € spesi, 18,88 € vinti;
+  - scelto come «grosso»: 3 giocatori, dalla prima linea Sisal pagata almeno 1,50, fino a 4 linee consecutive, prima linea ≥ 40%, scelti per (probabilità × quota media) × probabilità della prima linea: preso 3 notti su 19, spesi 51 €, vinti 385,05 € — quasi tutto il 27/11 (Hachimura 4, George 5, Reaves 5: 105 volte la posta). Risultato dominato da una notte: è una giocata da colpo, non una resa stabile.
+- Pagina: due riquadri affiancati, «Sistema base» (il vecchio) e «Sistema grosso» (bordo oro), stesso importo per combinazione; sotto «Le linee migliori della notte» (per giocatore la linea Sisal con probabilità × quota più alta, se ≥ 1,05 e probabilità ≥ 25%, al massimo 8).
