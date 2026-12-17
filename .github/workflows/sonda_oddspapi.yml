@@ -1,5 +1,6 @@
 name: Sonda OddsPapi
 # Verifica la copertura delle quote sui cartellini. Richiede il segreto ODDSPAPI_KEY (Settings → Secrets and variables → Actions).
+# (17/12, ramo codex/studio-conference) anche l'archivio del ramo dati, la chiave degli angoli e la cartella studio/ come allegato.
 on:
   workflow_dispatch:
     inputs:
@@ -9,12 +10,26 @@ on:
 jobs:
   sonda:
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: dati
+          path: dati
+          sparse-checkout: |
+            extra
+            extra_naz
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node cloud/${{ inputs.script || 'sonda_oddspapi.mjs' }}
+      - run: mkdir -p studio && node cloud/${{ inputs.script || 'sonda_oddspapi.mjs' }}
         env:
           ODDSPAPI_KEY: ${{ secrets.ODDSPAPI_KEY }}
+          ODDSPAPI_KEY_ANGOLI: ${{ secrets.ODDSPAPI_KEY_ANGOLI }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: studio
+          path: studio/
+          retention-days: 7
