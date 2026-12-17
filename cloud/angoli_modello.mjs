@@ -67,7 +67,9 @@ export function walk(ms, opts = {}) {
   const lgMean = lg => { const L = (lgH[lg] || []).slice(-380); if (L.length < 100) return null; let h = 0, a = 0; for (const x of L) { h += x[0]; a += x[1]; } return [h / L.length, a / L.length]; };
   const side = (A, B, lgm) => { const x = [1, lx(lgm)];
     if (V >= 1) x.push(lx(avg(A, 'angoli', 0)), lx(avg(B, 'angoli', 1)));
-    if (V >= 2) x.push(lx(avg(A, 'tiri', 0)), lx(avg(B, 'tiri', 1)), lx(avg(A, 'tocchi_area', 0)), lx(avg(B, 'tocchi_area', 1)), lx(avg(A, 'xg', 0)), lx(avg(B, 'xg', 1)), lx(avg(A, 'possesso', 0)), lx(avg(B, 'possesso', 0)));
+    // variante 3 (17/12): solo le variabili che ESPN ha (angoli, tiri, possesso), per le squadre fuori dall'archivio FotMob
+    if (V === 3) x.push(lx(avg(A, 'tiri', 0)), lx(avg(B, 'tiri', 1)), lx(avg(A, 'possesso', 0)), lx(avg(B, 'possesso', 0)));
+    if (V === 2) x.push(lx(avg(A, 'tiri', 0)), lx(avg(B, 'tiri', 1)), lx(avg(A, 'tocchi_area', 0)), lx(avg(B, 'tocchi_area', 1)), lx(avg(A, 'xg', 0)), lx(avg(B, 'xg', 1)), lx(avg(A, 'possesso', 0)), lx(avg(B, 'possesso', 0)));
     return x; };
   // lgFallback: competizione senza media propria (coppe nazionali) → media del campionato indicato
   const feats = (lg, th, ta, lgFallback = null) => { const Hh = (hist[th] || []).slice(-N), Ha = (hist[ta] || []).slice(-N), L = lgMean(lg) || (lgFallback && lgMean(lgFallback));
