@@ -176,7 +176,8 @@ details[open] > summary .arrow { transform: rotate(90deg); }
 .tre3 + .card { margin-top: 12px; }
 .sis3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 12px; align-items: start; }
 .sis3 .tre3.grosso { border-color: rgba(255,216,102,.45); } .sis3 .tre3.grosso .lab { color: var(--gold); }
-.sis3 .tre3 .tsum { grid-template-columns: 1fr 1fr; }
+.sis3 .tre3 .tsum { grid-template-columns: 1fr 1fr; } .sis3.solo { grid-template-columns: 1fr; } .sis3.solo .tre3 .tsum { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 520px) { .sis3.solo .tre3 .tsum { grid-template-columns: 1fr 1fr; } }
 .s3n { font-size: 12px; color: var(--muted); margin: 8px 2px 12px; }
 .mig3 { margin-bottom: 12px; } .mig3 .tc { flex: none; white-space: nowrap; } .mig3 .lab { font: 800 13px var(--body); text-transform: uppercase; letter-spacing: .5px; } .mig3 .sub { color: var(--muted); font-size: 13px; margin-bottom: 4px; }
 .mig3 .mr { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid var(--soft); } .mig3 .mr small { color: var(--muted); font-size: 12px; }
@@ -623,7 +624,7 @@ const unitaTriple = () => { try { const v = parseFloat(localStorage.getItem(KUNI
 //  Con 4 giocatori, in tutte le varianti provate, è andata peggio: con 4 basta che uno resti sotto la prima linea.
 const SISTEMI3 = {
   base: { n: 3, qmin: 0, lmax: 2.5, linee: 2, pmin: 0.55, crit: 'v', titolo: 'Sistema base', sotto: 'linee over 1,5 e 2,5 · prende spesso, paga poco' },
-  grosso: { n: 3, qmin: 1.5, lmax: 9, linee: 4, pmin: 0.4, crit: 'vp', titolo: 'Sistema grosso', sotto: 'dalla prima linea pagata almeno 1,50, fino a 4 linee · prende di rado, paga tanto' } };
+  grosso: { n: 3, qmin: 1.5, lmax: 9, linee: 4, pmin: 0.4, crit: 'vp', titolo: 'Sistema della notte', sotto: 'dalla prima linea pagata almeno 1,50 fino a 4 linee' } };
 function sistemaTriple(Ps, k = 'base') {
   const C_ = SISTEMI3[k], qs = (g, l) => g.q3[l]?.[2], cand = [];
   for (const P of Ps) for (const g of P.tre || []) { if (!g.q3 || !g.t3 || g.dubbio || g.riposo) continue;
@@ -663,9 +664,10 @@ function sezioneTriple() {
   const Ps = [...D.partite].sort((a, b) => a.ts - b.ts); if (!Ps.some(P => (P.tre || []).length)) return '';
   const eur = x => x.toFixed(2).replace('.', ',') + ' €';
   let h = `<section><div class="sec"><h2>Triple</h2><span>canestri da 3 · probabilità del modello per ogni linea «over», quote Sisal (SNAI ha le stesse)</span></div>`;
-  const SB = sistemaTriple(Ps, 'base'), SG = sistemaTriple(Ps, 'grosso');
-  if (SB || SG) h += `<div class="sis3">${SB ? cartaSistema(SB, eur) : ''}${SG ? cartaSistema(SG, eur) : ''}</div>`
-    + `<p class="sn s3n">Vincita = importo per combinazione × (somma delle quote prese di ognuno, moltiplicate fra loro). «Ritorno atteso» = quanto torna in media per ogni euro secondo il modello. Sulle 26 notti dal 20/11, a 0,05 € a combinazione: il base ha preso 6 notti su 18 (spesi 7,20 €, vinti 18,92 €), il grosso 3 su 19 (spesi 51 €, vinti 385 €, quasi tutti in una notte).</p>`;
+  // 17/12/2026: in pagina solo il sistema grosso (il base, 1,5 e 2,5, non lo giocava nessuno); la regola del base resta in SISTEMI3 per le prove
+  const SG = sistemaTriple(Ps, 'grosso');
+  if (SG) h += `<div class="sis3 solo">${cartaSistema(SG, eur)}</div>`
+    + `<p class="sn s3n">Vincita = importo per combinazione × (somma delle quote prese di ognuno, moltiplicate fra loro). «Ritorno atteso» = quanto torna in media per ogni euro secondo il modello. Rigiocato sulle 26 notti dal 20/11 a 0,05 € a combinazione: preso 3 notti su 19, spesi 51 €, vinti 385 € (quasi tutti in una notte, il 27/11): si perde quasi sempre, ma quando entra paga tanto.</p>`;
   const M = lineeMigliori(Ps);
   if (M.length) h += `<div class="card pad mig3"><div class="lab">Le linee migliori della notte</div><div class="sub">una per giocatore, dove il modello vede più del bookmaker · per comporre un sistema tuo sulla schedina</div>`
     + M.map(x => { const lv = treLive(x.P, x.g), f = lv?.x ? lv.x.tpm : null; return `<div class="mr"><div><b>${esc(x.g.n)}</b> <small>${esc(x.g.sq)} · ${fmtO.format(new Date(x.P.ts * 1000))}${f != null ? ` · ${f} ${f === 1 ? 'tripla' : 'triple'}` : ''}</small></div><span class="tc val${f != null && f > x.l ? ' si' : lv?.fin && f != null ? ' no' : ''}">over ${nLin(x.l)}<b>${nq(x.q)}</b><small>${pc(x.p)}</small></span></div>`; }).join('') + '</div>';
