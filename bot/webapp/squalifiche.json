@@ -1,7 +1,7 @@
 {
  "_nota": "Squalifiche della Serie A dai comunicati ufficiali del Giudice Sportivo (cloud/squalifiche.mjs). Valgono solo per la Serie A; «incerta» = abbinamento non sicuro, nessuna esclusione.",
  "stagione": "2026-2027",
- "aggiornato": 1797440486,
+ "aggiornato": 1797526884,
  "comunicati": {
   "giudice-sportivo-serie-a-enilive-2026-2027-1a-giornata": {
    "giornata": 1,
@@ -306,7 +306,12 @@
      "giocata": false
     }
    ],
-   "stato": "attiva"
+   "stato": "attiva",
+   "rientro": {
+    "id": 401875020,
+    "ko": 1798995600,
+    "partita": "Parma - Napoli"
+   }
   },
   {
    "cognome_uff": "MENDY",
