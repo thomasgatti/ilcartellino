@@ -12,6 +12,7 @@ on:
       - 'cloud/angoli.mjs'
       - 'cloud/attesa.mjs'
       - 'cloud/quote_angoli.mjs'
+      - 'cloud/valore.mjs'
   workflow_run:
     workflows: ['Aggiorna dati FotMob']
     branches: [main]
@@ -93,6 +94,11 @@ jobs:
           ANGOLI_FORZA: ${{ github.event_name == 'workflow_dispatch' && inputs.prova && '1' || '' }}
       - name: Quote over 13,5 angoli delle proposte (OddsPapi, chiave a parte)
         run: node cloud/quote_angoli.mjs
+        continue-on-error: true
+        env:
+          ODDSPAPI_KEY_ANGOLI: ${{ secrets.ODDSPAPI_KEY_ANGOLI }}
+      - name: Sezione VALORE (quote italiane sopra quelle di Pinnacle)
+        run: node cloud/valore.mjs
         continue-on-error: true
         env:
           ODDSPAPI_KEY_ANGOLI: ${{ secrets.ODDSPAPI_KEY_ANGOLI }}
