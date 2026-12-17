@@ -44,6 +44,11 @@ await pool([...evs.entries()], 5, async ([eid, { L, ts }]) => {
 console.log(`Tabellini con angoli, tiri e possesso: ${espn.length} · senza statistiche: ${JSON.stringify(buchi)}`);
 fs.writeFileSync(OUT + '/espn.json', JSON.stringify({ oggi, leagueOf, espn }));
 
+// classifica della fase campionato (17/12): chi ha ancora qualcosa da giocarsi
+{ const st = await j('https://site.api.espn.com/apis/v2/sports/soccer/' + CONF + '/standings');
+  const E = (st?.children || [st]).flatMap(c => c?.standings?.entries || []);
+  const R = E.map(e => { const v = Object.fromEntries((e.stats || []).map(x => [x.name, x.value])); return { id: +e.team.id, n: e.team.displayName, pos: v.rank, pt: v.points, gd: v.pointDifferential, g: v.gamesPlayed }; }).sort((a, b) => a.pos - b.pos);
+  console.log('CLASSIFICA ' + R.map(r => `${r.pos}. ${r.n} ${r.pt}pt (${r.gd > 0 ? '+' : ''}${r.gd})`).join(' | ')); }
 // ---------- 2. modello: coefficienti dall'archivio dei club (FotMob), variante 3, ultime 20 gare
 const club = loadExtra('dati/extra');
 console.log(`Archivio club: ${club.length} partite`);
