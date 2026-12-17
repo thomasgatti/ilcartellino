@@ -3252,21 +3252,21 @@
   "ko": 1797615000,
   "partita": "Frosinone - Lazio",
   "uff": false,
-  "p3": 0.016655431670707693,
+  "p3": 0.01527566785170082,
   "trio": [
    {
     "n": "G. Cittadini",
-    "p": 0.2781,
+    "p": 0.2695,
     "team": "Frosinone"
    },
    {
     "n": "G. Bracaglia",
-    "p": 0.2637,
+    "p": 0.2559,
     "team": "Frosinone"
    },
    {
     "n": "R. Floriani",
-    "p": 0.1958,
+    "p": 0.191,
     "team": "Lazio"
    }
   ]
@@ -3277,21 +3277,21 @@
   "ko": 1797623100,
   "partita": "Lecce - Inter",
   "uff": false,
-  "p3": 0.003348378862309908,
+  "p3": 0.002459533775807052,
   "trio": [
    {
     "n": "D. Veiga",
-    "p": 0.1631,
+    "p": 0.1464,
     "team": "Lecce"
    },
    {
     "n": "J. Siebert",
-    "p": 0.1602,
+    "p": 0.1435,
     "team": "Lecce"
    },
    {
     "n": "N. Barella",
-    "p": 0.1105,
+    "p": 0.1009,
     "team": "Inter"
    }
   ]
