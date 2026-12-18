@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-<meta name="build" content="2026-12-18T10:02:33Z">
+<meta name="build" content="2026-12-18T10:23:29Z">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -1657,9 +1657,11 @@ function renderValore() {
   const dayLong = ts => new Intl.DateTimeFormat('it-IT', { timeZone: 'Europe/Rome', weekday: 'long', day: 'numeric', month: 'long' }).format(ts * 1000);
   const dm = ts => `${fmtWd(ts)} ${new Intl.DateTimeFormat('it-IT', { timeZone: 'Europe/Rome', day: 'numeric', month: 'short' }).format(ts * 1000)} · ${fmtTime(ts)}`;
   // 18/12: «senza valore» solo se il confronto con Pinnacle c'è stato; senza Pinnacle è una verifica incompleta
-  const ms = (VAL.matches || []).filter(m => m.ko > now - 3 * 3600), con = ms.filter(m => m.s?.length), senza = ms.filter(m => !m.s?.length && m.pinOk !== false), incompl = ms.filter(m => !m.s?.length && m.pinOk === false);
+  // 18/12: i segnali restano visibili finché non passano allo storico (anche dopo il via, in attesa dell'esito)
+  const ms = (VAL.matches || []).filter(m => m.ko > now - 3 * 3600 || m.s?.length), con = ms.filter(m => m.s?.length), senza = ms.filter(m => !m.s?.length && m.pinOk !== false), incompl = ms.filter(m => !m.s?.length && m.pinOk === false);
   const card = m => `<article class="val-card"><div class="val-head"><div class="val-teams"><span>${teamMark(m.h, m.hc || ['#5d6c7b', '#fff'])}<em>${esc(m.h)}</em></span><span>${teamMark(m.a, m.ac || ['#5d6c7b', '#fff'])}<em>${esc(m.a)}</em></span></div>
-      <div class="val-when"><b>${esc(m.lega)}</b>${dm(m.ko)}${m.ko <= now ? ' · iniziata' : ''}</div></div>
+      <div class="val-when"><b>${esc(m.lega)}</b>${dm(m.ko)}${m.attesa === 'rinviata' ? ' · rinviata' : m.ko + 2.5 * 3600 <= now ? ' · in attesa' : m.ko <= now ? ' · iniziata' : ''}</div></div>
+      ${m.attesa === 'rinviata' ? '<span class="val-none">Rinviata o sospesa: si aspetta fino alla fine del 3° giorno dopo la data originale, poi gli esiti già decisi si giudicano e il resto è rimborsato.</span>' : m.ko + 2.5 * 3600 <= now ? '<span class="val-none">Partita finita: in attesa del risultato completo per giudicare i segnali.</span>' : ''}
       ${m.s.map(s => `<div class="val-sig"><span class="gioca">${sigLabel(s, m)}</span><span class="pct" title="vantaggio stimato">+${itn(s.val * 100, 0)}%</span>
         <span class="det"><b>${esc(s.b)} ${itn(s.q, 2)}</b> · quota equa stimata ${itn(1 / s.fair, 2)} (probabilità stimata ${itn(s.fair * 100, 0)}%) · Pinnacle ${itn(s.pin, 2)}</span></div>`).join('')}
       <span class="val-none">Quote lette ${fmtDay(m.agg).toLowerCase()} alle ${fmtTime(m.agg)} su ${m.nb} bookmaker italiani${m.tab && Object.keys(m.tab).length ? `, ${Object.keys(m.tab).length} mercati confrontabili con Pinnacle` : ''}: possono essere cambiate, ricontrolla la quota prima di giocare.</span></article>`;
@@ -1670,10 +1672,10 @@ function renderValore() {
   const days = []; for (const m of [...st].sort((a, b) => b.ko - a.ko)) { if (!m.s?.length) continue; const k = dayKey(m.ko); let d = days.find(x => x.k === k); if (!d) days.push(d = { k, ko: m.ko, ms: [] }); d.ms.push(m); }
   if (!vstate.open) vstate.open = new Set(days.length ? [days[0].k] : []);
   const shown = vstate.all ? days : days.slice(0, 10);
-  const row = (s, m) => `<div class="val-row ${s.ok == null ? '' : s.ok ? 'ok' : 'ko'}"><span class="who"><b>${esc(m.h)} – ${esc(m.a)}</b><small>${sigLabel(s, m).replace(/<\/?small>/g, '')} · ${m.stato === 'rinviata' ? 'rinviata' : m.stato ? esc(m.stato) : 'finita ' + esc(m.finale || '')}${m.supp && m.r90 ? ' (90 minuti ' + esc(m.r90) + ')' : ''}${s.mk.startsWith('1T') && m.pt ? ' (1° tempo ' + esc(m.pt) + ')' : ''}${s.mk.startsWith('Angoli') && m.angoli != null ? ' (' + m.angoli + ' angoli)' : ''}</small></span>
-      <span class="val-q">${esc(s.b)} ${itn(s.q, 2)}</span><span class="val-pl">${s.rimborso ? 'rimborso' : s.ok == null ? 'non giudicato' : s.ok ? '+' + itn(s.q - 1, 2) : '−1,00'}</span></div>`;
+  const row = (s, m) => `<div class="val-row ${s.ok == null ? '' : s.ok ? 'ok' : 'ko'}"><span class="who"><b>${esc(m.h)} – ${esc(m.a)}</b><small>${sigLabel(s, m).replace(/<\/?small>/g, '')} · ${m.stato === 'rinviata' ? 'rinviata' : m.stato === 'sospesa' ? 'sospesa' + (m.al_momento ? ' sul ' + esc(m.al_momento) : '') : m.stato ? esc(m.stato) : 'finita ' + esc(m.finale || '')}${m.supp && m.r90 ? ' (90 minuti ' + esc(m.r90) + ')' : ''}${s.mk.startsWith('1T') && m.pt ? ' (1° tempo ' + esc(m.pt) + ')' : ''}${s.mk.startsWith('Angoli') && m.angoli != null ? ' (' + m.angoli + ' angoli)' : ''}</small></span>
+      <span class="val-q">${esc(s.b)} ${itn(s.q, 2)}</span><span class="val-pl">${s.rimborso ? 'rimborso' : s.ok == null ? 'non giudicato' : (s.ok ? '+' + itn(s.q - 1, 2) : '−1,00') + (s.maturato ? ' <small>già deciso</small>' : '')}</span></div>`;
   const dayHtml = d => { const S = d.ms.flatMap(m => m.s.map(s => [s, m])), G = S.filter(([s]) => s.ok != null), p = G.reduce((t, [s]) => t + (s.ok ? s.q - 1 : -1), 0);
-    return `<details class="hgroup" data-k="${d.k}" style="--cc: var(--vg)"${vstate.open.has(d.k) ? ' open' : ''}><summary><b>${dayLong(d.ko)}</b><span>${G.length} ${G.length === 1 ? 'segnale' : 'segnali'} · vinti ${G.filter(([s]) => s.ok).length} · ${p >= 0 ? '+' : '−'}${itn(Math.abs(p), 2)} €</span></summary>
+    return `<details class="hgroup" data-k="${d.k}" style="--cc: var(--vg)"${vstate.open.has(d.k) ? ' open' : ''}><summary><b>${dayLong(d.ko)}</b><span>${G.length} ${G.length === 1 ? 'giudicato' : 'giudicati'}${S.length > G.length ? ` (+${S.length - G.length} senza esito)` : ''} · vinti ${G.filter(([s]) => s.ok).length} · ${p >= 0 ? '+' : '−'}${itn(Math.abs(p), 2)} €</span></summary>
       <div class="hbody"><div class="val-ver">${S.map(([s, m]) => row(s, m)).join('')}</div></div></details>`; };
   el.innerHTML = `
     <p class="val-lead">Quote dei bookmaker italiani <b>più alte di quanto vale l'esito</b>, secondo la probabilità stimata dalle quote di Pinnacle senza il suo margine. Non fanno vincere più spesso: se il vantaggio è reale, fanno guadagnare nel tempo. Lo storico qui sotto serve proprio a verificarlo.</p>
@@ -1682,10 +1684,11 @@ function renderValore() {
     ${senza.length ? `<p class="val-none">Nessun segnale nei mercati confrontabili: ${senza.map(m => esc(m.h) + '–' + esc(m.a)).join(', ')}.</p>` : ''}
     ${incompl.length ? `<p class="val-none">Verifica incompleta, quote Pinnacle assenti: ${incompl.map(m => esc(m.h) + '–' + esc(m.a)).join(', ')}.</p>` : ''}
     <h2>Storico</h2>
-    ${sig.length ? `<div class="val-tiles">
+    ${days.length ? `<div class="val-tiles">
       <div class="stat"><span class="k">Segnali giudicati</span><span class="v">${sig.length} <small>${partite} ${partite === 1 ? 'partita' : 'partite'}${rimb ? ` · ${rimb} rimborsati` : ''}${sosp ? ` · ${sosp} non giudicati` : ''}</small></span></div>
-      <div class="stat"><span class="k">Vinti</span><span class="v">${vinti} <small>${itn(100 * vinti / sig.length, 0)}% · attesi ${itn(att, 1)}</small></span></div>
-      <div class="stat"><span class="k">Bilancio teorico a 1 € a segnale</span><span class="v ${pl >= 0 ? 'pos' : 'neg'}">${pl >= 0 ? '+' : '−'}${itn(Math.abs(pl), 2)} € <small>${pl >= 0 ? '+' : '−'}${itn(Math.abs(100 * pl / sig.length), 1)}%</small></span></div>
+      ${sig.length ? `<div class="stat"><span class="k">Vinti</span><span class="v">${vinti} <small>${itn(100 * vinti / sig.length, 0)}% · attesi ${itn(att, 1)}</small></span></div>
+      <div class="stat"><span class="k">Bilancio teorico a 1 € a segnale</span><span class="v ${pl >= 0 ? 'pos' : 'neg'}">${pl >= 0 ? '+' : '−'}${itn(Math.abs(pl), 2)} € <small>${pl >= 0 ? '+' : '−'}${itn(Math.abs(100 * pl / sig.length), 1)}%</small></span></div>`
+      : `<div class="stat"><span class="k">Bilancio teorico</span><span class="v">– <small>nessun segnale ancora giudicato</small></span></div>`}
     </div>
     <p class="note">Bilancio teorico ai prezzi segnalati: non sono giocate registrate. Con vantaggi di pochi punti percentuali servono migliaia di segnali per distinguere un vantaggio vero dal caso: finché sono poche centinaia, il bilancio indica una tendenza, non una prova.</p>
     ${shown.map(dayHtml).join('')}
@@ -1693,7 +1696,7 @@ function renderValore() {
     <details class="val-how"><summary>Come si legge</summary>
       <p>Pinnacle è il bookmaker con i margini più bassi e non limita chi vince: le sue quote sono la miglior stima disponibile della probabilità, non la probabilità vera. Si toglie il margine (le probabilità implicite si riportano a 100%) e si confronta la quota equa stimata con la quota più alta fra i bookmaker con licenza italiana. Il segnale compare quando la quota italiana è almeno il 3% (5% per primo tempo e angoli) sopra quella vera e la quota Pinnacle non supera 5.</p>
       <p>Il numero grande è il vantaggio stimato: +8% vuol dire che, a lungo andare, ogni 100 € giocati su segnali così ne tornerebbero circa 108. Su poche giocate conta molto il caso. Le quote si leggono una volta sola, fino a 2 giorni prima del via (prima si leggono, prima si trovano quote alte che poi scendono), e nel frattempo possono cambiare: controllale sul sito prima di giocare.</p>
-      <p>Mercati controllati: 1X2, doppia chance, under/over da 0,5 a 4,5 gol, gol/no gol (soglia 3%); primo tempo (1X2, under/over 0,5 e 1,5) e angoli da 7,5 a 13,5 (soglia 5%, perché lì il margine di Pinnacle è più alto e la quota vera meno precisa). I cartellini no: Pinnacle e i bookmaker italiani li contano con regole diverse. Un segnale che non si può verificare (manca il risultato del primo tempo o il numero di angoli) resta «non giudicato» e non entra nel conto. Partite: Serie A, Champions, Europa League e big match EXTRA, fino a circa 100 letture al mese (limite della chiave gratuita). I risultati valgono sui 90 minuti (supplementari e rigori esclusi); una partita rinviata conta come rimborso.</p>
+      <p>Mercati controllati: 1X2, doppia chance, under/over da 0,5 a 4,5 gol, gol/no gol (soglia 3%); primo tempo (1X2, under/over 0,5 e 1,5) e angoli da 7,5 a 13,5 (soglia 5%, perché lì il margine di Pinnacle è più alto e la quota vera meno precisa). I cartellini no: Pinnacle e i bookmaker italiani li contano con regole diverse. Un segnale che non si può verificare (manca il risultato del primo tempo o il numero di angoli) resta «non giudicato» e non entra nel conto. Partite: Serie A, Champions, Europa League e big match EXTRA, fino a circa 100 letture al mese (limite della chiave gratuita). I risultati valgono sui 90 minuti (supplementari e rigori esclusi). Una partita rinviata o sospesa resta in attesa fino alla fine del terzo giorno dopo la data originale (regola Sisal ed Eurobet; altri bookmaker possono avere regole diverse): poi gli esiti già decisi sul campo si giudicano e il resto è rimborsato.</p>
       <p>Da sapere: i bookmaker italiani possono limitare le puntate di chi vince con regolarità. Gioca solo su siti con licenza ADM e con somme che puoi permetterti di perdere.</p>
       ${VAL.updated ? `<p>Ultimo aggiornamento: ${fmtDay(VAL.updated).toLowerCase()} alle ${fmtTime(VAL.updated)}.</p>` : ''}
     </details>`;
