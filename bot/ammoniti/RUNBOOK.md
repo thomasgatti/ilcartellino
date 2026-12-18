@@ -993,3 +993,4 @@ Domanda del proprietario: perché le modifiche al cartellino si vedono subito e 
   - **Giudizio:** primo tempo dai gol della cronaca, solo se la somma torna col risultato finale; angoli dalle statistiche. Se il dato manca, `ok: null` («non giudicato»), fuori dal conto.
   - **Storico:** chiavi nuove `pt` (risultato del primo tempo) e `angoli` (totale).
 - Pagina: etichette dei mercati nuovi, segnali non giudicati esclusi dai totali, «Come si legge» aggiornato. Le combo (1X2 + gol, multigol, «X o over») restano fuori: Pinnacle non le quota e servirebbe un modello dei gol.
+- 18/12 (dopo): finestra di lettura allargata a 48 ore prima del via, partite più vicine per prime, su richiesta del proprietario. Le quote italiane migliori spesso scendono avvicinandosi alla partita. Resta una lettura per partita. Pinnacle due giorni prima è un po' meno preciso che a ridosso.
