@@ -80,10 +80,16 @@ function dettagli(j) {
   let r90 = supp || !tipoNoto ? [null, null] : [fh, fa], ht = [null, null];
   if (P) { ht = P[0]; r90 = [P[0][0] + P[1][0], P[0][1] + P[1][1]]; }
   else if (cronacaOk) { ht = [n(true, 45), n(false, 45)]; if (supp || !tipoNoto) r90 = tipoNoto ? [n(true, 90), n(false, 90)] : [null, null]; }
+  // 18/12 (quinta verifica di Codex): coerenza alla fonte, comune a prima archiviazione e rettifiche. Per squadra primo tempo ≤ 90
+  // minuti ≤ finale, e 90 minuti = finale senza supplementari. Se i dati si contraddicono non si sceglie: 90 minuti e primo tempo
+  // restano sconosciuti (i giudizi aspettano o finiscono non giudicati), il finale resta registrato.
+  let incoerente = false; const le = (a, b) => a[0] <= b[0] && a[1] <= b[1];
+  if (r90[0] != null && fh != null && fa != null && (!le(r90, [fh, fa]) || (!supp && (r90[0] !== fh || r90[1] !== fa)))) { r90 = [null, null]; ht = [null, null]; incoerente = true; }
+  if (ht[0] != null) { const lim = r90[0] != null ? r90 : fh != null && fa != null ? [fh, fa] : null; if (lim && !le(ht, lim)) { ht = [null, null]; incoerente = true; } }
   // angoli: solo due interi non negativi, e mai dopo i supplementari (non si separano dai 90 minuti)
   const S = j?.content?.stats?.Periods?.All?.stats?.flatMap(g => g.stats || []) || [], c = S.find(x => x.key === 'corners')?.stats;
   const cn = !supp && Array.isArray(c) && c.length === 2 && c.every(v => intero(v) != null) ? c.map(Number) : [null, null];
-  return { gh: r90[0], ga: r90[1], hh: ht[0], ha: ht[1], ch: cn[0], ca: cn[1], finale: fh != null && fa != null ? `${fh}-${fa}` : null, supp, tipoNoto, P: !!P };
+  return { gh: r90[0], ga: r90[1], hh: ht[0], ha: ht[1], ch: cn[0], ca: cn[1], finale: fh != null && fa != null ? `${fh}-${fa}` : null, supp, tipoNoto, P: !!P, incoerente };
 }
 // fine del terzo giorno dopo la data originale, ora italiana (Sisal ed Eurobet: scommesse valide se la partita si gioca entro quel termine).
 // 18/12 (terza verifica di Codex): l'offset è quello della mezzanotte di scadenza, non del calcio d'inizio (cambio dell'ora legale).
@@ -144,6 +150,7 @@ for (const m of [...V.matches]) {
   }
   if (!st?.finished) { if (now > Math.max(m.ko, Number.isFinite(koEff) ? koEff : 0) + 7 * day) archivia({ stato: 'senza esito' }, (m.s || []).map(s => ({ ...s, ok: null }))); continue; }
   const R = dettagli(j), S = giudica(m, R);
+  if (R.incoerente) console.log('VALORE dati incoerenti alla fonte, 90 minuti e primo tempo in attesa:', m.h, '-', m.a, R.finale);
   if (R.finale == null) { if (now > m.ko + 7 * day) archivia({ stato: 'senza esito' }, S); continue; }
   // manca un dato che può ancora arrivare: si riprova al giro dopo (gli angoli dopo i supplementari non arriveranno mai: non giudicati)
   // anche senza segnali si aspetta il risultato dei 90 minuti: serve al confronto fra i metodi (RUNBOOK, protocollo del 18/12)
