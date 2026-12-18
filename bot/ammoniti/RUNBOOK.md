@@ -980,3 +980,16 @@ Domanda del proprietario: perché le modifiche al cartellino si vedono subito e 
   - scelto come «grosso»: 3 giocatori, dalla prima linea Sisal pagata almeno 1,50, fino a 4 linee consecutive, prima linea ≥ 40%, scelti per (probabilità × quota media) × probabilità della prima linea: preso 3 notti su 19, spesi 51 €, vinti 385,05 € — quasi tutto il 27/11 (Hachimura 4, George 5, Reaves 5: 105 volte la posta). Risultato dominato da una notte: è una giocata da colpo, non una resa stabile.
 - Pagina: due riquadri affiancati, «Sistema base» (il vecchio) e «Sistema grosso» (bordo oro), stesso importo per combinazione; sotto «Le linee migliori della notte» (per giocatore la linea Sisal con probabilità × quota più alta, se ≥ 1,05 e probabilità ≥ 25%, al massimo 8).
 - 17/12/2026 sera: su richiesta del proprietario in pagina resta solo il sistema grosso, col titolo «Sistema della notte»; la regola del base resta in `SISTEMI3` per le prove.
+
+## Valore: mercati in più (18/12/2026)
+- Sonda `cloud/sonda_valore2.mjs` (3 richieste, chiave angoli) su Roma-Juventus. Esito per mercato:
+  - **Pinnacle e quasi tutti gli italiani:** doppia chance (101902-101904 = 1X, 12, X2), primo tempo 1X2 (10208-10210) e under/over 0,5-1,5 (10256-10259), under/over 0,5 (106/107), angoli sulle linee intere e mezze vicine a quella principale (over = 10767 + 4·(linea − 0,5), under = over + 1).
+  - **Solo a volte:** under/over 4,5 (1014/1015).
+  - **Pinnacle assente:** secondo tempo.
+  - **Esclusi, cartellini (totals-bookings):** ci sono, ma Pinnacle e italiani distano troppo, per esempio over 4,5 a 2,22 contro 1,86-1,90 (regole di conteggio diverse).
+- `cloud/valore.mjs`:
+  - **Soglie:** 3% per i mercati gol a tempo pieno (con doppia chance e U/O 0,5/4,5), 5% per primo tempo e angoli 7,5-13,5.
+  - **Doppia chance:** quota vera ricavata dall'1X2 senza margine. Se non torna con le quote DC di Pinnacle (oltre 5 punti), il mercato si salta.
+  - **Giudizio:** primo tempo dai gol della cronaca, solo se la somma torna col risultato finale; angoli dalle statistiche. Se il dato manca, `ok: null` («non giudicato»), fuori dal conto.
+  - **Storico:** chiavi nuove `pt` (risultato del primo tempo) e `angoli` (totale).
+- Pagina: etichette dei mercati nuovi, segnali non giudicati esclusi dai totali, «Come si legge» aggiornato. Le combo (1X2 + gol, multigol, «X o over») restano fuori: Pinnacle non le quota e servirebbe un modello dei gol.

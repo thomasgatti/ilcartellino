@@ -1624,8 +1624,15 @@ function paintHeader() {
 const VAL = ALL.valore && ALL.valore.updated ? ALL.valore : null;
 const vstate = { all: false, open: null };
 const ESITO_TXT = { '1X2': { 1: 'vince la squadra di casa', X: 'pareggio', 2: 'vince la squadra in trasferta' } };
-const sigLabel = (s, m) => s.mk === '1X2' ? `1X2: ${s.e}` + ` <small>(${s.e === '1' ? esc(m.h) : s.e === '2' ? esc(m.a) : 'pareggio'})</small>`
-  : s.mk === 'Gol/No gol' ? s.e : `${s.e} ${s.mk.slice(4)} gol`;
+// 18/12: anche doppia chance, under/over 0,5 e 4,5, primo tempo («1T ...») e angoli («Angoli U/O ...»)
+const sigLabel = (s, m) => { const chi = e => e === '1' ? esc(m.h) : e === '2' ? esc(m.a) : 'pareggio';
+  if (s.mk === '1X2') return `1X2: ${s.e} <small>(${chi(s.e)})</small>`;
+  if (s.mk === '1T 1X2') return `1° tempo: ${s.e} <small>(${chi(s.e)})</small>`;
+  if (s.mk === 'Doppia chance') return `Doppia chance ${s.e} <small>(${s.e === '1X' ? esc(m.h) + ' o pareggio' : s.e === 'X2' ? esc(m.a) + ' o pareggio' : 'non pareggio'})</small>`;
+  if (s.mk === 'Gol/No gol') return s.e;
+  if (s.mk.startsWith('Angoli')) return `${s.e} ${s.mk.split(' ').pop()} angoli`;
+  if (s.mk.startsWith('1T ')) return `${s.e} ${s.mk.split(' ').pop()} gol nel 1° tempo`;
+  return `${s.e} ${s.mk.slice(4)} gol`; };
 function renderValore() {
   const el = document.getElementById('sez-valore'), now = Date.now() / 1000;
   const dayKey = ts => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Rome' }).format(ts * 1000);
@@ -1638,20 +1645,20 @@ function renderValore() {
         <span class="det"><b>${esc(s.b)} ${itn(s.q, 2)}</b> · quota vera ${itn(1 / s.fair, 2)} (probabilità ${itn(s.fair * 100, 0)}%) · Pinnacle ${itn(s.pin, 2)}</span></div>`).join('')}
       <span class="val-none">Quote lette ${fmtTime(m.agg)} su ${m.nb} bookmaker italiani: ricontrolla la quota prima di giocare.</span></article>`;
   // storico: un segnale = 1 € giocato
-  const st = VAL.storico || [], sig = st.flatMap(m => (m.s || []).map(s => ({ ...s, m })));
+  const st = VAL.storico || [], sig = st.flatMap(m => (m.s || []).map(s => ({ ...s, m }))).filter(s => s.ok != null);   // ok null = non giudicabile (dato mancante)
   const vinti = sig.filter(s => s.ok).length, pl = sig.reduce((t, s) => t + (s.ok ? s.q - 1 : -1), 0), att = sig.reduce((t, s) => t + s.fair, 0);
   const days = []; for (const m of [...st].sort((a, b) => b.ko - a.ko)) { if (!m.s?.length) continue; const k = dayKey(m.ko); let d = days.find(x => x.k === k); if (!d) days.push(d = { k, ko: m.ko, ms: [] }); d.ms.push(m); }
   if (!vstate.open) vstate.open = new Set(days.length ? [days[0].k] : []);
   const shown = vstate.all ? days : days.slice(0, 10);
-  const row = (s, m) => `<div class="val-row ${s.ok ? 'ok' : 'ko'}"><span class="who"><b>${esc(m.h)} – ${esc(m.a)}</b><small>${sigLabel(s, m).replace(/<\/?small>/g, '')} · finita ${esc(m.finale)}</small></span>
-      <span class="val-q">${esc(s.b)} ${itn(s.q, 2)}</span><span class="val-pl">${s.ok ? '+' + itn(s.q - 1, 2) : '−1,00'}</span></div>`;
-  const dayHtml = d => { const S = d.ms.flatMap(m => m.s.map(s => [s, m])), p = S.reduce((t, [s]) => t + (s.ok ? s.q - 1 : -1), 0);
-    return `<details class="hgroup" data-k="${d.k}" style="--cc: var(--vg)"${vstate.open.has(d.k) ? ' open' : ''}><summary><b>${dayLong(d.ko)}</b><span>${S.length} ${S.length === 1 ? 'segnale' : 'segnali'} · vinti ${S.filter(([s]) => s.ok).length} · ${p >= 0 ? '+' : '−'}${itn(Math.abs(p), 2)} €</span></summary>
+  const row = (s, m) => `<div class="val-row ${s.ok == null ? '' : s.ok ? 'ok' : 'ko'}"><span class="who"><b>${esc(m.h)} – ${esc(m.a)}</b><small>${sigLabel(s, m).replace(/<\/?small>/g, '')} · finita ${esc(m.finale)}${s.mk.startsWith('1T') && m.pt ? ' (1° tempo ' + esc(m.pt) + ')' : ''}${s.mk.startsWith('Angoli') && m.angoli != null ? ' (' + m.angoli + ' angoli)' : ''}</small></span>
+      <span class="val-q">${esc(s.b)} ${itn(s.q, 2)}</span><span class="val-pl">${s.ok == null ? 'non giudicato' : s.ok ? '+' + itn(s.q - 1, 2) : '−1,00'}</span></div>`;
+  const dayHtml = d => { const S = d.ms.flatMap(m => m.s.map(s => [s, m])), G = S.filter(([s]) => s.ok != null), p = G.reduce((t, [s]) => t + (s.ok ? s.q - 1 : -1), 0);
+    return `<details class="hgroup" data-k="${d.k}" style="--cc: var(--vg)"${vstate.open.has(d.k) ? ' open' : ''}><summary><b>${dayLong(d.ko)}</b><span>${G.length} ${G.length === 1 ? 'segnale' : 'segnali'} · vinti ${G.filter(([s]) => s.ok).length} · ${p >= 0 ? '+' : '−'}${itn(Math.abs(p), 2)} €</span></summary>
       <div class="hbody"><div class="val-ver">${S.map(([s, m]) => row(s, m)).join('')}</div></div></details>`; };
   el.innerHTML = `
     <p class="val-lead">Quote dei bookmaker italiani <b>più alte della probabilità vera</b>, stimata dalle quote di Pinnacle senza il suo margine. Non fanno vincere più spesso: se il vantaggio è reale, fanno guadagnare nel tempo. Lo storico qui sotto serve proprio a verificarlo.</p>
     <h2>Segnali</h2>
-    ${con.length ? `<div class="val-list">${con.map(card).join('')}</div>` : `<p class="note">${ms.length ? 'Nelle partite controllate finora nessuna quota italiana supera quella vera di almeno il 3%.' : 'Le quote di ogni partita si leggono una volta nelle 6 ore prima del via: i segnali compaiono qui il giorno della partita.'}</p>`}
+    ${con.length ? `<div class="val-list">${con.map(card).join('')}</div>` : `<p class="note">${ms.length ? 'Nelle partite controllate finora nessuna quota italiana supera quella vera abbastanza (3%, o 5% per primo tempo e angoli).' : 'Le quote di ogni partita si leggono una volta nelle 6 ore prima del via: i segnali compaiono qui il giorno della partita.'}</p>`}
     ${senza.length ? `<p class="val-none">Controllate senza valore: ${senza.map(m => esc(m.h) + '–' + esc(m.a)).join(', ')}.</p>` : ''}
     <h2>Storico</h2>
     ${sig.length ? `<div class="val-tiles">
@@ -1662,9 +1669,9 @@ function renderValore() {
     ${shown.map(dayHtml).join('')}
     ${days.length > 10 && !vstate.all ? `<button type="button" class="val-more" id="val-more">Mostra tutti i ${days.length} giorni</button>` : ''}` : `<p class="note">Qui compariranno i segnali delle partite finite, vinti o persi, con il guadagno a 1 € per segnale. Servono almeno un paio di centinaia di segnali per capire se il vantaggio è reale.</p>`}
     <details class="val-how"><summary>Come si legge</summary>
-      <p>Pinnacle è il bookmaker con i margini più bassi e non limita chi vince: le sue quote sono la miglior stima della probabilità vera. Si toglie il margine (le probabilità implicite si riportano a 100%) e si confronta la quota vera con la quota più alta fra i bookmaker con licenza italiana. Il segnale compare quando la quota italiana è almeno il 3% sopra quella vera e la quota Pinnacle non supera 5.</p>
+      <p>Pinnacle è il bookmaker con i margini più bassi e non limita chi vince: le sue quote sono la miglior stima della probabilità vera. Si toglie il margine (le probabilità implicite si riportano a 100%) e si confronta la quota vera con la quota più alta fra i bookmaker con licenza italiana. Il segnale compare quando la quota italiana è almeno il 3% (5% per primo tempo e angoli) sopra quella vera e la quota Pinnacle non supera 5.</p>
       <p>Il numero grande è il vantaggio atteso: +8% vuol dire che, a lungo andare, ogni 100 € giocati su segnali così ne tornerebbero circa 108. Su poche giocate conta molto il caso. Le quote si leggono una volta sola, fino a 6 ore prima del via, e nel frattempo possono cambiare: controllale sul sito prima di giocare.</p>
-      <p>Mercati controllati: 1X2, under/over 1,5, 2,5 e 3,5 gol, gol/no gol. Partite: Serie A, Champions, Europa League e big match EXTRA, fino a circa 100 letture al mese (limite della chiave gratuita).</p>
+      <p>Mercati controllati: 1X2, doppia chance, under/over da 0,5 a 4,5 gol, gol/no gol (soglia 3%); primo tempo (1X2, under/over 0,5 e 1,5) e angoli da 7,5 a 13,5 (soglia 5%, perché lì il margine di Pinnacle è più alto e la quota vera meno precisa). I cartellini no: Pinnacle e i bookmaker italiani li contano con regole diverse. Un segnale che non si può verificare (manca il risultato del primo tempo o il numero di angoli) resta «non giudicato» e non entra nel conto. Partite: Serie A, Champions, Europa League e big match EXTRA, fino a circa 100 letture al mese (limite della chiave gratuita).</p>
       <p>Da sapere: i bookmaker italiani possono limitare le puntate di chi vince con regolarità. Gioca solo su siti con licenza ADM e con somme che puoi permetterti di perdere.</p>
       ${VAL.updated ? `<p>Ultimo aggiornamento: ${fmtDay(VAL.updated).toLowerCase()} alle ${fmtTime(VAL.updated)}.</p>` : ''}
     </details>`;
