@@ -1058,3 +1058,16 @@ Quattro difetti riprodotti da Codex, corretti e provati con risposte simulate (9
   - Fra i metodi che passano entrambe le prove si sceglie quello con la differenza media più bassa in 1X2. Se nessuno passa, resta il proporzionale.
   - Soglie e mercati non cambiano prima del confronto.
 - **Versione:** il blocco usa letture `v: 2`. Se cambia la fonte dei prezzi o dei risultati (per esempio torna FotMob) si incrementa `v`: il blocco si chiude con una sola versione, oppure si dichiara il cambio.
+
+## Valore: terza verifica di Codex (18/12/2026, sera)
+Quattro difetti riprodotti da Codex (relazione «verifica-finale-valore», prove `transizioni.mjs`), corretti. Le sue 8 prove di transizione ora passano tutte, insieme alle nostre (25 casi):
+1. **Recupero oltre il termine.**
+   - La scadenza vale anche quando la fonte ridà la partita come programmata o finita.
+   - Orario effettivo da `general.matchTimeUTCDate`: se il recupero cade oltre il termine, si regola come rinvio. Se l'orario manca dopo un rinvio, la partita finisce «da verificare».
+   - Se la fonte non risponde non si presume nulla. Dopo 14 giorni senza risposta: «da verificare».
+   - Il recupero nei termini si giudica normalmente (chiave `recupero` nello storico).
+2. **Rettifiche campo per campo.** Un dato assente nella nuova risposta non cancella quello già verificato. Un passaggio ai supplementari invalida angoli e 90 minuti vecchi. Un finale cambiato invalida il primo tempo se non riconfermato. I giudizi si ricalcolano dai campi risultanti.
+3. **Esiti già decisi nelle sospese.** C'è una fotografia della sospensione (`m.sosp`: punteggio, primo tempo solo se concluso, angoli), che tiene la più completa fra i giri. Il primo tempo concluso decide i mercati «1T»; gli angoli decidono solo se la linea è già superata.
+4. **Ora legale.** La scadenza usa l'offset della mezzanotte di scadenza: 26/3/2027 → 29/3 alle 22:00 UTC, 29/10/2027 → 1/11 alle 23:00 UTC.
+
+**Trovato durante le prove:** il riconoscimento dei supplementari usava `/AET|PEN|.../`, e «STATUS_SUSPENDED» contiene «PEN», quindi una sospesa risultava finita ai rigori (angoli non giudicati). Ora si cercano parole intere del nome ESPN (`_AET`, `_PEN`, `EXTRA`, `SHOOTOUT`, `OVERTIME`). È lo stesso tipo di errore dei rigori segnati presi per rossi (10/12).
