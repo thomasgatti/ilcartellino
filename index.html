@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-<meta name="build" content="2026-12-18T02:58:40Z">
+<meta name="build" content="2026-12-18T03:00:49Z">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -1676,7 +1676,7 @@ function renderValore() {
   el.innerHTML = `
     <p class="val-lead">Quote dei bookmaker italiani <b>più alte della probabilità vera</b>, stimata dalle quote di Pinnacle senza il suo margine. Non fanno vincere più spesso: se il vantaggio è reale, fanno guadagnare nel tempo. Lo storico qui sotto serve proprio a verificarlo.</p>
     <h2>Segnali</h2>
-    ${con.length ? `<div class="val-list">${con.map(card).join('')}</div>` : `<p class="note">${ms.length ? 'Nelle partite controllate finora nessuna quota italiana supera quella vera abbastanza (3%, o 5% per primo tempo e angoli).' : 'Le quote di ogni partita si leggono una volta nelle 6 ore prima del via: i segnali compaiono qui il giorno della partita.'}</p>`}
+    ${con.length ? `<div class="val-list">${con.map(card).join('')}</div>` : `<p class="note">${ms.length ? 'Nelle partite controllate finora nessuna quota italiana supera quella vera abbastanza (3%, o 5% per primo tempo e angoli).' : 'Le quote di ogni partita si leggono una volta, fino a 2 giorni prima del via: i segnali compaiono qui appena letti.'}</p>`}
     ${senza.length ? `<p class="val-none">Controllate senza valore: ${senza.map(m => esc(m.h) + '–' + esc(m.a)).join(', ')}.</p>` : ''}
     <h2>Storico</h2>
     ${sig.length ? `<div class="val-tiles">
@@ -1688,7 +1688,7 @@ function renderValore() {
     ${days.length > 10 && !vstate.all ? `<button type="button" class="val-more" id="val-more">Mostra tutti i ${days.length} giorni</button>` : ''}` : `<p class="note">Qui compariranno i segnali delle partite finite, vinti o persi, con il guadagno a 1 € per segnale. Servono almeno un paio di centinaia di segnali per capire se il vantaggio è reale.</p>`}
     <details class="val-how"><summary>Come si legge</summary>
       <p>Pinnacle è il bookmaker con i margini più bassi e non limita chi vince: le sue quote sono la miglior stima della probabilità vera. Si toglie il margine (le probabilità implicite si riportano a 100%) e si confronta la quota vera con la quota più alta fra i bookmaker con licenza italiana. Il segnale compare quando la quota italiana è almeno il 3% (5% per primo tempo e angoli) sopra quella vera e la quota Pinnacle non supera 5.</p>
-      <p>Il numero grande è il vantaggio atteso: +8% vuol dire che, a lungo andare, ogni 100 € giocati su segnali così ne tornerebbero circa 108. Su poche giocate conta molto il caso. Le quote si leggono una volta sola, fino a 6 ore prima del via, e nel frattempo possono cambiare: controllale sul sito prima di giocare.</p>
+      <p>Il numero grande è il vantaggio atteso: +8% vuol dire che, a lungo andare, ogni 100 € giocati su segnali così ne tornerebbero circa 108. Su poche giocate conta molto il caso. Le quote si leggono una volta sola, fino a 2 giorni prima del via (prima si leggono, prima si trovano quote alte che poi scendono), e nel frattempo possono cambiare: controllale sul sito prima di giocare.</p>
       <p>Mercati controllati: 1X2, doppia chance, under/over da 0,5 a 4,5 gol, gol/no gol (soglia 3%); primo tempo (1X2, under/over 0,5 e 1,5) e angoli da 7,5 a 13,5 (soglia 5%, perché lì il margine di Pinnacle è più alto e la quota vera meno precisa). I cartellini no: Pinnacle e i bookmaker italiani li contano con regole diverse. Un segnale che non si può verificare (manca il risultato del primo tempo o il numero di angoli) resta «non giudicato» e non entra nel conto. Partite: Serie A, Champions, Europa League e big match EXTRA, fino a circa 100 letture al mese (limite della chiave gratuita).</p>
       <p>Da sapere: i bookmaker italiani possono limitare le puntate di chi vince con regolarità. Gioca solo su siti con licenza ADM e con somme che puoi permetterti di perdere.</p>
       ${VAL.updated ? `<p>Ultimo aggiornamento: ${fmtDay(VAL.updated).toLowerCase()} alle ${fmtTime(VAL.updated)}.</p>` : ''}

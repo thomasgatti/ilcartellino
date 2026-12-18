@@ -1,6 +1,6 @@
 // Sezione VALORE (17/12/2026): quote dei bookmaker italiani più alte di quelle «vere» di Pinnacle.
 // Pinnacle ha margini bassi e accetta chi vince, quindi le sue quote senza margine sono la stima più vicina alla probabilità vera.
-// Per ogni partita di Serie A, Champions, Europa League ed EXTRA una sola lettura OddsPapi nelle 6 ore prima del via:
+// Per ogni partita di Serie A, Champions, Europa League ed EXTRA una sola lettura OddsPapi da 2 giorni a mezz'ora prima del via (dal 18/12; prima 6 ore):
 // una richiesta /odds dà tutti i bookmaker e tutti i mercati. Mercati: 1X2, doppia chance, over/under 0,5-4,5, gol/no gol
 // (soglia 3%); primo tempo 1X2 e over/under 0,5-1,5, angoli 7,5-13,5 (soglia 5%, dal 18/12).
 // Segnale: bookmaker con licenza italiana (.it) con quota ≥ 3% sopra la quota vera, e quota Pinnacle fino a 5 (sotto, troppo rumore).
@@ -11,7 +11,8 @@ import fs from 'node:fs';
 import './lib_node.mjs';
 
 const KEY = process.env.ODDSPAPI_KEY_ANGOLI, DATA = 'bot/webapp/data.json', B = 'https://api.oddspapi.io/v4';
-const MAX_MESE = +(process.env.VALORE_MAX || 110), MAX_GIRO = 4, FINESTRA = [0.5 * 3600, 6 * 3600], SOGLIA = 0.03, PIN_MAX = 5;
+const MAX_MESE = +(process.env.VALORE_MAX || 110), MAX_GIRO = 4, FINESTRA = [0.5 * 3600, 48 * 3600], SOGLIA = 0.03, PIN_MAX = 5;
+// FINESTRA 18/12, richiesta del proprietario: segnali presto, prima che le quote italiane scendano (prima era 6 ore)
 const now = (process.env.CARTELLINO_ORA ? Date.parse(process.env.CARTELLINO_ORA) : Date.now()) / 1000, hour = 3600, day = 86400;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 // mercati OddsPapi (sonda del 17/12): id esito → [mercato, esito]
@@ -87,7 +88,7 @@ async function main() {
   for (const m of data.cups?.ucl?.matches || []) add(m, 'ucl', 'Champions League', 'ucl');
   for (const m of data.angoli?.matches || []) if (m.c === 'uel') add(m, 'uel', 'Europa League', 'uel');
   for (const m of data.extra?.matches || []) add(m, 'extra', m.comp, m.comp);
-  const due = cand.filter(m => TOUR[m.tk] && !V.lette[m.id] && m.ko - now >= FINESTRA[0] && m.ko - now <= FINESTRA[1]).slice(0, MAX_GIRO);
+  const due = cand.filter(m => TOUR[m.tk] && !V.lette[m.id] && m.ko - now >= FINESTRA[0] && m.ko - now <= FINESTRA[1]).sort((a, b) => a.ko - b.ko).slice(0, MAX_GIRO);   // prima le più vicine
   if (!due.length) { console.log('VALORE: nessuna partita nella finestra'); return; }
   class QuotaFinita extends Error {}
   const get = async (p, q) => { if (V.uso.n >= MAX_MESE) return null; await sleep(3500); V.uso.n++; changed = true;
