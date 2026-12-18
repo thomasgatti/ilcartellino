@@ -3251,23 +3251,23 @@
   "id": 401875016,
   "ko": 1797615000,
   "partita": "Frosinone - Lazio",
-  "uff": false,
-  "p3": 0.01527566785170082,
+  "uff": true,
+  "p3": 0.02333766367412338,
   "trio": [
    {
     "n": "G. Cittadini",
-    "p": 0.2695,
+    "p": 0.2805,
     "team": "Frosinone"
+   },
+   {
+    "n": "N. Rovella",
+    "p": 0.2786,
+    "team": "Lazio"
    },
    {
     "n": "G. Bracaglia",
-    "p": 0.2559,
+    "p": 0.2574,
     "team": "Frosinone"
-   },
-   {
-    "n": "R. Floriani",
-    "p": 0.191,
-    "team": "Lazio"
    }
   ]
  },
