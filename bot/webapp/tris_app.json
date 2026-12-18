@@ -3276,22 +3276,22 @@
   "id": 401874996,
   "ko": 1797623100,
   "partita": "Lecce - Inter",
-  "uff": false,
-  "p3": 0.002459533775807052,
+  "uff": true,
+  "p3": 0.004304134004487496,
   "trio": [
    {
     "n": "D. Veiga",
-    "p": 0.1464,
+    "p": 0.175,
     "team": "Lecce"
    },
    {
     "n": "J. Siebert",
-    "p": 0.1435,
+    "p": 0.1711,
     "team": "Lecce"
    },
    {
-    "n": "N. Barella",
-    "p": 0.1009,
+    "n": "B. Pavard",
+    "p": 0.124,
     "team": "Inter"
    }
   ]
