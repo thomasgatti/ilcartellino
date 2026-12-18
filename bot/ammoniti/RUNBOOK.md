@@ -1030,3 +1030,31 @@ Correzioni accettate dalla revisione:
   - altrimenti si resta al proporzionale.
 - Le soglie (3% e 5%) non si toccano prima del confronto.
 - I segnali già emessi restano con prezzo e probabilità originali.
+
+## Valore: seconda verifica di Codex (18/12/2026, pomeriggio)
+Quattro difetti riprodotti da Codex, corretti e provati con risposte simulate (9 casi nuovi, più i 16 precedenti):
+1. **Rinvii e sospensioni** (regola Sisal ed Eurobet, citata da Codex: FAQ Sisal punti 20-21 e regole calcio Eurobet).
+   - La partita resta in attesa (`m.attesa = 'rinviata'`) fino alla fine del terzo giorno dopo la data originale, ora italiana (`scadenzaRinvio`). Se nel frattempo si gioca, si giudica normalmente.
+   - Scaduto il termine, gli esiti già decisi sul campo al momento della sospensione si giudicano (`maturato: 1`): over superato, gol di entrambe. Il resto è `rimborso: 1`.
+   - Storico: `stato` 'rinviata' o 'sospesa', con `al_momento`. Altri bookmaker possono avere regole diverse, e la pagina lo dice.
+2. **Rilettura senza Pinnacle:** ora rispetta gli stessi limiti dei tentativi (3, a un'ora di distanza). Prima 5 richieste in 80 minuti, ora 2 (e 3 in tutto).
+3. **Rettifiche:** riguardano tutte le partite delle ultime 48 ore, anche senza segnali, e tutti i campi d'esito (finale, r90, pt, angoli, supp). Una partita senza segnali aspetta comunque il risultato dei 90 minuti (fino a 7 giorni), perché serve al confronto fra i metodi.
+4. **Pagina:**
+   - i segnali restano visibili fino al passaggio allo storico, con «in attesa» o «rinviata» e una riga di spiegazione;
+   - lo storico si mostra anche con soli rimborsi o non giudicati (bilancio «–»);
+   - nei giorni, i giudicati separati da quelli senza esito.
+
+**Protocollo del confronto fra i metodi: versione definitiva, fissata prima dei dati.** Sostituisce i dettagli della sezione precedente.
+- **Campione:** le prime 300 partite in ordine di calcio d'inizio dopo il 18/12. Valgono quelle con lettura `v: 2` e `tab3` completo (tre stime) per 1X2 e per under/over 2,5, con il risultato dei 90 minuti verificato (finale senza supplementari, oppure `r90`) e con la finestra delle rettifiche chiusa (48 ore dal via).
+  - Escluse, con il motivo in un elenco: rinviate, sospese, senza esito, letture senza Pinnacle, duplicati (stesso id).
+  - Una sola esecuzione, a blocco completo. Il risultato può restare inconclusivo.
+- **Misure:**
+  - Principale: per partita, −log della probabilità data all'esito avvenuto, separatamente per 1X2 e per under/over 2,5.
+  - Secondarie: Brier e calibrazione per fasce.
+  - Differenze appaiate per partita (metodo − proporzionale), con 5.000 ricampionamenti per partita.
+- **Miglioramento in 1X2:** due ipotesi, Shin migliore e power migliore. Valore p da ricampionamento, con la quota dei ricampionamenti in cui la differenza media è ≥ 0, corretto con Holm al 5% complessivo.
+- **«Non peggiore» in under/over 2,5:** limite superiore dell'intervallo al 95% della differenza media ≤ +0,002 (non inferiorità con tolleranza esplicita, circa lo 0,3% di una log loss tipica di 0,68). Un intervallo che comprende lo zero da solo non basta.
+- **Decisione:**
+  - Fra i metodi che passano entrambe le prove si sceglie quello con la differenza media più bassa in 1X2. Se nessuno passa, resta il proporzionale.
+  - Soglie e mercati non cambiano prima del confronto.
+- **Versione:** il blocco usa letture `v: 2`. Se cambia la fonte dei prezzi o dei risultati (per esempio torna FotMob) si incrementa `v`: il blocco si chiude con una sola versione, oppure si dichiara il cambio.

@@ -51,7 +51,7 @@ let changed = nuovo;
 
 // ---------- 1. esiti: segnali giudicati col risultato
 // 18/12 (revisione di Codex): si giudica sui 90 minuti (supplementari e rigori esclusi, come da regole Pinnacle); un dato mancante
-// lascia il segnale in attesa e si riprova fino a 7 giorni; rinvii e annullamenti restano nello storico come «rimborso»;
+// lascia il segnale in attesa e si riprova fino a 7 giorni; rinvii e sospensioni seguono la regola Sisal/Eurobet (vedi sotto);
 // nelle 48 ore dopo il via gli esiti archiviati si ricontrollano (rettifiche della fonte) senza toccare prezzi e probabilità.
 // r = { gh, ga (90 minuti), hh, ha (primo tempo), ch, ca (angoli) }: null = dato mancante, segnale non giudicabile per ora
 const esito = (s, r) => { const lin = () => parseFloat(s.mk.split(' ').pop().replace(',', '.'));
@@ -82,6 +82,15 @@ function dettagli(j) {
   const cn = !supp && Array.isArray(c) && c.length === 2 && c.every(v => intero(v) != null) ? c.map(Number) : [null, null];
   return { gh: r90[0], ga: r90[1], hh: ht[0], ha: ht[1], ch: cn[0], ca: cn[1], finale: fh != null && fa != null ? `${fh}-${fa}` : null, supp };
 }
+// fine del terzo giorno dopo la data originale, ora italiana (Sisal ed Eurobet: scommesse valide se la partita si gioca entro quel termine)
+const scadenzaRinvio = ko => { const f = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Rome', year: 'numeric', month: '2-digit', day: '2-digit' }).format(ko * 1000).split('-').map(Number);
+  const off = (() => { const z = new Intl.DateTimeFormat('en-US', { timeZone: 'Europe/Rome', timeZoneName: 'shortOffset' }).formatToParts(ko * 1000).find(p => p.type === 'timeZoneName')?.value || 'GMT+1';
+    const m = z.match(/GMT([+-]\d+)/); return m ? +m[1] : 1; })();
+  return Date.UTC(f[0], f[1] - 1, f[2] + 4) / 1000 - off * 3600; };
+// esito già deciso sul campo al momento della sospensione (null = ancora aperto)
+const maturato = (s, gh, ga) => { if (gh == null || ga == null || s.mk.startsWith('1T') || s.mk.startsWith('Angoli')) return null;
+  if (s.mk.startsWith('U/O')) { const l = parseFloat(s.mk.split(' ').pop().replace(',', '.')); return gh + ga > l ? s.e === 'Over' : null; }
+  if (s.mk === 'Gol/No gol') return gh > 0 && ga > 0 ? s.e === 'Gol' : null; return null; };
 const giudica = (m, R) => (m.s || []).map(s => { const k = esito(s, R); return { ...s, ok: k == null ? null : k ? 1 : 0 }; });
 const campi = R => ({ finale: R.finale, ...(R.gh != null ? { r90: `${R.gh}-${R.ga}` } : {}), ...(R.supp ? { supp: 1 } : {}),
   ...(R.hh != null ? { pt: `${R.hh}-${R.ha}` } : {}), ...(R.ch != null ? { angoli: R.ch + R.ca } : {}) });
@@ -90,23 +99,33 @@ for (const m of [...V.matches]) {
   if (now < m.ko + 2.5 * hour) continue;
   const j = await leggi(m.id), st = j?.header?.status;
   const archivia = (extra, s) => { V.storico.unshift({ ...m, ...extra, s }); V.matches = V.matches.filter(x => x.id !== m.id); changed = true; };
-  if (st?.cancelled) {   // rinviata, sospesa o annullata: si aspetta 2 giorni un eventuale recupero, poi rimborso
-    if (now > m.ko + 2 * day) { archivia({ stato: 'rinviata', motivo: st.tipo || 'annullata' }, (m.s || []).map(s => ({ ...s, ok: null, rimborso: 1 }))); console.log('VALORE rinviata', m.h, '-', m.a); }
-    continue;
+  if (st?.cancelled) {
+    // 18/12 (verifica di Codex): regola Sisal ed Eurobet. Una partita rinviata o sospesa resta in attesa fino alla fine del terzo
+    // giorno dopo la data originale (ora italiana); se nel frattempo si gioca, si giudica normalmente. Scaduto il termine, gli esiti
+    // già decisi sul campo al momento della sospensione (over superato, gol di entrambe) si giudicano; il resto è rimborsato.
+    if (now < scadenzaRinvio(m.ko)) { if (m.attesa !== 'rinviata') { m.attesa = 'rinviata'; changed = true; } continue; }
+    const T = j?.header?.teams || [], gh = intero(T[0]?.score), ga = intero(T[1]?.score);
+    archivia({ stato: gh || ga ? 'sospesa' : 'rinviata', motivo: st.tipo || 'annullata', ...(gh != null && ga != null && (gh || ga) ? { al_momento: `${gh}-${ga}` } : {}) },
+      (m.s || []).map(s => { const k = maturato(s, gh, ga); return k == null ? { ...s, ok: null, rimborso: 1 } : { ...s, ok: k ? 1 : 0, maturato: 1 }; }));
+    console.log('VALORE rinviata o sospesa, termine scaduto', m.h, '-', m.a); continue;
   }
   if (!st?.finished) { if (now > m.ko + 7 * day) archivia({ stato: 'senza esito' }, (m.s || []).map(s => ({ ...s, ok: null }))); continue; }
   const R = dettagli(j), S = giudica(m, R);
   if (R.finale == null) { if (now > m.ko + 7 * day) archivia({ stato: 'senza esito' }, S); continue; }
   // manca un dato che può ancora arrivare: si riprova al giro dopo (gli angoli dopo i supplementari non arriveranno mai: non giudicati)
-  if (S.some(s => s.ok == null && !(R.supp && s.mk.startsWith('Angoli'))) && now < m.ko + 7 * day) continue;
+  // anche senza segnali si aspetta il risultato dei 90 minuti: serve al confronto fra i metodi (RUNBOOK, protocollo del 18/12)
+  if ((S.some(s => s.ok == null && !(R.supp && s.mk.startsWith('Angoli'))) || R.gh == null) && now < m.ko + 7 * day) continue;
   archivia(campi(R), S); console.log('VALORE archiviata', m.h, '-', m.a, R.finale, R.supp ? `(90 minuti ${R.gh}-${R.ga})` : '');
 }
 // rettifiche: gli esiti delle ultime 48 ore si ricontrollano (solo giudizi e risultati, mai prezzi e probabilità)
-for (const m of V.storico.filter(m => !m.stato && m.ko > now - 2 * day && m.s?.length)) {
+// 18/12: tutte le partite, anche senza segnali, e tutti i campi d'esito (finale, 90 minuti, primo tempo, angoli)
+const firma = x => JSON.stringify([x.finale, x.r90, x.pt, x.angoli, x.supp]);
+for (const m of V.storico.filter(m => !m.stato && m.ko > now - 2 * day)) {
   const j = await leggi(m.id); if (!j?.header?.status?.finished) continue;
   const R = dettagli(j); if (R.finale == null) continue;
-  const S = giudica(m, R).map((s, i) => s.ok == null && m.s[i].ok != null ? m.s[i] : s);
-  if (JSON.stringify(S.map(s => s.ok)) !== JSON.stringify(m.s.map(s => s.ok)) || R.finale !== m.finale) {
+  const S = giudica(m, R).map((s, i) => s.ok == null && m.s[i].ok != null ? m.s[i] : s), nuovi = campi(R);
+  if (JSON.stringify(S.map(s => s.ok)) !== JSON.stringify((m.s || []).map(s => s.ok)) || firma(nuovi) !== firma(m)) {
+    for (const k of ['r90', 'pt', 'angoli', 'supp']) delete m[k];
     console.log('VALORE rettifica', m.h, '-', m.a, m.finale, '→', R.finale);
     Object.assign(m, campi(R), { s: S, rettificato: Math.round(now) }); changed = true;
   }
@@ -128,7 +147,9 @@ async function main() {
   for (const m of data.extra?.matches || []) add(m, 'extra', m.comp, m.comp);
   // 18/12: «letta» solo dopo una risposta valida; un tentativo fallito (errore, calendario mancante) si ripete fino a 3 volte, a
   // un'ora di distanza; una lettura senza Pinnacle si ripete una volta nelle ultime 6 ore
-  const puo = m => { if (V.lette[m.id]) return V.riprova?.[m.id] && m.ko - now <= 6 * hour; const t = V.tent[m.id]; return !t || (t.n < 3 && now - t.ultimo >= hour); };
+  // 18/12: anche la rilettura senza Pinnacle rispetta tentativi (al massimo 3) e intervallo (un'ora)
+  const tentOk = t => !t || (t.n < 3 && now - t.ultimo >= hour);
+  const puo = m => V.lette[m.id] ? !!(V.riprova?.[m.id] && m.ko - now <= 6 * hour && tentOk(V.tent[m.id])) : tentOk(V.tent[m.id]);
   const due = cand.filter(m => TOUR[m.tk] && puo(m) && m.ko - now >= FINESTRA[0] && m.ko - now <= FINESTRA[1]).sort((a, b) => a.ko - b.ko).slice(0, MAX_GIRO);   // prima le più vicine
   if (!due.length) { console.log('VALORE: nessuna partita nella finestra'); return; }
   class QuotaFinita extends Error {}
