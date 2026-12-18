@@ -994,3 +994,39 @@ Domanda del proprietario: perché le modifiche al cartellino si vedono subito e 
   - **Storico:** chiavi nuove `pt` (risultato del primo tempo) e `angoli` (totale).
 - Pagina: etichette dei mercati nuovi, segnali non giudicati esclusi dai totali, «Come si legge» aggiornato. Le combo (1X2 + gol, multigol, «X o over») restano fuori: Pinnacle non le quota e servirebbe un modello dei gol.
 - 18/12 (dopo): finestra di lettura allargata a 48 ore prima del via, partite più vicine per prime, su richiesta del proprietario. Le quote italiane migliori spesso scendono avvicinandosi alla partita. Resta una lettura per partita. Pinnacle due giorni prima è un po' meno preciso che a ridosso.
+
+## Valore: correzioni dalla revisione di Codex (18/12/2026)
+Revisione completa di Codex (relazione del 18/12, commit 7d1d9a6). Le sei correzioni, provate con risposte simulate (`/home/claude/vtest` nella sessione; 17 casi, tutti superati):
+1. **Stati delle quote.** Un prezzo vale solo se `bookmakerIsActive` non è false, `suspended` non è true, `marketActive` non è false, `active` non è false e il prezzo è finito e > 1 (campi della documentazione OddsPapi get-odds). Nei segnali si conservano `bk` (slug), `changedAt` e `bookmakerChangedAt`.
+2. **Letture.** Una partita è «letta» solo dopo una risposta /odds valida. Errori su /fixtures o /odds e abbinamento non riuscito diventano un tentativo (`V.tent`, al massimo 3, a un'ora di distanza). Il budget finito ferma il giro senza segnare nulla. Una lettura senza Pinnacle si ripete una volta nelle ultime 6 ore (`V.riprova`).
+3. **90 minuti.** Il ripiego ESPN espone `header.status.tipo` (nome ESPN dello stato) e, se ci sono, `parziali` (gol per tempo, dai linescores). Il giudizio usa i 90 minuti: dai parziali, oppure dalla cronaca se torna col finale. Dopo i supplementari gli angoli non si giudicano.
+4. **Storico.**
+   - Un segnale con un dato mancante resta in attesa fino a 7 giorni, poi «senza esito».
+   - Rinviate e annullate: dopo 2 giorni passano nello storico come `stato: 'rinviata'`, con segnali `rimborso: 1` e `ok: null`.
+   - Gli esiti delle ultime 48 ore si ricontrollano (`rettificato`) senza toccare prezzi e probabilità.
+   - Punteggi: interi non negativi (un punteggio vuoto non diventa più 0). Angoli: esattamente due interi.
+   - Nell'adattatore ESPN il punteggio '' ora è null.
+5. **Abbinamento.** Somiglianza di almeno 0,6 per ciascuna squadra e, se un secondo candidato è plausibile, distacco di almeno 0,3, altrimenti «abbinamento non verificato». Si salva l'id OddsPapi (`fx`). Provato sulle partite in pagina del 18/12: tutte abbinate; il controesempio Roma-Bristol Rovers B viene rifiutato.
+6. **Pagina.**
+   - «Nessun segnale nei mercati confrontabili» solo se `pinOk`; altrimenti «verifica incompleta, quote Pinnacle assenti».
+   - Data e ora della lettura; «quota equa stimata», «vantaggio stimato», «bilancio teorico ai prezzi segnalati».
+   - Totali con partite distinte, rimborsi e non giudicati, più la nota sulla numerosità: con vantaggi del 3% servono migliaia di giocate. «Un paio di centinaia» era sbagliato.
+
+Correzioni accettate dalla revisione:
+- La prova del 18/12 sulla Serie A 2025/26 cade nel periodo in cui football-data avverte che le quote Pinnacle possono essere in ritardo (dal 23/7/2025). Resta solo esplorativa.
+- Sulle stagioni pulite 2023/24 e 2024/25, con bet365, i segnali sono 6 in tutto (−0,90 € e +0,01 €).
+- I risultati al 5% e all'8% (+1,21 €, −1,25 €) erano della quota massima di mercato. Con bet365 sono −2,97 € e −3,85 €.
+
+**Metodo per togliere il margine: protocollo fissato prima** (pubblicato resta il proporzionale).
+- Dal 18/12 per ogni lettura si registrano tre stime sulle stesse quote: `tab3[mercato] = [[proporzionale, Shin, power] per esito]`, e nei segnali `val_s` e `val_p`.
+  - Esempio sui segnali di Lipsia-Dortmund: over 10,5 angoli +6,06 / +5,32 / +4,93%; over 4,5 +3,36 / +1,13 / −0,04%.
+- **Confronto:**
+  - Quando: quando ci sono almeno 300 partite lette e giudicate dopo il 18/12. Prima nessuna conclusione.
+  - Su cosa: tutti gli esiti, non solo i segnali, dei mercati 1X2 e under/over 2,5 a tempo pieno.
+  - Misure: log loss e Brier medi per partita, differenza appaiata Shin − proporzionale e power − proporzionale, intervallo al 95% con 5.000 ricampionamenti per partita; calibrazione per fasce di probabilità come controllo.
+- **Regola di cambio:**
+  - si passa a Shin se la sua differenza di log loss in 1X2 ha l'intervallo tutto sotto zero e in under/over 2,5 non è peggiore;
+  - altrimenti, con le stesse condizioni, a power;
+  - altrimenti si resta al proporzionale.
+- Le soglie (3% e 5%) non si toccano prima del confronto.
+- I segnali già emessi restano con prezzo e probabilità originali.

@@ -32,50 +32,88 @@ const MK = { '1X2': { id: '101', es: [['101', '1'], ['102', 'X'], ['103', '2']] 
 const TOUR = { sa: 23, ucl: 7, uel: 679, 'Premier League': 17, 'LaLiga': 8, 'Bundesliga': 35, 'Ligue 1': 34, 'FA Cup': 19, 'EFL Cup': 21, 'Copa del Rey': 329, 'DFB Pokal': 217, 'Coupe de France': 335, 'Coppa Italia': 328 };
 const NOMI_BK = { 'sisal.it': 'Sisal', 'snai.it': 'Snai', 'bet365.it': 'bet365', 'eurobet.it': 'Eurobet', 'goldbet.it': 'Goldbet', 'lottomatica.it': 'Lottomatica', 'planetwin365.it': 'Planetwin365',
   'betflag.it': 'Betflag', 'admiralbet.it': 'AdmiralBet', '888sport.it': '888sport', 'williamhill.it': 'William Hill', 'betway.it': 'Betway', 'unibet.it': 'Unibet', 'leovegas.it': 'LeoVegas', 'starcasino.it': 'StarCasinò', 'netbet.it': 'NetBet', 'domusbet.it': 'Domusbet', 'vincitu.it': 'Vincitu', 'betsson.it': 'Betsson', 'bwin.it': 'bwin', 'pokerstars.it': 'PokerStars' };
+// 18/12: margine di Pinnacle tolto in tre modi (inv = 1/quota). Pubblicato il proporzionale; Shin e power registrati per il
+// confronto fissato nel RUNBOOK. Shin: p_i = (√(z² + 4(1−z)·π_i²/Σπ) − z) / (2(1−z)), z tale che Σp = 1. Power: p_i = π_i^k con Σp = 1.
+const bisez = (f, lo, hi) => { for (let i = 0; i < 80; i++) { const mid = (lo + hi) / 2; if (f(mid) > 0) lo = mid; else hi = mid; } return (lo + hi) / 2; };
+const shin = inv => { const B = inv.reduce((a, b) => a + b, 0); if (B <= 1) return inv.map(x => x / B);
+  const p = z => inv.map(x => (Math.sqrt(z * z + 4 * (1 - z) * x * x / B) - z) / (2 * (1 - z)));
+  const z = bisez(z => p(z).reduce((a, b) => a + b, 0) - 1, 0, 0.99); const r = p(z), t = r.reduce((a, b) => a + b, 0); return r.map(x => x / t); };
+const power = inv => { const B = inv.reduce((a, b) => a + b, 0); if (B <= 1) return inv.map(x => x / B);
+  const k = bisez(k => inv.reduce((a, x) => a + x ** k, 0) - 1, 1, 10); const r = inv.map(x => x ** k), t = r.reduce((a, b) => a + b, 0); return r.map(x => x / t); };
 const nomeBk = b => NOMI_BK[b] || b.replace(/\.it$/, '').replace(/^./, c => c.toUpperCase());
 
 const data = JSON.parse(fs.readFileSync(DATA, 'utf8'));
 const nuovo = !data.valore;   // primo giro: la sezione compare subito, anche senza partite da leggere
 const V = data.valore ||= { updated: 0, matches: [], storico: [], uso: {}, fx: {}, lette: {} };
-V.matches ||= []; V.storico ||= []; V.fx ||= {}; V.lette ||= {}; V.uso ||= {};
+V.matches ||= []; V.storico ||= []; V.fx ||= {}; V.lette ||= {}; V.uso ||= {}; V.tent ||= {};
 const mese = new Date(now * 1000).toISOString().slice(0, 7); if (V.uso.mese !== mese) V.uso = { mese, n: 0 };
 let changed = nuovo;
 
 // ---------- 1. esiti: segnali giudicati col risultato
-// r = { gh, ga, hh, ha (primo tempo, null se non ricostruibile), ch, ca (angoli, null se mancano) }; null = non giudicabile
+// 18/12 (revisione di Codex): si giudica sui 90 minuti (supplementari e rigori esclusi, come da regole Pinnacle); un dato mancante
+// lascia il segnale in attesa e si riprova fino a 7 giorni; rinvii e annullamenti restano nello storico come «rimborso»;
+// nelle 48 ore dopo il via gli esiti archiviati si ricontrollano (rettifiche della fonte) senza toccare prezzi e probabilità.
+// r = { gh, ga (90 minuti), hh, ha (primo tempo), ch, ca (angoli) }: null = dato mancante, segnale non giudicabile per ora
 const esito = (s, r) => { const lin = () => parseFloat(s.mk.split(' ').pop().replace(',', '.'));
   if (s.mk.startsWith('Angoli')) { if (r.ch == null) return null; const t = r.ch + r.ca; return s.e === 'Over' ? t > lin() : t < lin(); }
   let gh = r.gh, ga = r.ga, mk = s.mk;
-  if (mk.startsWith('1T ')) { if (r.hh == null) return null; gh = r.hh; ga = r.ha; mk = mk.slice(3); }
+  if (mk.startsWith('1T ')) { gh = r.hh; ga = r.ha; mk = mk.slice(3); }
+  if (gh == null || ga == null) return null;
   const t = gh + ga, x = gh > ga ? '1' : gh === ga ? 'X' : '2';
   if (mk === '1X2') return s.e === x;
   if (mk === 'Doppia chance') return s.e.includes(x);
   if (mk.startsWith('U/O')) return s.e === 'Over' ? t > lin() : t < lin();
   if (mk === 'Gol/No gol') return s.e === 'Gol' ? gh > 0 && ga > 0 : !(gh > 0 && ga > 0); return null; };
-// primo tempo dai gol della cronaca (solo se tornano col risultato finale) e angoli dalle statistiche
-function dettagli(j, gh, ga) {
+const intero = v => v !== null && v !== undefined && v !== '' && Number.isInteger(+v) && +v >= 0 ? +v : null;
+// risultato dei 90 minuti, primo tempo e angoli. Fonte dei tempi: parziali ESPN; altrimenti gol della cronaca, solo se tornano col finale.
+function dettagli(j) {
+  const st = j?.header?.status || {}, T = j?.header?.teams || [];
+  const fh = intero(T[0]?.score), fa = intero(T[1]?.score);
+  const P = Array.isArray(st.parziali) && st.parziali.length >= 2 && st.parziali.flat().every(v => intero(v) != null) ? st.parziali : null;
+  const supp = /AET|PEN|EXTRA|SHOOTOUT/i.test(st.tipo || '') || (P?.length || 0) > 2;
   const G = (j?.content?.matchFacts?.events?.events || []).filter(e => e.type === 'Goal');
-  const n = h => G.filter(e => e.isHome === h).length, p1 = h => G.filter(e => e.isHome === h && e.time <= 45).length;
-  const ht = n(true) === gh && n(false) === ga ? [p1(true), p1(false)] : [null, null];
+  const n = (h, max = 999) => G.filter(e => e.isHome === h && e.time <= max).length;
+  const cronacaOk = fh != null && fa != null && n(true) === fh && n(false) === fa;
+  let r90 = supp ? [null, null] : [fh, fa], ht = [null, null];
+  if (P) { ht = P[0]; r90 = [P[0][0] + P[1][0], P[0][1] + P[1][1]]; }
+  else if (cronacaOk) { ht = [n(true, 45), n(false, 45)]; if (supp) r90 = [n(true, 90), n(false, 90)]; }
+  // angoli: solo due interi non negativi, e mai dopo i supplementari (non si separano dai 90 minuti)
   const S = j?.content?.stats?.Periods?.All?.stats?.flatMap(g => g.stats || []) || [], c = S.find(x => x.key === 'corners')?.stats;
-  const cn = Array.isArray(c) && c.every(v => Number.isFinite(+v) && v !== null) ? c.map(Number) : [null, null];
-  return { gh, ga, hh: ht[0], ha: ht[1], ch: cn[0], ca: cn[1] };
+  const cn = !supp && Array.isArray(c) && c.length === 2 && c.every(v => intero(v) != null) ? c.map(Number) : [null, null];
+  return { gh: r90[0], ga: r90[1], hh: ht[0], ha: ht[1], ch: cn[0], ca: cn[1], finale: fh != null && fa != null ? `${fh}-${fa}` : null, supp };
 }
+const giudica = (m, R) => (m.s || []).map(s => { const k = esito(s, R); return { ...s, ok: k == null ? null : k ? 1 : 0 }; });
+const campi = R => ({ finale: R.finale, ...(R.gh != null ? { r90: `${R.gh}-${R.ga}` } : {}), ...(R.supp ? { supp: 1 } : {}),
+  ...(R.hh != null ? { pt: `${R.hh}-${R.ha}` } : {}), ...(R.ch != null ? { angoli: R.ch + R.ca } : {}) });
+const leggi = async id => { try { const r = await fetch('/api/data/matchDetails?matchId=' + id); if (r.ok) return await r.json(); } catch {} return null; };
 for (const m of [...V.matches]) {
   if (now < m.ko + 2.5 * hour) continue;
-  let j = null; try { const r = await fetch('/api/data/matchDetails?matchId=' + m.id); if (r.ok) j = await r.json(); } catch {}
-  const st = j?.header?.status, T = j?.header?.teams;
-  const drop = () => { V.matches = V.matches.filter(x => x.id !== m.id); changed = true; };
-  if (st?.cancelled || (now > m.ko + 2 * day && !st?.finished)) { drop(); continue; }
-  if (!st?.finished || !T) continue;
-  const gh = +T[0].score, ga = +T[1].score; if (!Number.isFinite(gh) || !Number.isFinite(ga)) continue;
-  const R = dettagli(j, gh, ga);
-  V.storico.unshift({ ...m, finale: `${gh}-${ga}`, ...(R.hh != null ? { pt: `${R.hh}-${R.ha}` } : {}), ...(R.ch != null ? { angoli: R.ch + R.ca } : {}),
-    s: (m.s || []).map(s => { const k = esito(s, R); return { ...s, ok: k == null ? null : k ? 1 : 0 }; }) });
-  drop(); console.log('VALORE archiviata', m.h, '-', m.a, `${gh}-${ga}`);
+  const j = await leggi(m.id), st = j?.header?.status;
+  const archivia = (extra, s) => { V.storico.unshift({ ...m, ...extra, s }); V.matches = V.matches.filter(x => x.id !== m.id); changed = true; };
+  if (st?.cancelled) {   // rinviata, sospesa o annullata: si aspetta 2 giorni un eventuale recupero, poi rimborso
+    if (now > m.ko + 2 * day) { archivia({ stato: 'rinviata', motivo: st.tipo || 'annullata' }, (m.s || []).map(s => ({ ...s, ok: null, rimborso: 1 }))); console.log('VALORE rinviata', m.h, '-', m.a); }
+    continue;
+  }
+  if (!st?.finished) { if (now > m.ko + 7 * day) archivia({ stato: 'senza esito' }, (m.s || []).map(s => ({ ...s, ok: null }))); continue; }
+  const R = dettagli(j), S = giudica(m, R);
+  if (R.finale == null) { if (now > m.ko + 7 * day) archivia({ stato: 'senza esito' }, S); continue; }
+  // manca un dato che può ancora arrivare: si riprova al giro dopo (gli angoli dopo i supplementari non arriveranno mai: non giudicati)
+  if (S.some(s => s.ok == null && !(R.supp && s.mk.startsWith('Angoli'))) && now < m.ko + 7 * day) continue;
+  archivia(campi(R), S); console.log('VALORE archiviata', m.h, '-', m.a, R.finale, R.supp ? `(90 minuti ${R.gh}-${R.ga})` : '');
+}
+// rettifiche: gli esiti delle ultime 48 ore si ricontrollano (solo giudizi e risultati, mai prezzi e probabilità)
+for (const m of V.storico.filter(m => !m.stato && m.ko > now - 2 * day && m.s?.length)) {
+  const j = await leggi(m.id); if (!j?.header?.status?.finished) continue;
+  const R = dettagli(j); if (R.finale == null) continue;
+  const S = giudica(m, R).map((s, i) => s.ok == null && m.s[i].ok != null ? m.s[i] : s);
+  if (JSON.stringify(S.map(s => s.ok)) !== JSON.stringify(m.s.map(s => s.ok)) || R.finale !== m.finale) {
+    console.log('VALORE rettifica', m.h, '-', m.a, m.finale, '→', R.finale);
+    Object.assign(m, campi(R), { s: S, rettificato: Math.round(now) }); changed = true;
+  }
 }
 V.storico = V.storico.slice(0, 600);
 for (const k of Object.keys(V.lette)) if (V.lette[k] < now - 7 * day) delete V.lette[k];
+for (const k of Object.keys(V.tent || {})) if (V.tent[k].ultimo < now - 7 * day) delete V.tent[k];
 
 // ---------- 2. letture delle quote
 async function main() {
@@ -88,13 +126,20 @@ async function main() {
   for (const m of data.cups?.ucl?.matches || []) add(m, 'ucl', 'Champions League', 'ucl');
   for (const m of data.angoli?.matches || []) if (m.c === 'uel') add(m, 'uel', 'Europa League', 'uel');
   for (const m of data.extra?.matches || []) add(m, 'extra', m.comp, m.comp);
-  const due = cand.filter(m => TOUR[m.tk] && !V.lette[m.id] && m.ko - now >= FINESTRA[0] && m.ko - now <= FINESTRA[1]).sort((a, b) => a.ko - b.ko).slice(0, MAX_GIRO);   // prima le più vicine
+  // 18/12: «letta» solo dopo una risposta valida; un tentativo fallito (errore, calendario mancante) si ripete fino a 3 volte, a
+  // un'ora di distanza; una lettura senza Pinnacle si ripete una volta nelle ultime 6 ore
+  const puo = m => { if (V.lette[m.id]) return V.riprova?.[m.id] && m.ko - now <= 6 * hour; const t = V.tent[m.id]; return !t || (t.n < 3 && now - t.ultimo >= hour); };
+  const due = cand.filter(m => TOUR[m.tk] && puo(m) && m.ko - now >= FINESTRA[0] && m.ko - now <= FINESTRA[1]).sort((a, b) => a.ko - b.ko).slice(0, MAX_GIRO);   // prima le più vicine
   if (!due.length) { console.log('VALORE: nessuna partita nella finestra'); return; }
   class QuotaFinita extends Error {}
-  const get = async (p, q) => { if (V.uso.n >= MAX_MESE) return null; await sleep(3500); V.uso.n++; changed = true;
+  class BudgetFinito extends Error {}
+  const get = async (p, q) => { if (V.uso.n >= MAX_MESE) throw new BudgetFinito(); await sleep(3500); V.uso.n++; changed = true;
     const u = new URL(B + p); for (const [k, v] of Object.entries({ ...q, apiKey: KEY })) u.searchParams.set(k, v);
-    const r = await fetch(u, { signal: AbortSignal.timeout(25000) }); if (r.status === 429) { const t = await r.text(); if (/REQUEST_LIMIT/i.test(t)) throw new QuotaFinita(t.slice(0, 100)); return null; }
+    let r; try { r = await fetch(u, { signal: AbortSignal.timeout(25000) }); } catch { return null; }
+    if (r.status === 429) { const t = await r.text(); if (/REQUEST_LIMIT/i.test(t)) throw new QuotaFinita(t.slice(0, 100)); return null; }
     return r.ok ? r.json() : null; };
+  const tentativo = (m, perche) => { const t = V.tent[m.id] ||= { n: 0, ultimo: 0 }; t.n++; t.ultimo = Math.round(now); t.perche = perche; changed = true;
+    console.log(`VALORE ${m.h}-${m.a}: ${perche} (tentativo ${t.n}/3)`); };
   const norm = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\b(fc|ac|as|ss|us|ssc|calcio|cf|club|sv|afc|sc)\b/g, ' ').replace(/[^a-z0-9]+/g, ' ').trim();
   const tri = s => { const t = new Set(), x = '  ' + norm(s) + ' '; for (let i = 0; i < x.length - 2; i++) t.add(x.slice(i, i + 3)); return t; };
   const sim = (a, b) => { const A = tri(a), C = tri(b); let k = 0; for (const x of A) if (C.has(x)) k++; return k / Math.max(1, Math.min(A.size, C.size)); };
@@ -103,41 +148,58 @@ async function main() {
       const t = TOUR[m.tk], fx = V.fx[t];
       if (!fx || now - fx.agg > 20 * hour || !fx.L.some(f => Math.abs(f.t - m.ko) < 6 * hour)) {
         const d0 = new Date((now - day) * 1000).toISOString().slice(0, 10), d1 = new Date((now + 3 * day) * 1000).toISOString().slice(0, 10);
-        const r = await get('/fixtures', { tournamentId: t, from: d0, to: d1 }); const F = Array.isArray(r) ? r : r?.data || [];
+        const r = await get('/fixtures', { tournamentId: t, from: d0, to: d1 }); const F = Array.isArray(r) ? r : r?.data;
+        if (!Array.isArray(F)) { tentativo(m, 'calendario OddsPapi non disponibile'); continue; }
         V.fx[t] = { agg: Math.round(now), L: F.map(f => ({ id: f.fixtureId, p1: f.participant1Name, p2: f.participant2Name, t: Date.parse(f.startTime) / 1000 })) };
       }
+      // abbinamento: entrambe le squadre plausibili (≥ 0,6 ciascuna), orario entro 6 ore e netto distacco dal secondo candidato
       const en = m.en || [m.h, m.a];
-      const best = (V.fx[t]?.L || []).map(f => ({ f, s: Math.max(sim(en[0], f.p1), sim(m.h, f.p1)) + Math.max(sim(en[1], f.p2), sim(m.a, f.p2)), dt: Math.abs(f.t - m.ko) }))
-        .filter(x => x.dt < 6 * hour).sort((a, b) => b.s - a.s)[0];
-      V.lette[m.id] = Math.round(now);
-      if (!best || best.s < .9) { console.log('VALORE: partita non trovata su OddsPapi', m.h, '-', m.a); continue; }
-      const o = await get('/odds', { fixtureId: best.f.id }); if (!o) continue;
-      const BK = o.bookmakerOdds || {}, price = (b, oid, mid) => { const x = Object.values(BK[b]?.markets?.[mid]?.outcomes?.[oid]?.players || {})[0]; return x && x.active !== false && x.price > 1 ? x.price : null; };
+      const C = (V.fx[t]?.L || []).filter(f => Math.abs(f.t - m.ko) < 6 * hour).map(f => { const sh = Math.max(sim(en[0], f.p1), sim(m.h, f.p1)), sa = Math.max(sim(en[1], f.p2), sim(m.a, f.p2)); return { f, sh, sa, s: sh + sa }; })
+        .sort((a, b) => b.s - a.s);
+      const best = C[0];
+      if (!best || best.sh < .6 || best.sa < .6) { tentativo(m, 'partita non trovata su OddsPapi'); continue; }
+      if (C[1] && C[1].sh >= .6 && C[1].sa >= .6 && best.s - C[1].s < .3) { tentativo(m, `abbinamento non verificato (${best.f.p1}-${best.f.p2} o ${C[1].f.p1}-${C[1].f.p2})`); continue; }
+      const o = await get('/odds', { fixtureId: best.f.id });
+      if (!o?.bookmakerOdds) { tentativo(m, 'quote non ricevute'); continue; }
+      // 18/12: un prezzo vale solo con bookmaker attivo e non sospeso, mercato attivo e prezzo attivo, finito e > 1
+      // (bookmakerIsActive false = prezzi forse fermi; documentazione OddsPapi, get-odds)
+      const BK = o.bookmakerOdds, pl = (b, oid, mid) => { const B_ = BK[b], M = B_?.markets?.[mid];
+        if (!B_ || B_.bookmakerIsActive === false || B_.suspended === true || !M || M.marketActive === false) return null;
+        const x = Object.values(M.outcomes?.[oid]?.players || {})[0]; return x && x.active !== false && Number.isFinite(x.price) && x.price > 1 ? x : null; };
+      const price = (b, oid, mid) => pl(b, oid, mid)?.price ?? null;
       const ita = Object.keys(BK).filter(b => /\.it$/.test(b));
-      const s = [], tab = {}; let f1x2 = null;
+      const s = [], tab = {}, tab3 = {}; let f1x2 = null, f1x2S = null, f1x2W = null;
       for (const [mk, { id: mid, es, da1x2, soglia = SOGLIA }] of Object.entries(MK)) {
         const pin = es.map(([oid]) => price('pinnacle', oid, mid)); if (pin.some(x => !x)) continue;
         const inv = pin.map(x => 1 / x), tot = inv.reduce((a, b) => a + b, 0);
-        let fair = inv.map(x => x / tot);   // margine tolto in proporzione
+        let fair = inv.map(x => x / tot), fS = shin(inv), fW = power(inv);   // pubblicato: proporzionale; Shin e power registrati in parallelo
         if (da1x2) {   // doppia chance dall'1X2 (1X, 12, X2); se non torna con le quote DC di Pinnacle, il mercato si salta
-          if (!f1x2) continue; const [a, x, b] = f1x2; fair = [a + x, a + b, x + b];
+          if (!f1x2) continue; const dc = ([a, x, b]) => [a + x, a + b, x + b]; fair = dc(f1x2); fS = dc(f1x2S); fW = dc(f1x2W);
           if (fair.some((f, i) => Math.abs(f - inv[i] / (tot / 2)) > 0.05)) { console.log('VALORE: doppia chance non coerente con l\'1X2, saltata'); continue; }
         }
-        if (mk === '1X2') f1x2 = fair;
+        if (mk === '1X2') { f1x2 = fair; f1x2S = fS; f1x2W = fW; }
+        tab3[mk] = fair.map((f, i) => [+f.toFixed(4), +fS[i].toFixed(4), +fW[i].toFixed(4)]);
         tab[mk] = es.map(([oid, e], i) => { let bb = null; for (const b of ita) { const q = price(b, oid, mid); if (q && (!bb || q > bb[1])) bb = [b, q]; }
           const val = bb ? fair[i] * bb[1] - 1 : null;
-          if (bb && val >= soglia && pin[i] <= PIN_MAX) s.push({ mk, e, pin: pin[i], fair: +fair[i].toFixed(4), b: nomeBk(bb[0]), q: bb[1], val: +val.toFixed(4) });
+          if (bb && val >= soglia && pin[i] <= PIN_MAX) { const x = pl(bb[0], oid, mid);
+            s.push({ mk, e, pin: pin[i], fair: +fair[i].toFixed(4), b: nomeBk(bb[0]), bk: bb[0], q: bb[1], val: +val.toFixed(4),
+              val_s: +(fS[i] * bb[1] - 1).toFixed(4), val_p: +(fW[i] * bb[1] - 1).toFixed(4), cambiata: x?.changedAt || null, cambiata_bk: x?.bookmakerChangedAt || null }); }
           return [e, +fair[i].toFixed(3), pin[i], bb ? nomeBk(bb[0]) : null, bb ? bb[1] : null]; });
       }
       s.sort((a, b) => b.val - a.val);
       V.matches = V.matches.filter(x => x.id !== m.id);
-      V.matches.push({ id: m.id, c: m.c, lega: m.lega, ko: m.ko, h: m.h, a: m.a, hc: m.hc || null, ac: m.ac || null, agg: Math.round(now), nb: ita.length, pinOk: Object.keys(tab).length > 0, s, tab });
+      const pinOk = Object.keys(tab).length > 0;
+      V.matches.push({ id: m.id, c: m.c, lega: m.lega, ko: m.ko, h: m.h, a: m.a, hc: m.hc || null, ac: m.ac || null, agg: Math.round(now), nb: ita.length, pinOk, s, tab, tab3,
+        fx: best.f.id, metodo: 'proporzionale', v: 2 });
+      V.lette[m.id] = Math.round(now); delete V.tent[m.id]; V.riprova ||= {};
+      if (!pinOk && !V.riprova[m.id]) V.riprova[m.id] = 1; else delete V.riprova[m.id];   // senza Pinnacle: una sola rilettura
       changed = true;
       console.log(`VALORE ${m.h}-${m.a}: ${ita.length} bookmaker italiani, ${Object.keys(tab).length} mercati con Pinnacle, ${s.length} segnali ${s.map(x => `${x.mk} ${x.e} ${x.b} ${x.q} (+${Math.round(x.val * 100)}%)`).join(', ')}`);
     }
     if (V.stop) { delete V.stop; changed = true; }
   } catch (e) {
-    if (e instanceof QuotaFinita) { V.stop = Math.round(now); changed = true; console.log('::warning title=OddsPapi valore::quota mensile finita: stop per 24 ore'); }
+    if (e instanceof BudgetFinito) console.log(`VALORE: limite del mese raggiunto (${V.uso.n}/${MAX_MESE}), le partite restano in attesa`);
+    else if (e instanceof QuotaFinita) { V.stop = Math.round(now); changed = true; console.log('::warning title=OddsPapi valore::quota mensile finita: stop per 24 ore'); }
     else console.log('VALORE:', e.message);
   }
 }
