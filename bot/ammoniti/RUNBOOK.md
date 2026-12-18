@@ -1071,3 +1071,11 @@ Quattro difetti riprodotti da Codex (relazione «verifica-finale-valore», prove
 4. **Ora legale.** La scadenza usa l'offset della mezzanotte di scadenza: 26/3/2027 → 29/3 alle 22:00 UTC, 29/10/2027 → 1/11 alle 23:00 UTC.
 
 **Trovato durante le prove:** il riconoscimento dei supplementari usava `/AET|PEN|.../`, e «STATUS_SUSPENDED» contiene «PEN», quindi una sospesa risultava finita ai rigori (angoli non giudicati). Ora si cercano parole intere del nome ESPN (`_AET`, `_PEN`, `EXTRA`, `SHOOTOUT`, `OVERTIME`). È lo stesso tipo di errore dei rigori segnati presi per rossi (10/12).
+
+## Valore: quarta verifica di Codex (18/12/2026)
+Due difetti e un controllo condizionale (prove `fotografie.mjs` di Codex), corretti. Ora passano tutte le 12 prove di Codex (8 transizioni e 4 fotografie) e le nostre 25.
+1. **Fotografia della sospensione.** Non si sceglie più «quella con più gol»: la fusione è campo per campo e l'osservazione più recente vince, anche al ribasso. Per esempio con 3-0 → 2-0 l'over 2,5 non è più dato vinto. Un campo assente resta quello di prima; le correzioni si contano in `cambi`; un primo tempo incompatibile col punteggio nuovo si scarta.
+2. **Coerenza nelle rettifiche.**
+   - Si controlla per squadra primo tempo ≤ 90 minuti ≤ finale (e 90 minuti = finale senza supplementari). Un dato incompatibile si invalida (log «VALORE incoerenza») e i giudizi che ne dipendono tornano non giudicati.
+   - «Tipo sconosciuto» non vale come «supplementari assenti». Senza tipo (né ESPN `tipo` né FotMob `reason.short` FT/AET/Pen) e senza parziali, il finale non è un risultato dei 90 minuti verificato.
+3. **Primo tempo concluso nelle sospese:** servono i parziali del secondo tempo e la prova che il secondo tempo era iniziato (minuto > 45 o stato di intervallo). Non è verificato che ESPN mandi righe segnaposto: il controllo è prudenziale.

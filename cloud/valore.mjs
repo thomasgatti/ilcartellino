@@ -71,17 +71,19 @@ function dettagli(j) {
   const fh = intero(T[0]?.score), fa = intero(T[1]?.score);
   const P = Array.isArray(st.parziali) && st.parziali.length >= 2 && st.parziali.flat().every(v => intero(v) != null) ? st.parziali : null;
   // supplementari dal nome ESPN dello stato, a parole intere: «PEN» dentro «SUSPENDED» non vale (trovato con le prove di Codex)
-  const supp = /(^|_)(AET|PEN|PENALTIES|EXTRA|EXTRATIME|SHOOTOUT|OVERTIME)(_|$)/i.test(st.tipo || '') || (P?.length || 0) > 2;
+  const supp = /(^|_)(AET|PEN|PENALTIES|EXTRA|EXTRATIME|SHOOTOUT|OVERTIME)(_|$)/i.test(st.tipo || '') || /^(AET|Pen|AP|DTS)/i.test(st.reason?.short || '') || (P?.length || 0) > 2;
+  // 18/12 (quarta verifica di Codex): senza tipo e senza parziali non si sa se ci sono stati i supplementari: il finale non è un 90 minuti verificato
+  const tipoNoto = !!st.tipo || /^(FT|AET|Pen|AP|DTS)/i.test(st.reason?.short || '');
   const G = (j?.content?.matchFacts?.events?.events || []).filter(e => e.type === 'Goal');
   const n = (h, max = 999) => G.filter(e => e.isHome === h && e.time <= max).length;
   const cronacaOk = fh != null && fa != null && n(true) === fh && n(false) === fa;
-  let r90 = supp ? [null, null] : [fh, fa], ht = [null, null];
+  let r90 = supp || !tipoNoto ? [null, null] : [fh, fa], ht = [null, null];
   if (P) { ht = P[0]; r90 = [P[0][0] + P[1][0], P[0][1] + P[1][1]]; }
-  else if (cronacaOk) { ht = [n(true, 45), n(false, 45)]; if (supp) r90 = [n(true, 90), n(false, 90)]; }
+  else if (cronacaOk) { ht = [n(true, 45), n(false, 45)]; if (supp || !tipoNoto) r90 = tipoNoto ? [n(true, 90), n(false, 90)] : [null, null]; }
   // angoli: solo due interi non negativi, e mai dopo i supplementari (non si separano dai 90 minuti)
   const S = j?.content?.stats?.Periods?.All?.stats?.flatMap(g => g.stats || []) || [], c = S.find(x => x.key === 'corners')?.stats;
   const cn = !supp && Array.isArray(c) && c.length === 2 && c.every(v => intero(v) != null) ? c.map(Number) : [null, null];
-  return { gh: r90[0], ga: r90[1], hh: ht[0], ha: ht[1], ch: cn[0], ca: cn[1], finale: fh != null && fa != null ? `${fh}-${fa}` : null, supp };
+  return { gh: r90[0], ga: r90[1], hh: ht[0], ha: ht[1], ch: cn[0], ca: cn[1], finale: fh != null && fa != null ? `${fh}-${fa}` : null, supp, tipoNoto, P: !!P };
 }
 // fine del terzo giorno dopo la data originale, ora italiana (Sisal ed Eurobet: scommesse valide se la partita si gioca entro quel termine).
 // 18/12 (terza verifica di Codex): l'offset è quello della mezzanotte di scadenza, non del calcio d'inizio (cambio dell'ora legale).
@@ -91,9 +93,16 @@ const scadenzaRinvio = ko => { const [y, mo, d] = new Intl.DateTimeFormat('en-CA
   const mezz = Date.UTC(y, mo - 1, d + 4) / 1000; let t = mezz - offRoma(mezz) * 3600; t = mezz - offRoma(t) * 3600; return t; };
 // fotografia al momento della sospensione: punteggio, primo tempo solo se concluso (parziali del secondo tempo presenti), angoli
 const istantanea = j => { const T = j?.header?.teams || [], gh = intero(T[0]?.score), ga = intero(T[1]?.score), R = dettagli(j), P = j?.header?.status?.parziali;
-  const ptChiuso = Array.isArray(P) && P.length >= 2 && R.hh != null;
+  // primo tempo concluso: parziali del secondo tempo E prova che il secondo tempo era iniziato (minuto > 45 o intervallo)
+  const minuto = parseInt(String(j?.header?.status?.liveTime?.short || '').replace(/[^0-9+].*$/, ''), 10);
+  const ptChiuso = Array.isArray(P) && P.length >= 2 && R.hh != null && (minuto > 45 || /HALF_?TIME|HALFTIME|SECOND_HALF/i.test(j?.header?.status?.tipo || ''));
   return { gh, ga, hh: ptChiuso ? R.hh : null, ha: ptChiuso ? R.ha : null, ch: R.ch, ca: R.ca, quando: Math.round(now) }; };
-const piuDati = (a, b) => !a ? b : ((b.gh ?? -1) + (b.ga ?? -1) >= (a.gh ?? -1) + (a.ga ?? -1) ? { ...a, ...Object.fromEntries(Object.entries(b).filter(([, v]) => v != null)) } : a);
+// 18/12 (quarta verifica di Codex): fusione campo per campo. L'osservazione più recente della fonte vince (anche se corregge al
+// ribasso: 3-0 → 2-0); un campo assente nella nuova risposta resta quello di prima. Le correzioni si contano in «cambi».
+const piuDati = (a, b) => { if (!a) return b; const x = { ...a };
+  for (const [k, v] of Object.entries(b)) if (v != null && k !== 'quando') { if (a[k] != null && a[k] !== v) x.cambi = (x.cambi || 0) + 1; x[k] = v; }
+  if (b.gh != null && b.ga != null && b.hh == null && a.hh != null && (a.hh > b.gh || a.ha > b.ga)) { delete x.hh; delete x.ha; }   // primo tempo incompatibile
+  x.quando = b.quando; return x; };
 // esito già deciso sul campo al momento della sospensione (null = ancora aperto): over superato e gol di entrambe; mercati del
 // primo tempo se il primo tempo è concluso; angoli solo se la linea è già superata. 1X2 e doppia chance restano aperti.
 const maturato = (s, x) => { if (!x) return null; const lin = () => parseFloat(s.mk.split(' ').pop().replace(',', '.'));
@@ -148,11 +157,15 @@ const firma = x => JSON.stringify([x.finale, x.r90, x.pt, x.angoli, x.supp]);
 for (const m of V.storico.filter(m => !m.stato && m.ko > now - 2 * day)) {
   const j = await leggi(m.id); if (!j?.header?.status?.finished) continue;
   const R = dettagli(j); if (R.finale == null) continue;
-  const n = campi(R), tipoNoto = !!j.header.status.tipo, x = { finale: n.finale, r90: m.r90, pt: m.pt, angoli: m.angoli, supp: m.supp };
+  const n = campi(R), tipoNoto = R.tipoNoto, x = { finale: n.finale, r90: m.r90, pt: m.pt, angoli: m.angoli, supp: m.supp };
   if (tipoNoto && R.supp && !m.supp) { x.supp = 1; delete x.angoli; delete x.r90; }   // ora risultano i supplementari
   if (tipoNoto && !R.supp && m.supp) { delete x.supp; }                               // ora risulta finita ai 90 minuti
   if (n.finale !== m.finale) { delete x.pt; if (!x.supp) delete x.r90; }            // finale cambiato: primo tempo da riconfermare
   for (const k of ['r90', 'pt', 'angoli']) if (n[k] != null) x[k] = n[k];
+  // coerenza per squadra: primo tempo ≤ 90 minuti ≤ finale (e 90 minuti = finale senza supplementari); un dato incompatibile si invalida
+  const nn = v => v ? v.split('-').map(Number) : null, F = nn(x.finale), N = nn(x.r90), H = nn(x.pt), le = (a, b) => a[0] <= b[0] && a[1] <= b[1];
+  if (N && F && (!le(N, F) || (!x.supp && (N[0] !== F[0] || N[1] !== F[1])))) { console.log('VALORE incoerenza', m.h, '-', m.a, '90 minuti', x.r90, 'finale', x.finale); delete x.r90; }
+  if (H && ((x.r90 && !le(H, nn(x.r90))) || (F && !le(H, F)))) delete x.pt;
   for (const k of Object.keys(x)) if (x[k] == null) delete x[k];
   const S = giudica(m, daCampi(x));
   if (JSON.stringify(S.map(s => s.ok)) !== JSON.stringify((m.s || []).map(s => s.ok)) || firma(x) !== firma(m)) {
