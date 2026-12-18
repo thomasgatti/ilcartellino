@@ -3327,21 +3327,21 @@
   "ko": 1797699600,
   "partita": "Milan - Como",
   "uff": false,
-  "p3": 0.012151847082771158,
+  "p3": 0.008900506580326267,
   "trio": [
    {
     "n": "D. Moreira",
-    "p": 0.2312,
+    "p": 0.2092,
     "team": "Milan"
    },
    {
     "n": "J. Ramón",
-    "p": 0.2147,
+    "p": 0.1921,
     "team": "Como"
    },
    {
     "n": "Y. Musah",
-    "p": 0.2111,
+    "p": 0.191,
     "team": "Milan"
    }
   ]
@@ -3352,22 +3352,22 @@
   "ko": 1797709500,
   "partita": "Roma - Juventus",
   "uff": false,
-  "p3": 0.009313851355283091,
+  "p3": 0.010837880910534297,
   "trio": [
    {
     "n": "L. Balerdi",
-    "p": 0.2421,
+    "p": 0.2588,
     "team": "Roma"
    },
    {
     "n": "G. Bremer",
-    "p": 0.1843,
+    "p": 0.198,
     "team": "Juventus"
    },
    {
-    "n": "M. Hermoso",
-    "p": 0.18,
-    "team": "Roma"
+    "n": "T. Koopmeiners",
+    "p": 0.1823,
+    "team": "Juventus"
    }
   ]
  },
