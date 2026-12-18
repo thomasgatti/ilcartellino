@@ -275,7 +275,10 @@ async function details(eventId) {
   const ty = cp.status?.type || {}, name = ty.name || '', ko = Date.parse(cp.date) / 1000;
   const cancelled = /CANCEL|POSTPON|ABANDON|SUSPEND|FORFEIT/i.test(name) && !ty.completed;
   const started = ty.state === 'in' || ty.state === 'post', finished = ty.state === 'post' && ty.completed === true && !cancelled;
-  const score = c => Number.isFinite(+c.score) ? +c.score : null;
+  const score = c => c.score != null && c.score !== '' && Number.isFinite(+c.score) ? +c.score : null;   // 18/12: '' non è 0
+  // 18/12 (Valore): gol per tempo, se ESPN li dà (linescores: 1° e 2° tempo, poi supplementari)
+  const ls = c => (c.linescores || []).map(x => x?.value ?? x?.displayValue).map(v => v === '' || v == null ? NaN : +v);
+  const parziali = Hc.linescores?.length && Ac.linescores?.length === Hc.linescores.length ? ls(Hc).map((h, i) => [h, ls(Ac)[i]]) : null;
   // formazioni
   let H = teamLineup(R('home'), th, true), A = teamLineup(R('away'), ta, true), type = H && A ? 'standard' : null;
   if (!type && !started && slug) {
@@ -341,7 +344,8 @@ async function details(eventId) {
       teamColors: { lightMode: { home: color(Hc) || '#444444', away: color(Ac) || '#888888' } } },
     header: { teams: [{ id: th.id, name: th.name, score: score(Hc) }, { id: ta.id, name: ta.name, score: score(Ac) }],
       status: { utcTime: new Date(ko * 1000).toISOString(), started, finished, cancelled, awarded: false, scoreStr: started ? `${score(Hc)} - ${score(Ac)}` : undefined,
-        liveTime: { short: cp.status?.displayClock || '' }, reason: { short: ty.shortDetail || '' } } },
+        liveTime: { short: cp.status?.displayClock || '' }, reason: { short: ty.shortDetail || '' },
+        tipo: name, ...(parziali && parziali.flat().every(Number.isFinite) ? { parziali } : {}) } },
     content: { lineup: { matchId: +eventId, lineupType: type, homeTeam: strip(H), awayTeam: strip(A) },
       matchFacts: { infoBox: referee(th, ta, ko), events: { events: evs } }, playerStats: type === 'standard' && started ? playerStats : null, ...(stats ? { stats } : {}) },
   };
