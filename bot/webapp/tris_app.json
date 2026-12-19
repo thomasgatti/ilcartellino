@@ -3301,22 +3301,22 @@
   "id": 401874973,
   "ko": 1797688800,
   "partita": "Sassuolo - Parma",
-  "uff": false,
-  "p3": 0.010991080937315595,
+  "uff": true,
+  "p3": 0.013451312474454165,
   "trio": [
    {
     "n": "A. Ndiaye",
-    "p": 0.2411,
+    "p": 0.2603,
     "team": "Parma"
    },
    {
     "n": "M. Troilo",
-    "p": 0.2166,
+    "p": 0.2338,
     "team": "Parma"
    },
    {
     "n": "K. Thorstvedt",
-    "p": 0.1814,
+    "p": 0.1905,
     "team": "Sassuolo"
    }
   ]
