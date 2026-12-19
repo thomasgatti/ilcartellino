@@ -3377,21 +3377,21 @@
   "ko": 1797766200,
   "partita": "Fiorentina - Bologna",
   "uff": false,
-  "p3": 0.018729429617488726,
+  "p3": 0.012379865720202884,
   "trio": [
    {
     "n": "C. Inao Oulaï",
-    "p": 0.2993,
+    "p": 0.2648,
     "team": "Fiorentina"
    },
    {
     "n": "Á. Jiménez",
-    "p": 0.2362,
+    "p": 0.2049,
     "team": "Fiorentina"
    },
    {
     "n": "L. Ferguson",
-    "p": 0.2283,
+    "p": 0.1967,
     "team": "Bologna"
    }
   ]
@@ -3402,21 +3402,21 @@
   "ko": 1797775200,
   "partita": "Torino - Cagliari",
   "uff": false,
-  "p3": 0.00685276818869799,
+  "p3": 0.004473303864438481,
   "trio": [
    {
     "n": "Z. Pedro",
-    "p": 0.196,
+    "p": 0.1695,
     "team": "Cagliari"
    },
    {
     "n": "J. Rodríguez",
-    "p": 0.1764,
+    "p": 0.1519,
     "team": "Cagliari"
    },
    {
     "n": "G. Gineitis",
-    "p": 0.1708,
+    "p": 0.1498,
     "team": "Torino"
    }
   ]
@@ -3427,21 +3427,21 @@
   "ko": 1797775200,
   "partita": "Venezia - Monza",
   "uff": false,
-  "p3": 0.012652264753568208,
+  "p3": 0.011627138501654513,
   "trio": [
    {
     "n": "J. Ziólkowski",
-    "p": 0.2339,
+    "p": 0.2271,
     "team": "Monza"
    },
    {
     "n": "L. Colombo",
-    "p": 0.2255,
+    "p": 0.2197,
     "team": "Monza"
    },
    {
     "n": "J. Jesus",
-    "p": 0.2068,
+    "p": 0.2009,
     "team": "Venezia"
    }
   ]
@@ -3452,21 +3452,21 @@
   "ko": 1797786000,
   "partita": "Genoa - Udinese",
   "uff": false,
-  "p3": 0.008977357980498252,
+  "p3": 0.005791578001630578,
   "trio": [
    {
     "n": "N. Zaniolo",
-    "p": 0.2358,
+    "p": 0.206,
     "team": "Udinese"
    },
    {
     "n": "J. Abankwah",
-    "p": 0.1882,
+    "p": 0.1617,
     "team": "Udinese"
    },
    {
     "n": "K. Ehizibue",
-    "p": 0.1744,
+    "p": 0.1499,
     "team": "Genoa"
    }
   ]
@@ -3477,21 +3477,21 @@
   "ko": 1797795900,
   "partita": "Atalanta - Napoli",
   "uff": false,
-  "p3": 0.006703483058806639,
+  "p3": 0.005713797568519882,
   "trio": [
    {
     "n": "F. Kessié",
-    "p": 0.2025,
+    "p": 0.1929,
     "team": "Atalanta"
    },
    {
     "n": "G. Scalvini",
-    "p": 0.1813,
+    "p": 0.1705,
     "team": "Atalanta"
    },
    {
     "n": "B. Gilmour",
-    "p": 0.1574,
+    "p": 0.1498,
     "team": "Napoli"
    }
   ]
