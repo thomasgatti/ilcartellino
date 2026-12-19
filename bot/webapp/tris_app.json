@@ -3351,22 +3351,22 @@
   "id": 401874813,
   "ko": 1797709500,
   "partita": "Roma - Juventus",
-  "uff": false,
-  "p3": 0.010837880910534297,
+  "uff": true,
+  "p3": 0.015811639798995726,
   "trio": [
    {
     "n": "L. Balerdi",
-    "p": 0.2588,
+    "p": 0.2868,
+    "team": "Roma"
+   },
+   {
+    "n": "M. Hermoso",
+    "p": 0.226,
     "team": "Roma"
    },
    {
     "n": "G. Bremer",
-    "p": 0.198,
-    "team": "Juventus"
-   },
-   {
-    "n": "T. Koopmeiners",
-    "p": 0.1823,
+    "p": 0.2103,
     "team": "Juventus"
    }
   ]
