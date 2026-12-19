@@ -1,7 +1,7 @@
 {
  "_nota": "Squalifiche della Serie A dai comunicati ufficiali del Giudice Sportivo (cloud/squalifiche.mjs). Valgono solo per la Serie A; «incerta» = abbinamento non sicuro, nessuna esclusione.",
  "stagione": "2026-2027",
- "aggiornato": 1797622847,
+ "aggiornato": 1797696082,
  "comunicati": {
   "giudice-sportivo-serie-a-enilive-2026-2027-1a-giornata": {
    "giornata": 1,
@@ -303,10 +303,10 @@
      "id": 401874973,
      "ko": 1797688800,
      "partita": "Sassuolo - Parma",
-     "giocata": false
+     "giocata": true
     }
    ],
-   "stato": "attiva",
+   "stato": "scontata",
    "rientro": {
     "id": 401875020,
     "ko": 1798995600,

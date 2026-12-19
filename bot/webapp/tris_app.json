@@ -3326,22 +3326,22 @@
   "id": 401875044,
   "ko": 1797699600,
   "partita": "Milan - Como",
-  "uff": false,
-  "p3": 0.008900506580326267,
+  "uff": true,
+  "p3": 0.011456938869164613,
   "trio": [
    {
-    "n": "D. Moreira",
-    "p": 0.2092,
-    "team": "Milan"
-   },
-   {
-    "n": "J. Ramón",
-    "p": 0.1921,
+    "n": "M. Perrone",
+    "p": 0.224,
     "team": "Como"
    },
    {
-    "n": "Y. Musah",
-    "p": 0.191,
+    "n": "J. Ramón",
+    "p": 0.2103,
+    "team": "Como"
+   },
+   {
+    "n": "D. Moreira",
+    "p": 0.2097,
     "team": "Milan"
    }
   ]
