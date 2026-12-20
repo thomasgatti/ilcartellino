@@ -3377,21 +3377,21 @@
   "ko": 1797766200,
   "partita": "Fiorentina - Bologna",
   "uff": true,
-  "p3": 0.04436915119783644,
+  "p3": 0.030229363065568615,
   "trio": [
    {
-    "n": "W. Gnonto",
-    "p": 0.3667,
-    "team": "Fiorentina"
-   },
-   {
     "n": "O. El Azzouzi",
-    "p": 0.3447,
+    "p": 0.3505,
     "team": "Bologna"
    },
    {
+    "n": "W. Gnonto",
+    "p": 0.2764,
+    "team": "Fiorentina"
+   },
+   {
     "n": "C. Inao Oulaï",
-    "p": 0.3026,
+    "p": 0.269,
     "team": "Fiorentina"
    }
   ]
