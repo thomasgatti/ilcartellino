@@ -3476,22 +3476,22 @@
   "id": 401874777,
   "ko": 1797795900,
   "partita": "Atalanta - Napoli",
-  "uff": false,
-  "p3": 0.005713797568519882,
+  "uff": true,
+  "p3": 0.009797234281173049,
   "trio": [
    {
     "n": "F. Kessié",
-    "p": 0.1929,
+    "p": 0.2106,
     "team": "Atalanta"
    },
    {
-    "n": "G. Scalvini",
-    "p": 0.1705,
-    "team": "Atalanta"
+    "n": "R. Marín",
+    "p": 0.2064,
+    "team": "Napoli"
    },
    {
-    "n": "B. Gilmour",
-    "p": 0.1498,
+    "n": "C. Favasuli",
+    "p": 0.1943,
     "team": "Napoli"
    }
   ]
