@@ -3451,22 +3451,22 @@
   "id": 401875045,
   "ko": 1797786000,
   "partita": "Genoa - Udinese",
-  "uff": false,
-  "p3": 0.005791578001630578,
+  "uff": true,
+  "p3": 0.009630093030968062,
   "trio": [
    {
     "n": "N. Zaniolo",
-    "p": 0.206,
+    "p": 0.2226,
     "team": "Udinese"
    },
    {
-    "n": "J. Abankwah",
-    "p": 0.1617,
+    "n": "M. Palma",
+    "p": 0.2202,
     "team": "Udinese"
    },
    {
-    "n": "K. Ehizibue",
-    "p": 0.1499,
+    "n": "D. Sow",
+    "p": 0.1694,
     "team": "Genoa"
    }
   ]
