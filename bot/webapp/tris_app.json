@@ -3426,22 +3426,22 @@
   "id": 401875118,
   "ko": 1797775200,
   "partita": "Venezia - Monza",
-  "uff": false,
-  "p3": 0.011627138501654513,
+  "uff": true,
+  "p3": 0.028781938766391537,
   "trio": [
    {
     "n": "J. Ziólkowski",
-    "p": 0.2271,
+    "p": 0.4291,
     "team": "Monza"
    },
    {
     "n": "L. Colombo",
-    "p": 0.2197,
+    "p": 0.2422,
     "team": "Monza"
    },
    {
-    "n": "J. Jesus",
-    "p": 0.2009,
+    "n": "M. Moreno",
+    "p": 0.2387,
     "team": "Venezia"
    }
   ]
