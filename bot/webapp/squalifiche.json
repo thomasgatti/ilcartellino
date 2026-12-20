@@ -1,7 +1,7 @@
 {
  "_nota": "Squalifiche della Serie A dai comunicati ufficiali del Giudice Sportivo (cloud/squalifiche.mjs). Valgono solo per la Serie A; «incerta» = abbinamento non sicuro, nessuna esclusione.",
  "stagione": "2026-2027",
- "aggiornato": 1797774049,
+ "aggiornato": 1797782479,
  "comunicati": {
   "giudice-sportivo-serie-a-enilive-2026-2027-1a-giornata": {
    "giornata": 1,
@@ -338,10 +338,10 @@
      "id": 401874785,
      "ko": 1797775200,
      "partita": "Torino - Cagliari",
-     "giocata": false
+     "giocata": true
     }
    ],
-   "stato": "attiva",
+   "stato": "scontata",
    "rientro": {
     "id": 401875057,
     "ko": 1798889400,
@@ -483,10 +483,10 @@
      "id": 401874785,
      "ko": 1797775200,
      "partita": "Torino - Cagliari",
-     "giocata": false
+     "giocata": true
     }
    ],
-   "stato": "attiva",
+   "stato": "scontata",
    "rientro": {
     "id": 401875042,
     "ko": 1798898400,
