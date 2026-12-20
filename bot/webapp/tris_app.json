@@ -3477,21 +3477,21 @@
   "ko": 1797795900,
   "partita": "Atalanta - Napoli",
   "uff": true,
-  "p3": 0.009797234281173049,
+  "p3": 0.009937333369152153,
   "trio": [
    {
     "n": "F. Kessié",
-    "p": 0.2106,
+    "p": 0.2116,
     "team": "Atalanta"
    },
    {
     "n": "R. Marín",
-    "p": 0.2064,
+    "p": 0.2074,
     "team": "Napoli"
    },
    {
     "n": "C. Favasuli",
-    "p": 0.1943,
+    "p": 0.1953,
     "team": "Napoli"
    }
   ]
