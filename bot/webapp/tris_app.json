@@ -3376,23 +3376,23 @@
   "id": 401874836,
   "ko": 1797766200,
   "partita": "Fiorentina - Bologna",
-  "uff": false,
-  "p3": 0.012379865720202884,
+  "uff": true,
+  "p3": 0.04436915119783644,
   "trio": [
    {
-    "n": "C. Inao Oulaï",
-    "p": 0.2648,
+    "n": "W. Gnonto",
+    "p": 0.3667,
     "team": "Fiorentina"
    },
    {
-    "n": "Á. Jiménez",
-    "p": 0.2049,
-    "team": "Fiorentina"
-   },
-   {
-    "n": "L. Ferguson",
-    "p": 0.1967,
+    "n": "O. El Azzouzi",
+    "p": 0.3447,
     "team": "Bologna"
+   },
+   {
+    "n": "C. Inao Oulaï",
+    "p": 0.3026,
+    "team": "Fiorentina"
    }
   ]
  },
