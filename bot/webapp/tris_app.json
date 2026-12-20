@@ -3401,23 +3401,23 @@
   "id": 401874785,
   "ko": 1797775200,
   "partita": "Torino - Cagliari",
-  "uff": false,
-  "p3": 0.004473303864438481,
+  "uff": true,
+  "p3": 0.008685051728717133,
   "trio": [
    {
-    "n": "Z. Pedro",
-    "p": 0.1695,
-    "team": "Cagliari"
-   },
-   {
-    "n": "J. Rodríguez",
-    "p": 0.1519,
+    "n": "A. Deiola",
+    "p": 0.2173,
     "team": "Cagliari"
    },
    {
     "n": "G. Gineitis",
-    "p": 0.1498,
+    "p": 0.1905,
     "team": "Torino"
+   },
+   {
+    "n": "Z. Pedro",
+    "p": 0.1809,
+    "team": "Cagliari"
    }
   ]
  },
