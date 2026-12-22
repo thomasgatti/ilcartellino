@@ -1,7 +1,7 @@
 {
  "_nota": "Squalifiche della Serie A dai comunicati ufficiali del Giudice Sportivo (cloud/squalifiche.mjs). Valgono solo per la Serie A; «incerta» = abbinamento non sicuro, nessuna esclusione.",
  "stagione": "2026-2027",
- "aggiornato": 1797782479,
+ "aggiornato": 1797948078,
  "comunicati": {
   "giudice-sportivo-serie-a-enilive-2026-2027-1a-giornata": {
    "giornata": 1,
@@ -240,6 +240,36 @@
      "titolo": "SQUALIFICA PER UNA GIORNATA EFFETTIVA DI GARA"
     }
    ]
+  },
+  "giudice-sportivo-serie-a-enilive-2026-2027-16a-giornata": {
+   "giornata": 16,
+   "numero": 85,
+   "pubblicato": 1797947511,
+   "aggiornato": 1797947510.603,
+   "url": "https://images.legaseriea.it/image/private/fl_attachment/prd/ogac8ozdhmgtieuhrate.pdf",
+   "giocatori": [
+    {
+     "cognome": "OULAÏ",
+     "nome": "Christ Ravynel Inao",
+     "squadra": "Fiorentina",
+     "giornate": 1,
+     "titolo": "SQUALIFICA PER UNA GIORNATA EFFETTIVA DI GARA"
+    },
+    {
+     "cognome": "NUNES JESUS",
+     "nome": "Juan Guilherme",
+     "squadra": "Venezia",
+     "giornate": 1,
+     "titolo": "SQUALIFICA PER UNA GIORNATA EFFETTIVA DI GARA E AMMENDA DI €1.500,00"
+    },
+    {
+     "cognome": "BERARDI",
+     "nome": "Domenico",
+     "squadra": "Sassuolo",
+     "giornate": 1,
+     "titolo": "SQUALIFICA PER UNA GIORNATA EFFETTIVA DI GARA"
+    }
+   ]
   }
  },
  "squalifiche": [
@@ -407,35 +437,6 @@
    }
   },
   {
-   "cognome_uff": "DEIOLA",
-   "nome_uff": "Alessandro",
-   "squadra_uff": "Cagliari",
-   "squadra_id": 8529,
-   "squadra": "Cagliari",
-   "giocatore_id": 449283,
-   "giocatore": "Alessandro Deiola",
-   "abbinamento": "certo",
-   "giornate": 1,
-   "comunicato": 73,
-   "giornata": 14,
-   "pubblicato": 1796816363,
-   "url": "https://images.legaseriea.it/image/private/fl_attachment/prd/wdngy8wf6yxpe3dgfrmt.pdf",
-   "gare": [
-    {
-     "id": 401874820,
-     "ko": 1797084000,
-     "partita": "Cagliari - Venezia",
-     "giocata": true
-    }
-   ],
-   "stato": "scontata",
-   "rientro": {
-    "id": 401874785,
-    "ko": 1797775200,
-    "partita": "Torino - Cagliari"
-   }
-  },
-  {
    "cognome_uff": "GASPAR",
    "nome_uff": "Kialonda",
    "squadra_uff": "Lecce",
@@ -549,6 +550,93 @@
     "id": 401875000,
     "ko": 1799005500,
     "partita": "Bologna - Juventus"
+   }
+  },
+  {
+   "cognome_uff": "OULAÏ",
+   "nome_uff": "Christ Ravynel Inao",
+   "squadra_uff": "Fiorentina",
+   "squadra_id": 8535,
+   "squadra": "Fiorentina",
+   "giocatore_id": 1666494,
+   "giocatore": "Christ Inao Oulaï",
+   "abbinamento": "certo",
+   "giornate": 1,
+   "comunicato": 85,
+   "giornata": 16,
+   "pubblicato": 1797947511,
+   "url": "https://images.legaseriea.it/image/private/fl_attachment/prd/ogac8ozdhmgtieuhrate.pdf",
+   "gare": [
+    {
+     "id": 401875014,
+     "ko": 1798898400,
+     "partita": "Fiorentina - Lazio",
+     "giocata": false
+    }
+   ],
+   "stato": "attiva",
+   "rientro": {
+    "id": 401875034,
+    "ko": 1799178300,
+    "partita": "Milan - Fiorentina"
+   }
+  },
+  {
+   "cognome_uff": "NUNES JESUS",
+   "nome_uff": "Juan Guilherme",
+   "squadra_uff": "Venezia",
+   "squadra_id": 7881,
+   "squadra": "Venezia",
+   "giocatore_id": 197352,
+   "giocatore": "Juan Jesus",
+   "abbinamento": "certo",
+   "giornate": 1,
+   "comunicato": 85,
+   "giornata": 16,
+   "pubblicato": 1797947511,
+   "url": "https://images.legaseriea.it/image/private/fl_attachment/prd/ogac8ozdhmgtieuhrate.pdf",
+   "gare": [
+    {
+     "id": 401875042,
+     "ko": 1798898400,
+     "partita": "Torino - Venezia",
+     "giocata": false
+    }
+   ],
+   "stato": "attiva",
+   "rientro": {
+    "id": 401875099,
+    "ko": 1799170200,
+    "partita": "Venezia - Roma"
+   }
+  },
+  {
+   "cognome_uff": "BERARDI",
+   "nome_uff": "Domenico",
+   "squadra_uff": "Sassuolo",
+   "squadra_id": 7943,
+   "squadra": "Sassuolo",
+   "giocatore_id": 364520,
+   "giocatore": "Domenico Berardi",
+   "abbinamento": "certo",
+   "giornate": 1,
+   "comunicato": 85,
+   "giornata": 16,
+   "pubblicato": 1797947511,
+   "url": "https://images.legaseriea.it/image/private/fl_attachment/prd/ogac8ozdhmgtieuhrate.pdf",
+   "gare": [
+    {
+     "id": 401874793,
+     "ko": 1798975800,
+     "partita": "Inter - Sassuolo",
+     "giocata": false
+    }
+   ],
+   "stato": "attiva",
+   "rientro": {
+    "id": 401874999,
+    "ko": 1799343000,
+    "partita": "Sassuolo - Udinese"
    }
   }
  ]
