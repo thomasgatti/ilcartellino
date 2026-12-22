@@ -1,7 +1,7 @@
 {
  "_nota": "Squalifiche della Serie A dai comunicati ufficiali del Giudice Sportivo (cloud/squalifiche.mjs). Valgono solo per la Serie A; «incerta» = abbinamento non sicuro, nessuna esclusione.",
  "stagione": "2026-2027",
- "aggiornato": 1797948078,
+ "aggiornato": 1797958891,
  "comunicati": {
   "giudice-sportivo-serie-a-enilive-2026-2027-1a-giornata": {
    "giornata": 1,
@@ -379,35 +379,6 @@
    }
   },
   {
-   "cognome_uff": "BOWIE",
-   "nome_uff": "Kieron Tom",
-   "squadra_uff": "Sassuolo",
-   "squadra_id": 7943,
-   "squadra": "Sassuolo",
-   "giocatore_id": 982617,
-   "giocatore": "Kieron Bowie",
-   "abbinamento": "certo",
-   "giornate": 1,
-   "comunicato": 73,
-   "giornata": 14,
-   "pubblicato": 1796816363,
-   "url": "https://images.legaseriea.it/image/private/fl_attachment/prd/wdngy8wf6yxpe3dgfrmt.pdf",
-   "gare": [
-    {
-     "id": 401874982,
-     "ko": 1797094800,
-     "partita": "Lecce - Sassuolo",
-     "giocata": true
-    }
-   ],
-   "stato": "scontata",
-   "rientro": {
-    "id": 401874973,
-    "ko": 1797688800,
-    "partita": "Sassuolo - Parma"
-   }
-  },
-  {
    "cognome_uff": "DELE-BASHIRU",
    "nome_uff": "Oluwafisayo Faruq",
    "squadra_uff": "Lazio",
@@ -434,35 +405,6 @@
     "id": 401875016,
     "ko": 1797615000,
     "partita": "Frosinone - Lazio"
-   }
-  },
-  {
-   "cognome_uff": "GASPAR",
-   "nome_uff": "Kialonda",
-   "squadra_uff": "Lecce",
-   "squadra_id": 9888,
-   "squadra": "Lecce",
-   "giocatore_id": 1206806,
-   "giocatore": "Kialonda Gaspar",
-   "abbinamento": "certo",
-   "giornate": 1,
-   "comunicato": 73,
-   "giornata": 14,
-   "pubblicato": 1796816363,
-   "url": "https://images.legaseriea.it/image/private/fl_attachment/prd/wdngy8wf6yxpe3dgfrmt.pdf",
-   "gare": [
-    {
-     "id": 401874982,
-     "ko": 1797094800,
-     "partita": "Lecce - Sassuolo",
-     "giocata": true
-    }
-   ],
-   "stato": "scontata",
-   "rientro": {
-    "id": 401874996,
-    "ko": 1797623100,
-    "partita": "Lecce - Inter"
    }
   },
   {
