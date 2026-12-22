@@ -1,0 +1,24 @@
+name: Modello Serie A su una partita di coppa
+# 22/12: lancio a mano di cloud/coppa_sa.mjs (sola lettura, non pubblica nulla) per partite fra squadre di Serie A fuori dall'EXTRA (es. Supercoppa)
+on:
+  workflow_dispatch:
+    inputs:
+      id:
+        description: id partita (ESPN o FotMob)
+        required: true
+jobs:
+  calcolo:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: dati
+          path: dati
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node -e "import('./cloud/lib_node.mjs').then(async()=>{const j=await (await fetch('/api/data/matchDetails?matchId=${{ inputs.id }}')).json();console.log('SCHEDA',j.general?.leagueName,j.header?.teams?.map(t=>t.name).join(' - '),j.content?.lineup?.lineupType,JSON.stringify(j.content?.matchFacts?.infoBox?.Referee||null))})"
+      - run: node cloud/coppa_sa.mjs ${{ inputs.id }}
