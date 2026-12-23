@@ -1,7 +1,7 @@
 {
  "_nota": "Squalifiche della Serie A dai comunicati ufficiali del Giudice Sportivo (cloud/squalifiche.mjs). Valgono solo per la Serie A; «incerta» = abbinamento non sicuro, nessuna esclusione.",
  "stagione": "2026-2027",
- "aggiornato": 1797958891,
+ "aggiornato": 1798026049,
  "comunicati": {
   "giudice-sportivo-serie-a-enilive-2026-2027-1a-giornata": {
    "giornata": 1,
@@ -376,35 +376,6 @@
     "id": 401875057,
     "ko": 1798889400,
     "partita": "Cagliari - Genoa"
-   }
-  },
-  {
-   "cognome_uff": "DELE-BASHIRU",
-   "nome_uff": "Oluwafisayo Faruq",
-   "squadra_uff": "Lazio",
-   "squadra_id": 8543,
-   "squadra": "Lazio",
-   "giocatore_id": 1091907,
-   "giocatore": "Fisayo Dele-Bashiru",
-   "abbinamento": "certo",
-   "giornate": 1,
-   "comunicato": 73,
-   "giornata": 14,
-   "pubblicato": 1796816363,
-   "url": "https://images.legaseriea.it/image/private/fl_attachment/prd/wdngy8wf6yxpe3dgfrmt.pdf",
-   "gare": [
-    {
-     "id": 401875007,
-     "ko": 1797161400,
-     "partita": "Lazio - Roma",
-     "giocata": true
-    }
-   ],
-   "stato": "scontata",
-   "rientro": {
-    "id": 401875016,
-    "ko": 1797615000,
-    "partita": "Frosinone - Lazio"
    }
   },
   {
