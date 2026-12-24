@@ -1,7 +1,7 @@
 {
  "_nota": "Squalifiche della Serie A dai comunicati ufficiali del Giudice Sportivo (cloud/squalifiche.mjs). Valgono solo per la Serie A; «incerta» = abbinamento non sicuro, nessuna esclusione.",
  "stagione": "2026-2027",
- "aggiornato": 1798026049,
+ "aggiornato": 1798142473,
  "comunicati": {
   "giudice-sportivo-serie-a-enilive-2026-2027-1a-giornata": {
    "giornata": 1,
@@ -273,41 +273,6 @@
   }
  },
  "squalifiche": [
-  {
-   "cognome_uff": "KOLO MUANI",
-   "nome_uff": "Randal",
-   "squadra_uff": "Juventus",
-   "squadra_id": 9885,
-   "squadra": "Juventus",
-   "giocatore_id": 823825,
-   "giocatore": "Randal Kolo Muani",
-   "abbinamento": "certo",
-   "giornate": 2,
-   "comunicato": 66,
-   "giornata": 13,
-   "pubblicato": 1796126932,
-   "url": "https://images.legaseriea.it/image/private/fl_attachment/prd/zikkmcj8busqrfj56mcq.pdf",
-   "gare": [
-    {
-     "id": 401875006,
-     "ko": 1796576400,
-     "partita": "Juventus - Udinese",
-     "giocata": true
-    },
-    {
-     "id": 401874783,
-     "ko": 1797277500,
-     "partita": "Juventus - Monza",
-     "giocata": true
-    }
-   ],
-   "stato": "scontata",
-   "rientro": {
-    "id": 401874813,
-    "ko": 1797709500,
-    "partita": "Roma - Juventus"
-   }
-  },
   {
    "cognome_uff": "FABBIAN",
    "nome_uff": "Giovanni",
