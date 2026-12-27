@@ -35,5 +35,20 @@ for (const id of ids) {
 }
 const predict = globalThis.fmPredict3;
 globalThis.fmPredict3 = (id, model, extra = []) => predict(id, model, extra.filter(p => !excluded[id]?.has(+p.id)));
+// 27/12: squadre fuori dall'archivio (es. Serie B): ESPN non sa collegare i loro giocatori agli id FotMob, che restano senza storico.
+// Li ricolleghiamo per nome completo sull'intero archivio (solo se il nome è unico), così il modello vede la loro storia.
+const norm = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z ]/g, ' ').replace(/\s+/g, ' ').trim();
+const known = new Set(), byName = new Map();
+for (const m of all) for (const r of m.pl || []) { known.add(+r[0]); const k = norm(r[1]); if (!byName.has(k)) byName.set(k, new Set()); byName.get(k).add(+r[0]); }
+const realFetch = globalThis.fetch; let ricollegati = 0;
+globalThis.fetch = async (u, ...a) => {
+  const r = await realFetch(u, ...a); if (!/matchDetails\?matchId=/.test(String(u))) return r;
+  const j = await r.clone().json().catch(() => null); if (!j?.content?.lineup) return r;
+  for (const T of [j.content.lineup.homeTeam, j.content.lineup.awayTeam]) for (const p of [...(T?.starters || []), ...(T?.subs || [])]) {
+    if (!p?.id || known.has(+p.id)) continue; const c = byName.get(norm(p.name)); if (c?.size === 1) { p.id = [...c][0]; ricollegati++; }
+  }
+  return new Response(JSON.stringify(j), { status: 200, headers: { 'content-type': 'application/json' } });
+};
 globalThis.__SAX = await globalThis.saExport(ids);
+console.log('Giocatori ricollegati per nome:', ricollegati);
 console.log('COPPA_SA ' + JSON.stringify(globalThis.saFinal()));
