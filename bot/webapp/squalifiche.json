@@ -1,7 +1,7 @@
 {
  "_nota": "Squalifiche della Serie A dai comunicati ufficiali del Giudice Sportivo (cloud/squalifiche.mjs). Valgono solo per la Serie A; «incerta» = abbinamento non sicuro, nessuna esclusione.",
  "stagione": "2026-2027",
- "aggiornato": 1798479647,
+ "aggiornato": 1798552876,
  "comunicati": {
   "giudice-sportivo-serie-a-enilive-2026-2027-1a-giornata": {
    "giornata": 1,
@@ -273,41 +273,6 @@
   }
  },
  "squalifiche": [
-  {
-   "cognome_uff": "FABBIAN",
-   "nome_uff": "Giovanni",
-   "squadra_uff": "Parma",
-   "squadra_id": 10167,
-   "squadra": "Parma",
-   "giocatore_id": 1276505,
-   "giocatore": "Giovanni Fabbian",
-   "abbinamento": "certo",
-   "giornate": 2,
-   "comunicato": 73,
-   "giornata": 14,
-   "pubblicato": 1796816363,
-   "url": "https://images.legaseriea.it/image/private/fl_attachment/prd/wdngy8wf6yxpe3dgfrmt.pdf",
-   "gare": [
-    {
-     "id": 401874761,
-     "ko": 1797181200,
-     "partita": "Parma - Fiorentina",
-     "giocata": true
-    },
-    {
-     "id": 401874973,
-     "ko": 1797688800,
-     "partita": "Sassuolo - Parma",
-     "giocata": true
-    }
-   ],
-   "stato": "scontata",
-   "rientro": {
-    "id": 401875020,
-    "ko": 1798995600,
-    "partita": "Parma - Napoli"
-   }
-  },
   {
    "cognome_uff": "MENDY",
    "nome_uff": "Paul",
