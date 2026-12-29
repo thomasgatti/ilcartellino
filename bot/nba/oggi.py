@@ -26,7 +26,12 @@ V2 = (os.environ.get('NBA_MODELLO') or 'v2').strip().lower() != 'v1'
 # Gambe = doppia doppia o tripla doppia di giocatori di partite diverse (indipendenti: vedi RUNBOOK), 2 o 3 gambe; quota = prodotto delle singole.
 # dal 18/11/2026 (scelta dell'utente): niente più «Sicura» e «Media»; per le giocate sicure ci sono le tre giocate della notte e il Calcolatore
 FASCE = (('Alta', 10), ('Altissima', 30), ('Colpo grosso', 100))
-TIPI = [n for n, _ in FASCE] + ['Con una tripla doppia', 'Due triple doppie']
+# 29/12/2026 (storico di 42 notti, RUNBOOK): tolta «Due triple doppie» (0 su 24, -40% anche per il modello); la tripla doppia a quota bassa e
+# la combinazione con una tripla doppia si propongono solo se la probabilità del modello è almeno QUOTA_GIUSTA volte quella implicita nella quota
+# (p × quota ≥ 0,9): prima erano scelte senza guardare la quota e il modello stesso le dava pagate troppo poco (20% contro 26%, resa -58%).
+# 0,9 e non 1: scegliere solo dove il modello «batte» la quota seleziona i suoi errori (DD alta, 17/11).
+QUOTA_GIUSTA = 0.9
+TIPI = [n for n, _ in FASCE] + ['Con una tripla doppia']
 LIMITE = 2
 # notti corte (25/11/2026): con meno di 5 partite niente Colpo grosso e nessun giocatore in due combinazioni
 # (24/11, 3 partite: il Colpo grosso doveva prendere giocatori al 10% e Sarr, perso, faceva cadere due proposte)
@@ -35,6 +40,10 @@ POCHE_PARTITE = 5
 TD_ALTA = 10.0                # 23/11/2026, richiesta del proprietario: tripla doppia «quota alta» = la più probabile a quota 10 o più (almeno 3%), diversa dalla «quota bassa»
 BASSA = (1.70, 2.50)          # dal 18/11/2026: lo stesso giocatore al massimo in 2 combinazioni (se salta lui, saltano al massimo due proposte)
 CAMPI_GAMBA = ('n', 'id', 'sq', 'partita', 'cosa', 'p', 'q', 'dubbio', 'ex')
+
+def td_giusta(gambe):
+    """le gambe di tripla doppia sono a una quota giusta per il modello (p × quota ≥ QUOTA_GIUSTA)"""
+    return all(x['p'] * x['q'] >= QUOTA_GIUSTA for x in gambe if x['cosa'] == 'td')
 
 def combinazioni(tutti, fisse=None):
     """fisse: {tipo: combinazione} già decise (proposte del pomeriggio ancora valide); le altre fasce si riempiono intorno a loro,
@@ -65,8 +74,7 @@ def combinazioni(tutti, fisse=None):
         tetto = FASCE[i + 1][1] if i + 1 < len(FASCE) else 1e9
         fasce.append((nome, lambda c, a=minimo, b=tetto: a <= c[1] < b, lambda c: (-c[0], len(c[2]))))
     # con le triple doppie (le più probabili non ne contengono mai: sono le quote col margine più alto): la più probabile con una tripla, e con due
-    for nome, quante in (('Con una tripla doppia', 1), ('Due triple doppie', 2)):
-        fasce.append((nome, lambda c, n=quante: len(c[2]) == 2 and sum(x['cosa'] == 'td' for x in c[2]) == n, lambda c: -c[0]))
+    fasce.append(('Con una tripla doppia', lambda c: len(c[2]) == 2 and sum(x['cosa'] == 'td' for x in c[2]) == 1 and td_giusta(c[2]), lambda c: -c[0]))
     out = []
     for nome, filtro, ordine in fasce:
         if nome in fisse: out.append(fisse[nome]); continue
@@ -97,7 +105,7 @@ def controllo(V, C, tutti, tutti_tutti, stato_nome, congelati=()):
     - se la quota è scesa o salita fuori fascia, la combinazione passa al titolo della fascia in cui è finita, se quel titolo ha perso la sua
       e se non è meno probabile della nuova che il modello proporrebbe lì (es. Colpo grosso sceso a 32 → Altissima);
       i titoli rimasti vuoti si riempiono con combinazioni nuove;
-    - Con una / Due triple doppie restano se tutti giocano;
+    - Con una tripla doppia resta se tutti giocano e la tripla doppia è ancora a una quota giusta (p × quota ≥ QUOTA_GIUSTA);
     - le giocate singole restano se il giocatore gioca e la quota sta nella sua fascia (bassa da 1,70 a 2,50, alta da 3), altrimenti si prende la prima nuova.
     Le proposte vecchie non si mostrano più (niente «sostituita»): fino alle 23:30 la pagina dice che sono probabili.
     Se il controllo si rifà sulla pagina già ufficiale, la regola è la stessa: ciò che è ancora valido resta.
@@ -116,7 +124,7 @@ def controllo(V, C, tutti, tutti_tutti, stato_nome, congelati=()):
     vecchio = V.get('consigli') or {}
     vive = [k for k in (rinfresca(c) for c in vecchio.get('combinazioni', [])) if k]
     # 1) ogni titolo tiene la sua combinazione se è ancora nella sua fascia
-    fisse = {k['tipo']: k for k in vive if k['tipo'] not in minimo or fascia[k['tipo']][0] <= k['q'] < fascia[k['tipo']][1]}
+    fisse = {k['tipo']: k for k in vive if (k['tipo'] not in minimo and td_giusta(k['gambe'])) or (k['tipo'] in minimo and fascia[k['tipo']][0] <= k['q'] < fascia[k['tipo']][1])}
     nuove = combinazioni(tutti, fisse)
     # 2) un titolo che l'ha persa prende una combinazione del pomeriggio finita nella sua fascia (es. Colpo grosso sceso a 32 → Altissima),
     #    ma solo se ha probabilità almeno pari a quella nuova che il modello proporrebbe: una quota crollata vuol dire che il mercato sa
@@ -135,11 +143,13 @@ def controllo(V, C, tutti, tutti_tutti, stato_nome, congelati=()):
         nuove = combinazioni(tutti, fisse)
     nuove.sort(key=lambda c: TIPI.index(c['tipo']) if c['tipo'] in TIPI else 99)
     C['combinazioni'] = nuove
-    for k, y, ok in (('bassa', 'dd', lambda q: BASSA[0] <= q < BASSA[1]), ('alta', 'dd', lambda q: q >= 3.0), ('td', 'td', lambda q: True), ('td_alta', 'td', lambda q: q >= TD_ALTA)):
+    for k, y, ok in (('bassa', 'dd', lambda q, p: BASSA[0] <= q < BASSA[1]), ('alta', 'dd', lambda q, p: q >= 3.0),
+                     ('td', 'td', lambda q, p: q < TD_ALTA and p * q >= QUOTA_GIUSTA), ('td_alta', 'td', lambda q, p: q >= TD_ALTA)):
         v = (vecchio.get(k) or [None])[0]
         if not v or v.get('nessuna') or v.get('n') not in validi: continue
         g = validi[v['n']]; q = g.get('q_' + y) or v.get('q_' + y)
-        if q and not ok(q): continue
+        if q and not ok(q, g['p_' + y]): continue
+        if k == 'td' and not q: continue                  # tripla doppia a quota bassa: senza quota non si sa se è giusta
         v = {a: b for a, b in v.items() if a not in ('prima', 'motivo', 'q_prima_dd', 'q_prima_td')}
         for z in ('dd', 'td'):
             v['p_' + z] = g['p_' + z]
@@ -322,7 +332,8 @@ def main(cartella, f_in, f_out, f_quote=None):
         bassa=[breve(g) for g in sorted([g for g in con if BASSA[0] <= g['q_dd'] < BASSA[1]], key=lambda g: -g['p_dd'])[:3]],
         # v1: il «valore» p × quota più alto. v2: i più probabili (il valore più alto sceglie i casi in cui il modello contraddice di più il mercato, e lì sbaglia più spesso)
         alta=[breve(g) for g in sorted([g for g in con if g['q_dd'] >= 3.0 and g['p_dd'] >= 0.10], key=lambda g: -(g['p_dd'] if V2 else g['v_dd']))[:3]],
-        td=[breve(g) for g in sorted([g for g in tutti if g['p_td'] >= 0.03], key=lambda g: -g['p_td'])[:4]])
+        # tripla doppia a quota bassa (29/12/2026): la più probabile fra quelle a quota sotto TD_ALTA che il modello non giudica pagate troppo poco
+        td=[breve(g) for g in sorted([g for g in tutti if g['p_td'] >= 0.03 and g.get('q_td') and g['q_td'] < TD_ALTA and g['p_td'] * g['q_td'] >= QUOTA_GIUSTA], key=lambda g: -g['p_td'])[:4]])
     # tripla doppia a quota alta: la più probabile per il modello fra quelle a quota TD_ALTA o più (come la DD alta: i più probabili, non il «valore»)
     C['td_alta'] = [breve(g) for g in sorted([g for g in tutti if g.get('q_td') and g['q_td'] >= TD_ALTA and g['p_td'] >= 0.03 and g['n'] != (C['td'][0]['n'] if C['td'] else None)], key=lambda g: -g['p_td'])[:3]]
     if not con: C['bassa'] = [breve(g) for g in sorted(tutti, key=lambda g: -g['p_dd'])[:3]]

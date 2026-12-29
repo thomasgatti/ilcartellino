@@ -514,7 +514,7 @@ function disegna() {
     h += '<section><div class="sec"><h2>Le giocate della notte</h2></div><div class="picks">'
       + giocata('', 'Doppia doppia · quota bassa', (C.bassa || [])[0], 'dd', 'Nessuna quota fra 1,70 e 2,50.')
       + giocata('', 'Doppia doppia · quota alta', (C.alta || [])[0], 'dd', 'Nessuna quota alta adatta.')
-      + giocata('td', 'Tripla doppia · quota bassa', (C.td || [])[0], 'td', 'Nessun candidato sopra il 3%.')
+      + giocata('td', 'Tripla doppia · quota bassa', (C.td || [])[0], 'td', 'Nessuna tripla doppia a una quota giusta stanotte: le più probabili sono pagate troppo poco.')
       // 23/11/2026: tripla doppia a quota alta (10 o più); le pagine di prima non l'hanno e non mostrano il riquadro
       + ('td_alta' in C ? giocata('td', 'Tripla doppia · quota alta', (C.td_alta || [])[0], 'td', 'Nessuna quota da 10 in su con almeno il 3%.') : '') + '</div></section>';
     if ((C.combinazioni || []).length) h += '<section><div class="sec"><h2>Combinazioni</h2><span>giocatori di partite diverse · tocca «altri» sotto un giocatore per vedere chi metterci al suo posto</span></div><div class="card">'
