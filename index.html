@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-<meta name="build" content="2026-12-29T19:21:27Z">
+<meta name="build" content="2026-12-29T20:14:04Z">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -1583,16 +1583,16 @@ async function renderStorico() {
     const note = waiting ? trisWaitingNote : actual?.late ? 'Fuori dal bilancio prepartita' : '';
     const trio = waiting ? [] : actual?.trio || r.tris_app;
     const sc = score(trio, r, true), gio = c !== 'naz' && r.giornata ? `${r.giornata}ª giornata · ` : '';
-    items.push({ c, g: r.giornata || '', ko: r.ko || 0, counts: !note, hits: sc.hits, punti: sc.punti, att: trio.reduce((a, x) => a + (x.p || 0), 0), card: `<article class="hist-card cmp-${c}"><div class="hh"><h3>${r.partita}${r.finale ? ' · ' + r.finale : ''}</h3>${note ? '' : `<span class="hits-badge ${sc.hits === 3 ? 'h3' : sc.hits === 2 ? 'h2' : ''}">${sc.hits}/3</span>`}</div>
+    items.push({ c, g: r.giornata || '', ko: r.ko || 0, counts: !note, hits: sc.hits, punti: sc.punti, att: trio.reduce((a, x) => a + (x.p || 0), 0), p3: r.p3_app ?? (trio.length === 3 ? trio.reduce((a, x) => a * (x.p || 0), 1.16) : 0), card: `<article class="hist-card cmp-${c}"><div class="hh"><h3>${r.partita}${r.finale ? ' · ' + r.finale : ''}</h3>${note ? '' : `<span class="hits-badge ${sc.hits === 3 ? 'h3' : sc.hits === 2 ? 'h2' : ''}">${sc.hits}/3</span>`}</div>
       <span class="note"><span class="ctag">${COMP_NAME[c]}</span>${gio}${r.ko ? fmtTime(r.ko) + ' · ' : ''}${note || ('tutti e tre: ' + (r.p3_app != null ? trioPct(r.p3_app) + ' previsto' : 'n/d'))}</span>
       <div class="side app"><h4>Tris dell'app</h4><ul>${sc.rows.map((x, i) => li(x, trio[i].p)).join('')}</ul>${note ? '' : `<div class="score">${sc.hits}/3 ammoniti · ${sc.falli} ${sc.falli === 1 ? 'fallo' : 'falli'} · ${sc.punti} punti</div>`}</div></article>` });
   }
-  for (const r of ALL.extra?.storico || []) { const h = extraHist(r); items.push({ c: 'extra', ko: r.ko || 0, counts: !!h.n, hits: h.hits, punti: h.hits * 3, att: (r.tris || []).reduce((a, t) => a + (t.p || 0), 0), card: h.card }); }
+  for (const r of ALL.extra?.storico || []) { const h = extraHist(r); items.push({ c: 'extra', ko: r.ko || 0, counts: !!h.n, hits: h.hits, punti: h.hits * 3, att: (r.tris || []).reduce((a, t) => a + (t.p || 0), 0), p3: (r.tris || []).length === 3 ? r.tris.reduce((a, t) => a * (t.p || 0), 1.16) : 0, card: h.card }); }
   items.sort((a, b) => b.ko - a.ko);
   const have = ['sa', 'ucl', 'naz', 'extra'].filter(c => items.some(x => x.c === c));
   if (hstate.f !== 'all' && !have.includes(hstate.f)) hstate.f = 'all';
   const shown = items.filter(x => hstate.f === 'all' || x.c === hstate.f), judged = shown.filter(x => x.counts);
-  const n = judged.length, att = judged.reduce((a, x) => a + (x.att || 0), 0), hits = judged.reduce((a, x) => a + x.hits, 0), two = judged.filter(x => x.hits >= 2).length, full = judged.filter(x => x.hits === 3).length, pts = judged.reduce((a, x) => a + x.punti, 0);
+  const n = judged.length, att = judged.reduce((a, x) => a + (x.att || 0), 0), hits = judged.reduce((a, x) => a + x.hits, 0), two = judged.filter(x => x.hits >= 2).length, full = judged.filter(x => x.hits === 3).length, att3 = judged.reduce((a, x) => a + (x.p3 || 0), 0), pts = judged.reduce((a, x) => a + x.punti, 0);
   // tendine: una per giornata e competizione (EXTRA: una per settimana, da martedì a lunedì), dalla più recente
   const dm = ts => new Intl.DateTimeFormat('it-IT', { timeZone: 'Europe/Rome', day: 'numeric', month: 'short' }).format(ts * 1000);
   const groups = [], gmap = {};
@@ -1604,10 +1604,10 @@ async function renderStorico() {
   if (groups.length && !groups.some(G => hstate.open.has(G.key))) hstate.open.add(groups[0].key);   // almeno la più recente è aperta
   const gHtml = G => {
     const kos = G.items.map(x => x.ko).filter(Boolean), a = Math.min(...kos), b = Math.max(...kos), per = !kos.length ? '' : dm(a) === dm(b) ? dm(a) : dm(a) + ' – ' + dm(b);
-    const jd = G.items.filter(x => x.counts), hh = jd.reduce((s, x) => s + x.hits, 0), byDay = [];
+    const jd = G.items.filter(x => x.counts), hh = jd.reduce((s, x) => s + x.hits, 0), ga = jd.reduce((s, x) => s + (x.att || 0), 0), byDay = [];
     for (const x of G.items) { const d = x.ko ? fmtDay(x.ko) : 'Altre partite'; if (!byDay.length || byDay[byDay.length - 1][0] !== d) byDay.push([d, []]); byDay[byDay.length - 1][1].push(x.card); }
     const titolo = G.c === 'extra' ? `EXTRA · ${per}` : `${G.g ? 'Giornata ' + esc(String(G.g)) : 'Altre partite'} · ${G.c === 'ucl' ? 'Champions League' : COMP_NAME[G.c]}`;
-    return `<details class="hgroup cmp-${G.c}" data-k="${esc(G.key)}"${hstate.open.has(G.key) ? ' open' : ''}><summary><b>${titolo}</b><span>${G.c === 'extra' ? '' : per + ' · '}${G.items.length} ${G.items.length === 1 ? 'partita' : 'partite'}${jd.length ? ` · ${hh} ammoniti su ${jd.length * 3}` : ''}</span></summary>
+    return `<details class="hgroup cmp-${G.c}" data-k="${esc(G.key)}"${hstate.open.has(G.key) ? ' open' : ''}><summary><b>${titolo}</b><span>${G.c === 'extra' ? '' : per + ' · '}${G.items.length} ${G.items.length === 1 ? 'partita' : 'partite'}${jd.length ? ` · ${hh} ammoniti su ${jd.length * 3} · attesi ${ga.toFixed(1).replace('.', ',')}` : ''}</span></summary>
       <div class="hbody">${byDay.map(([d, cards]) => `<div class="gday">${d}</div><div class="hist-grid">${cards.join('')}</div>`).join('')}</div></details>`;
   };
   el.innerHTML = `<h2>Storico tris dell'app</h2>
@@ -1619,7 +1619,7 @@ async function renderStorico() {
       <div class="tile"><div class="k">Ammoniti azzeccati</div><div class="v">${hits}<small> su ${n * 3}${n ? ' · ' + Math.round(hits / (n * 3) * 100) + '%' : ''}</small></div></div>
       <div class="tile"><div class="k">Attesi dal modello</div><div class="v">${att.toFixed(1).replace('.', ',')}<small>${n ? ' · ' + (hits >= att ? 'sopra' : 'sotto') : ''}</small></div></div>
       <div class="tile"><div class="k">Almeno 2 su 3</div><div class="v">${two}<small> su ${n}</small></div></div>
-      <div class="tile"><div class="k">Tris completi (3/3)</div><div class="v">${full}<small> su ${n}</small></div></div>
+      <div class="tile"><div class="k">Tris completi (3/3)</div><div class="v">${full}<small> su ${n}${n ? ' · attesi ' + att3.toFixed(1).replace('.', ',') : ''}</small></div></div>
       <div class="tile"><div class="k">Punti</div><div class="v">${pts}</div></div>
     </div>
     ${groups.length ? groups.map(gHtml).join('') : '<p class="note">Ancora nessuna partita giudicata.</p>'}`;
