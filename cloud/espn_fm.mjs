@@ -19,7 +19,7 @@ export const ESPN_OF = { 55: 'ita.1', 42: 'uefa.champions', 73: 'uefa.europa', 4
   132: 'eng.fa', 133: 'eng.league_cup', 138: 'esp.copa_del_rey', 209: 'ger.dfb_pokal', 134: 'fra.coupe_de_france', 141: 'ita.coppa_italia',
   // 9/12: gli altri campionati dell'archivio (cloud/scrape.mjs), per continuare lo storico dei giocatori di Champions ed EXTRA
   10216: 'uefa.europa.conf', 57: 'ned.1', 61: 'por.1', 71: 'tur.1', 40: 'bel.1', 135: 'gre.1', 38: 'aut.1', 122: 'cze.1', 64: 'sco.1', 69: 'sui.1',
-  46: 'den.1', 441: 'ukr.1', 176: 'svk.1', 48: 'eng.2' };
+  46: 'den.1', 441: 'ukr.1', 176: 'svk.1', 48: 'eng.2', 86: 'ita.2' };
 const FM_OF = Object.fromEntries(Object.entries(ESPN_OF).map(([k, v]) => [v, +k]));
 const NAZ = new Set([9806, 9807, 9808]);
 const COMP_FM = { 'Premier League': 47, 'LaLiga': 87, 'Bundesliga': 54, 'Ligue 1': 53, 'FA Cup': 132, 'EFL Cup': 133, 'Copa del Rey': 138,
