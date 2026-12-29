@@ -93,7 +93,10 @@ section { margin-top: 28px; }
 /* 19/11/2026: numeri ed etichette in un solo blocco, così «EX» non va a capo da sola sotto la quota */
 .item .sub .nt { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-width: 0; }
 @media (max-width: 520px) { .item .sub, .item .sub .nt { column-gap: 6px; } .item .sub .chip, .item .sub .tag { letter-spacing: .3px; padding-left: 5px; padding-right: 5px; } }
-.tag.ex { color: #ffb0ba; } .tag.pr { color: #9ec5ff; } .tag.dub, .tag.rip { color: var(--gold); } .tag.su { color: var(--good); }
+.tag.ex { color: #ffb0ba; } .tag.pr { color: #9ec5ff; }
+.dif3 { margin-bottom: 14px; } .dif3 .d3r { display: flex; align-items: center; gap: 10px; white-space: nowrap; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,.08); }
+.dif3 .d3r:last-of-type { border-bottom: 0; } .dif3 .d3r small { margin-left: auto; opacity: .75; display: flex; align-items: center; gap: 6px; } .dif3 .nota3 { margin-top: 8px; }
+.dg { color: var(--good); } .tag.dub, .tag.rip { color: var(--gold); } .tag.su { color: var(--good); }
 .q { color: var(--gold); font-weight: 700; }
 .lv b { font-weight: 700; color: var(--ink); } .lv b.ok { color: var(--good); }
 .tick { font-weight: 800; margin-right: 5px; } .tick.si { color: var(--good); } .tick.no { color: var(--bad); }
@@ -662,10 +665,24 @@ function lineeMigliori(Ps) {
     if (best) L.push(best); }
   return L.sort((a, b) => b.v - a.v).slice(0, 8);
 }
+// 29/12/2026: le difese che concedono più triple stanotte (P.c3 = triple concesse a partita in più della media della lega).
+// Il modello ne tiene già conto: qui si vede soltanto. Effetto misurato sulle ultime tre stagioni: piccolo (vedi la nota).
+const nDec = x => (x > 0 ? '+' : '') + x.toFixed(1).replace('.', ',');
+const avvDi = (P, sq) => P.h.sigla === sq ? P.a.sigla : P.h.sigla;
+function difeseTriple(Ps) {
+  const L = [];
+  for (const P of Ps) for (const k of ['h', 'a']) { const v = P.c3?.[P[k].sigla]; if (v != null && v >= 0.5) L.push({ sq: P[k].sigla, v, contro: avvDi(P, P[k].sigla) }); }
+  if (!L.length) return '';
+  L.sort((a, b) => b.v - a.v);
+  return `<div class="card pad dif3"><div class="lab">Difese più aperte stanotte</div><div class="sub">triple concesse a partita in più della media</div>`
+    + L.slice(0, 4).map(d => `<div class="d3r">${sqc(d.sq, d.sq)}<span><b>${nDec(d.v)}</b> triple concesse</span><small>contro ${sqc(d.contro, d.contro)}</small></div>`).join('')
+    + `<div class="sub nota3">Il modello ne tiene già conto. Contro le difese più aperte un tiratore segna in media solo 0,1 triple in più del solito: conta, ma meno di forma e minuti.</div></div>`;
+}
 function sezioneTriple() {
   const Ps = [...D.partite].sort((a, b) => a.ts - b.ts); if (!Ps.some(P => (P.tre || []).length)) return '';
   const eur = x => x.toFixed(2).replace('.', ',') + ' €';
   let h = `<section><div class="sec"><h2>Triple</h2><span>canestri da 3 · probabilità del modello per ogni linea «over», quote Sisal (SNAI ha le stesse)</span></div>`;
+  h += difeseTriple(Ps);
   // 17/12/2026: in pagina solo il sistema grosso (il base, 1,5 e 2,5, non lo giocava nessuno); la regola del base resta in SISTEMI3 per le prove
   const SG = sistemaTriple(Ps, 'grosso');
   if (SG) h += `<div class="sis3 solo">${cartaSistema(SG, eur)}</div>`
@@ -676,7 +693,7 @@ function sezioneTriple() {
   h += '<div class="card">' + Ps.filter(P => (P.tre || []).length).map(P => `<details class="vn t3g" data-id="t3·${P.id}"${aperte.has('t3·' + P.id) ? ' open' : ''}><summary><span><span class="t3s"><span>${sqc(P.a.sigla, P.a.nome)}</span><span><i>@</i>${sqc(P.h.sigla, P.h.nome)}</span></span><small>${fmtO.format(new Date(P.ts * 1000))} · ${(P.tre || []).filter(g => g.q3).length} giocatori quotati</small></span><span class="arrow">›</span></summary><div class="vl">`
     + P.tre.map(g => { const lv = treLive(P, g), f = lv?.x ? lv.x.tpm : null, lin = Object.keys(g.q3 || {}).map(Number).sort((a, b) => a - b);
       const mostra = lin.length ? lin : [1.5, 2.5, 3.5];
-      return `<div class="tr3"><div class="tn"><b>${esc(g.n)}</b> <small>${esc(g.sq)} · ne fa in media ${String(g.t3.mu.toFixed(1)).replace('.', ',')}${g.prec ? ` · contro di loro ${String(g.prec[3].toFixed(1)).replace('.', ',')} nelle ultime ${g.prec[0]}` : ''}${g.dubbio ? ' · in dubbio' : ''}</small>${f != null ? `<span class="t3n">${f} ${f === 1 ? 'tripla' : 'triple'}</span>` : ''}</div>`
+      return `<div class="tr3"><div class="tn"><b>${esc(g.n)}</b> <small>${esc(g.sq)} · ne fa in media ${String(g.t3.mu.toFixed(1)).replace('.', ',')}${g.prec ? ` · contro di loro ${String(g.prec[3].toFixed(1)).replace('.', ',')} nelle ultime ${g.prec[0]}` : ''}${(P.c3?.[avvDi(P, g.sq)] ?? 0) >= 1 ? ` · <span class="dg">difesa aperta ${nDec(P.c3[avvDi(P, g.sq)])}</span>` : ''}${g.dubbio ? ' · in dubbio' : ''}</small>${f != null ? `<span class="t3n">${f} ${f === 1 ? 'tripla' : 'triple'}</span>` : ''}</div>`
         + `<div class="tl">${mostra.map(l => { const q = g.q3?.[l]?.[0], p_ = pLin(g.t3, l); return `<span class="tc${f != null && f > l ? ' si' : lv?.fin && f != null ? ' no' : ''}${q && p_ * q >= 1 ? ' val' : ''}">over ${nLin(l)}<b>${q ? nq(q) : '–'}</b><small>${pc(p_)}</small></span>`; }).join('')}</div></div>`; }).join('')
     + '</div></details>').join('') + '</div></section>';
   return h;

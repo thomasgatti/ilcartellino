@@ -320,7 +320,13 @@ def main(cartella, f_in, f_out, f_quote=None):
         ult = D[D.futura == 0].groupby('pid').emin.last()
         for k in ('h', 'a'):
             fuori[k] = [dict(n=n_, perche=pc, **sostituto(partite, P[k][0], pid, {g_['id'] for g_ in G}, nomi)) for pid, n_, _, st, pc in P['rosa'][k] if st == 'out' and ult.get(pid, 0) >= 15]
-        out['partite'].append(dict(id=P['id'], **({'fx': P['fx']} if P.get('fx') else {}), ts=P['ts'], h=dict(sigla=P['h'][1], nome=P['h'][2]), a=dict(sigla=P['a'][1], nome=P['a'][2]), giocatori=G[:14], tre=[{k_: g_[k_] for k_ in ('id', 'n', 'sq', 't3', 'q3', 'dubbio', 'riposo', 'min', 'prec') if k_ in g_} for g_ in sorted([g_ for g_ in G if g_.get('t3') and (g_.get('q3') or g_['t3']['mu'] >= 1.5)], key=lambda g_: -g_['t3']['mu'])[:12]], candidati=cand, fuori=fuori, quote=int(bool(q['dd']))))
+        # difese (29/12/2026, solo per la pagina; il modello delle triple usa già conc_tpm): triple concesse a partita in più della media
+        # della lega dalla difesa di ogni squadra. Le righe dei giocatori ospiti hanno l'avversario di casa, e viceversa.
+        c3 = {}
+        for sig, lato in ((P['h'][1], 0), (P['a'][1], 1)):
+            v_ = Z[Z.casa == lato].conc_tpm.dropna()
+            if len(v_): c3[sig] = round(float(v_.mean()), 2)
+        out['partite'].append(dict(id=P['id'], **({'fx': P['fx']} if P.get('fx') else {}), **({'c3': c3} if c3 else {}), ts=P['ts'], h=dict(sigla=P['h'][1], nome=P['h'][2]), a=dict(sigla=P['a'][1], nome=P['a'][2]), giocatori=G[:14], tre=[{k_: g_[k_] for k_ in ('id', 'n', 'sq', 't3', 'q3', 'dubbio', 'riposo', 'min', 'prec') if k_ in g_} for g_ in sorted([g_ for g_ in G if g_.get('t3') and (g_.get('q3') or g_['t3']['mu'] >= 1.5)], key=lambda g_: -g_['t3']['mu'])[:12]], candidati=cand, fuori=fuori, quote=int(bool(q['dd']))))
     out['partite'] = sorted(cominciate + out['partite'], key=lambda P: P['ts'])
     congelati = [dict(g, partita=P['id']) for P in cominciate for g in P['giocatori']]
     tutti_tutti = list(tutti)
