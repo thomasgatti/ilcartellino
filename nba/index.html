@@ -93,7 +93,7 @@ section { margin-top: 28px; }
 /* 19/11/2026: numeri ed etichette in un solo blocco, così «EX» non va a capo da sola sotto la quota */
 .item .sub .nt { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-width: 0; }
 @media (max-width: 520px) { .item .sub, .item .sub .nt { column-gap: 6px; } .item .sub .chip, .item .sub .tag { letter-spacing: .3px; padding-left: 5px; padding-right: 5px; } }
-.tag.ex { color: #ffb0ba; } .tag.dub, .tag.rip { color: var(--gold); } .tag.su { color: var(--good); }
+.tag.ex { color: #ffb0ba; } .tag.pr { color: #9ec5ff; } .tag.dub, .tag.rip { color: var(--gold); } .tag.su { color: var(--good); }
 .q { color: var(--gold); font-weight: 700; }
 .lv b { font-weight: 700; color: var(--ink); } .lv b.ok { color: var(--good); }
 .tick { font-weight: 800; margin-right: 5px; } .tick.si { color: var(--good); } .tick.no { color: var(--bad); }
@@ -411,7 +411,9 @@ const cogn = n => { const p = String(n).split(' '); return p.length > 1 ? p.slic
 const fmtG = new Intl.DateTimeFormat('it-IT', { weekday: 'long', day: 'numeric', month: 'long' }), fmtO = new Intl.DateTimeFormat('it-IT', { hour: '2-digit', minute: '2-digit' });
 let D = null;
 // etichette del giocatore: sempre nella riga sotto il nome
-const tags = g => (g.dubbio ? '<span class="tag dub">in dubbio</span>' : '') + (g.riposo ? `<span class="tag rip" title="${g.p_gioca != null ? 'Probabilità che giochi stanotte: ' + pc(g.p_gioca) + '. Escluso da giocate e combinazioni' : 'Seconda partita in due sere: di solito ne salta una'}">${g.p_gioca != null ? 'gioca ' + pc(g.p_gioca) : 'rischio riposo'}</span>` : '') + (g.ex ? '<span class="tag ex" title="Ha giocato in questa squadra avversaria">ex</span>' : '') + (g.su ? `<span class="tag su" title="Minuti in crescita nelle ultime partite">+${Math.round(g.su)} min</span>` : '');
+const tags = g => (g.dubbio ? '<span class="tag dub">in dubbio</span>' : '') + (g.riposo ? `<span class="tag rip" title="${g.p_gioca != null ? 'Probabilità che giochi stanotte: ' + pc(g.p_gioca) + '. Escluso da giocate e combinazioni' : 'Seconda partita in due sere: di solito ne salta una'}">${g.p_gioca != null ? 'gioca ' + pc(g.p_gioca) : 'rischio riposo'}</span>` : '') + (g.ex ? '<span class="tag ex" title="Ha giocato in questa squadra avversaria">ex</span>' : '') + (g.su ? `<span class="tag su" title="Minuti in crescita nelle ultime partite">+${Math.round(g.su)} min</span>` : '')
+  // precedenti contro l'avversario (29/12/2026): solo informazione, la probabilità non li usa (nelle prove non migliorano le previsioni)
+  + (g.prec && (g.prec[2] >= 1 || g.prec[1] >= 2) ? `<span class="tag pr" title="Ultime ${g.prec[0]} contro questa avversaria: ${g.prec[1]} doppie doppie, ${g.prec[2]} triple doppie. È solo un'informazione: nelle prove sullo storico non migliora le previsioni, quindi non cambia la probabilità">prec. ${g.prec[2] >= 1 ? g.prec[2] + ' TD' : g.prec[1] + ' DD'}</span>` : '');
 const CHIP = { dd: '<span class="chip dd">doppia doppia</span>', td: '<span class="chip td">tripla doppia</span>' };
 
 // ---- live da ESPN, come per gli ammoniti: tabellone ogni 30 secondi, tabellino delle partite in corso ----
@@ -674,7 +676,7 @@ function sezioneTriple() {
   h += '<div class="card">' + Ps.filter(P => (P.tre || []).length).map(P => `<details class="vn t3g" data-id="t3·${P.id}"${aperte.has('t3·' + P.id) ? ' open' : ''}><summary><span><span class="t3s"><span>${sqc(P.a.sigla, P.a.nome)}</span><span><i>@</i>${sqc(P.h.sigla, P.h.nome)}</span></span><small>${fmtO.format(new Date(P.ts * 1000))} · ${(P.tre || []).filter(g => g.q3).length} giocatori quotati</small></span><span class="arrow">›</span></summary><div class="vl">`
     + P.tre.map(g => { const lv = treLive(P, g), f = lv?.x ? lv.x.tpm : null, lin = Object.keys(g.q3 || {}).map(Number).sort((a, b) => a - b);
       const mostra = lin.length ? lin : [1.5, 2.5, 3.5];
-      return `<div class="tr3"><div class="tn"><b>${esc(g.n)}</b> <small>${esc(g.sq)} · ne fa in media ${String(g.t3.mu.toFixed(1)).replace('.', ',')}${g.dubbio ? ' · in dubbio' : ''}</small>${f != null ? `<span class="t3n">${f} ${f === 1 ? 'tripla' : 'triple'}</span>` : ''}</div>`
+      return `<div class="tr3"><div class="tn"><b>${esc(g.n)}</b> <small>${esc(g.sq)} · ne fa in media ${String(g.t3.mu.toFixed(1)).replace('.', ',')}${g.prec ? ` · contro di loro ${String(g.prec[3].toFixed(1)).replace('.', ',')} nelle ultime ${g.prec[0]}` : ''}${g.dubbio ? ' · in dubbio' : ''}</small>${f != null ? `<span class="t3n">${f} ${f === 1 ? 'tripla' : 'triple'}</span>` : ''}</div>`
         + `<div class="tl">${mostra.map(l => { const q = g.q3?.[l]?.[0], p_ = pLin(g.t3, l); return `<span class="tc${f != null && f > l ? ' si' : lv?.fin && f != null ? ' no' : ''}${q && p_ * q >= 1 ? ' val' : ''}">over ${nLin(l)}<b>${q ? nq(q) : '–'}</b><small>${pc(p_)}</small></span>`; }).join('')}</div></div>`; }).join('')
     + '</div></details>').join('') + '</div></section>';
   return h;

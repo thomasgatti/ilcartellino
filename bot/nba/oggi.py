@@ -285,6 +285,9 @@ def main(cartella, f_in, f_out, f_quote=None):
                      p_dd=round(float(r.p_dd), 4), p_td=round(float(r.p_td), 4))
             # etichette: ex di turno; seconda serata di back-to-back per uno che di solito la salta; minuti in crescita
             if r.ex: g['ex'] = 1
+            # precedenti contro l'avversario di stanotte (29/12/2026): [partite (max 3), doppie doppie, triple doppie, triple segnate a partita].
+            # Solo informazione per la pagina: nel banco non migliorano le previsioni (RUNBOOK, 29/12), quindi il modello non li usa.
+            if r.h2h_n >= 2: g['prec'] = [int(min(r.h2h_n, 3)), int(r.h2h_dd3), int(r.h2h_td3), round(float(r.h2h_tpm3), 1)]
             if V2:
                 if r.p_gioca == r.p_gioca:                     # non NaN
                     g['p_gioca'] = round(float(r.p_gioca), 3)
@@ -307,7 +310,7 @@ def main(cartella, f_in, f_out, f_quote=None):
         ult = D[D.futura == 0].groupby('pid').emin.last()
         for k in ('h', 'a'):
             fuori[k] = [dict(n=n_, perche=pc, **sostituto(partite, P[k][0], pid, {g_['id'] for g_ in G}, nomi)) for pid, n_, _, st, pc in P['rosa'][k] if st == 'out' and ult.get(pid, 0) >= 15]
-        out['partite'].append(dict(id=P['id'], **({'fx': P['fx']} if P.get('fx') else {}), ts=P['ts'], h=dict(sigla=P['h'][1], nome=P['h'][2]), a=dict(sigla=P['a'][1], nome=P['a'][2]), giocatori=G[:14], tre=[{k_: g_[k_] for k_ in ('id', 'n', 'sq', 't3', 'q3', 'dubbio', 'riposo', 'min') if k_ in g_} for g_ in sorted([g_ for g_ in G if g_.get('t3') and (g_.get('q3') or g_['t3']['mu'] >= 1.5)], key=lambda g_: -g_['t3']['mu'])[:12]], candidati=cand, fuori=fuori, quote=int(bool(q['dd']))))
+        out['partite'].append(dict(id=P['id'], **({'fx': P['fx']} if P.get('fx') else {}), ts=P['ts'], h=dict(sigla=P['h'][1], nome=P['h'][2]), a=dict(sigla=P['a'][1], nome=P['a'][2]), giocatori=G[:14], tre=[{k_: g_[k_] for k_ in ('id', 'n', 'sq', 't3', 'q3', 'dubbio', 'riposo', 'min', 'prec') if k_ in g_} for g_ in sorted([g_ for g_ in G if g_.get('t3') and (g_.get('q3') or g_['t3']['mu'] >= 1.5)], key=lambda g_: -g_['t3']['mu'])[:12]], candidati=cand, fuori=fuori, quote=int(bool(q['dd']))))
     out['partite'] = sorted(cominciate + out['partite'], key=lambda P: P['ts'])
     congelati = [dict(g, partita=P['id']) for P in cominciate for g in P['giocatori']]
     tutti_tutti = list(tutti)
