@@ -173,6 +173,18 @@ def costruisci(partite, gioc, universo=False, lega_per_giorno=False):
                     a_, l_ = c['conc'][k]; riga['conc_' + k] = None if a_ is None or l_ is None else a_ - l_
                     cr = c['conc_r'][rl][k].m; riga['concr_' + k] = cr
                     riga['sq_' + k] = c['sq'][k]
+                # precedenti contro questa squadra (29/12/2026, richiesta del proprietario; esperimento «precedenti» del banco):
+                # ultime 5 partite contro l'avversario di stanotte. h2h_dd3/td3/tpm3 = quante doppie, triple doppie, triple segnate nelle ultime 3
+                # (il dato «grezzo» che si guarda a occhio); h2h_r* = quanto ha fatto IN PIÙ della sua media di allora, ristretto verso 0
+                # (somma degli scarti / (n + 3)): se un giocatore fa triple doppie contro tutti, contro questa squadra non conta due volte.
+                hh = [] if g is None else list(g.get('h2h', {}).get(oid, ()))
+                riga['h2h_n'] = len(hh)
+                u3 = hh[-3:]
+                riga['h2h_dd3'] = sum(x['dd'] for x in u3) if u3 else None; riga['h2h_td3'] = sum(x['td'] for x in u3) if u3 else None
+                riga['h2h_tpm3'] = float(np.mean([x['tpm'] for x in u3])) if u3 else None
+                for k in ('pts', 'reb', 'ast', 'tpm', 'dd', 'td'):
+                    v_ = [x['r' + k] for x in hh if x.get('r' + k) is not None]
+                    riga['h2h_r' + k] = sum(v_) / (len(v_) + 3) if v_ else 0.0
                 # ex di turno: ha giocato almeno 10 partite (in archivio, dal 2020/21) con la squadra avversaria
                 exn = 0 if g is None else g['sqn'].get(oid, 0)
                 riga['ex'] = int(exn >= 10); riga['ex_n'] = exn; riga['ex_primo'] = int(exn >= 10 and g is not None and oid not in g['exvisti'])
@@ -214,6 +226,11 @@ def costruisci(partite, gioc, universo=False, lega_per_giorno=False):
                                       lenta={k: Mobile() for k in CAT + ('min',)}, vel={k: Mobile() for k in CAT}, u10dd=deque(maxlen=10), u10td=deque(maxlen=10), u10min=deque(maxlen=10),
                                       u10={k: deque(maxlen=10) for k in ('pts', 'reb', 'ast')}, u10sec=deque(maxlen=10), u10ter=deque(maxlen=10),
                                       t3={k: Mobile() for k in ('ml', 'al', 'mv', 'av')}, c3m=0, c3a=0, u10tpm=deque(maxlen=10), u10tpa=deque(maxlen=10))
+                # precedenti contro questa squadra: scarti rispetto alle medie di PRIMA della partita (lo stato si aggiorna qui sotto)
+                tm_, ta_ = (r[12], r[13]) if len(r) > 13 else (0, 0); sc = lambda x, mob: None if mob.m is None else x - mob.m
+                g.setdefault('h2h', {}).setdefault(oid, deque(maxlen=5)).append(dict(
+                    dd=int(n10 >= 2), td=int(n10 >= 3), tpm=tm_, rpts=sc(val['pts'], g['lenta']['pts']), rreb=sc(val['reb'], g['lenta']['reb']),
+                    rast=sc(val['ast'], g['lenta']['ast']), rtpm=sc(tm_, g['t3']['ml']), rdd=sc(int(n10 >= 2), g['dd']), rtd=sc(int(n10 >= 3), g['td'])))
                 g['rientro'] = 0 if (ts - g['ult']) / 86400 > 10 else g['rientro'] + 1
                 g['min_ult'] = r[3]; g['pf'].agg(r[18] if len(r) > 18 else 0, A_LENTA)
                 st = m['st']; g['n'] += 1; g['ns'][st] = g['ns'].get(st, 0) + 1; g['ult'] = ts; g['sq'] = tid
