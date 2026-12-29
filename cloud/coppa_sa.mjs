@@ -25,6 +25,19 @@ const odds = globalThis.fmOdds;
 globalThis.fmOdds = async x => Object.fromEntries(Object.entries(await odds(x)).filter(([, v]) => v.p));
 await globalThis.ammBuild();
 globalThis.saPatchVs();
+// 29/12: l'avversario diretto nasce dalla posizione media del giocatore (PS[id].xs), che il modello conosce solo dalla Serie A.
+// Per chi non ha Serie A recente la prendiamo dalle sue ultime partite negli altri campionati dell'archivio (stesse colonne r[12], r[13]).
+{
+  const XS = {};
+  for (const m of [...Object.values(globalThis.__DOM || {}), ...Object.values(globalThis.__UCL || {})].sort((x, y) => x.ts - y.ts))
+    for (const r of m.pl || []) if (r[12] != null && r[13] != null && r[5] > 0) (XS[+r[0]] ||= []).push([r[12], r[13]]);
+  globalThis.__XS = XS;
+  const vecchio = "const habit = id => { const p = PS[id]; if (!p || !p.xs.length) return null; const a = p.xs.slice(-8);";
+  const nuovo = "const habit = id => { const p = PS[id]; const xs0 = p?.xs?.length ? p.xs : (window.__XS?.[id] || window.__XS?.[+id] || []); if (!xs0.length) return null; const a = xs0.slice(-8);";
+  const f = globalThis.fmPredict3.toString();
+  if (f.includes(vecchio)) { globalThis.fmPredict3 = (0, eval)('(' + f.replace(vecchio, nuovo) + ')'); console.log('Posizioni fuori Serie A:', Object.keys(XS).length, 'giocatori'); }
+  else console.log('::warning::coppa_sa: habit non trovato, avversario diretto solo dalla Serie A');
+}
 // come giornata.mjs (prepareLineup + filtro su fmPredict3): sulle probabili fuori gli infortunati e squalificati segnati nella scheda (non i dubbi)
 const excluded = {};
 for (const id of ids) {
