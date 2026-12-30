@@ -1,7 +1,7 @@
 {
  "_nota": "Squalifiche della Serie A dai comunicati ufficiali del Giudice Sportivo (cloud/squalifiche.mjs). Valgono solo per la Serie A; «incerta» = abbinamento non sicuro, nessuna esclusione.",
  "stagione": "2026-2027",
- "aggiornato": 1798552876,
+ "aggiornato": 1798630854,
  "comunicati": {
   "giudice-sportivo-serie-a-enilive-2026-2027-1a-giornata": {
    "giornata": 1,
@@ -335,35 +335,6 @@
     "id": 401875042,
     "ko": 1798898400,
     "partita": "Torino - Venezia"
-   }
-  },
-  {
-   "cognome_uff": "POBEGA",
-   "nome_uff": "Tommaso",
-   "squadra_uff": "Bologna",
-   "squadra_id": 9857,
-   "squadra": "Bologna",
-   "giocatore_id": 790732,
-   "giocatore": "Tommaso Pobega",
-   "abbinamento": "certo",
-   "giornate": 1,
-   "comunicato": 76,
-   "giornata": 15,
-   "pubblicato": 1797348184,
-   "url": "https://images.legaseriea.it/image/private/fl_attachment/prd/vh3bbhwhqywgdh4nvazv.pdf",
-   "gare": [
-    {
-     "id": 401874836,
-     "ko": 1797766200,
-     "partita": "Fiorentina - Bologna",
-     "giocata": true
-    }
-   ],
-   "stato": "scontata",
-   "rientro": {
-    "id": 401875000,
-    "ko": 1799005500,
-    "partita": "Bologna - Juventus"
    }
   },
   {
