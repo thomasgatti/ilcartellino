@@ -1,6 +1,6 @@
 {
  "_nota": "Designazioni AIA della Serie A lette dalla Lega Serie A (cloud/designazioni.mjs). arbitro/id: nome e id FotMob dall'archivio.",
- "aggiornato": 1798056075,
+ "aggiornato": 1798632083,
  "partite": [
   {
    "giornata": 15,
@@ -331,6 +331,116 @@
    "arbitro": "Andrea Calzavara",
    "id": 1001071574,
    "letto": 1798056075
+  },
+  {
+   "giornata": 18,
+   "h": "CAGLIARI",
+   "a": "MILAN",
+   "ko": null,
+   "id_partita": null,
+   "cognome": "ABISSO",
+   "arbitro": "Rosario Abisso",
+   "id": 1001072415,
+   "letto": 1798632083
+  },
+  {
+   "giornata": 18,
+   "h": "COMO",
+   "a": "UDINESE",
+   "ko": null,
+   "id_partita": null,
+   "cognome": "ARENA",
+   "arbitro": "Alberto Arena",
+   "id": 1001080984,
+   "letto": 1798632083
+  },
+  {
+   "giornata": 18,
+   "h": "GENOA",
+   "a": "PISA",
+   "ko": null,
+   "id_partita": null,
+   "cognome": "CHIFFI",
+   "arbitro": "Daniele Chiffi",
+   "id": 1001069629,
+   "letto": 1798632083
+  },
+  {
+   "giornata": 18,
+   "h": "SASSUOLO",
+   "a": "PARMA",
+   "ko": null,
+   "id_partita": null,
+   "cognome": "FELICIANI",
+   "arbitro": "Ermanno Feliciani",
+   "id": 1001077082,
+   "letto": 1798632083
+  },
+  {
+   "giornata": 18,
+   "h": "JUVENTUS",
+   "a": "LECCE",
+   "ko": null,
+   "id_partita": null,
+   "cognome": "COLLU",
+   "arbitro": "Giuseppe Collu",
+   "id": 1001072382,
+   "letto": 1798632083
+  },
+  {
+   "giornata": 18,
+   "h": "ATALANTA",
+   "a": "ROMA",
+   "ko": null,
+   "id_partita": null,
+   "cognome": "FABBRI",
+   "arbitro": "Michael Fabbri",
+   "id": 1001079034,
+   "letto": 1798632083
+  },
+  {
+   "giornata": 18,
+   "h": "LAZIO",
+   "a": "NAPOLI",
+   "ko": null,
+   "id_partita": null,
+   "cognome": "MASSA",
+   "arbitro": "Davide Massa",
+   "id": 1001080488,
+   "letto": 1798632083
+  },
+  {
+   "giornata": 18,
+   "h": "FIORENTINA",
+   "a": "CREMONESE",
+   "ko": null,
+   "id_partita": null,
+   "cognome": "LA PENNA",
+   "arbitro": "Federico La Penna",
+   "id": 1001080241,
+   "letto": 1798632083
+  },
+  {
+   "giornata": 18,
+   "h": "H. VERONA",
+   "a": "TORINO",
+   "ko": null,
+   "id_partita": null,
+   "cognome": "RAPUANO",
+   "arbitro": "Antonio Rapuano",
+   "id": 1001071383,
+   "letto": 1798632083
+  },
+  {
+   "giornata": 18,
+   "h": "INTER",
+   "a": "BOLOGNA",
+   "ko": null,
+   "id_partita": null,
+   "cognome": "GUIDA",
+   "arbitro": "Marco Guida",
+   "id": 1001073239,
+   "letto": 1798632083
   }
  ]
 }
