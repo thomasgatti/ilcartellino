@@ -1,7 +1,7 @@
 {
  "_nota": "Squalifiche della Serie A dai comunicati ufficiali del Giudice Sportivo (cloud/squalifiche.mjs). Valgono solo per la Serie A; «incerta» = abbinamento non sicuro, nessuna esclusione.",
  "stagione": "2026-2027",
- "aggiornato": 1798630854,
+ "aggiornato": 1798639274,
  "comunicati": {
   "giudice-sportivo-serie-a-enilive-2026-2027-1a-giornata": {
    "giornata": 1,
@@ -273,70 +273,6 @@
   }
  },
  "squalifiche": [
-  {
-   "cognome_uff": "MENDY",
-   "nome_uff": "Paul",
-   "squadra_uff": "Cagliari",
-   "squadra_id": 8529,
-   "squadra": "Cagliari",
-   "giocatore_id": 1902196,
-   "giocatore": "Paul Mendy",
-   "abbinamento": "certo",
-   "giornate": 2,
-   "comunicato": 73,
-   "giornata": 14,
-   "pubblicato": 1796816363,
-   "url": "https://images.legaseriea.it/image/private/fl_attachment/prd/wdngy8wf6yxpe3dgfrmt.pdf",
-   "gare": [
-    {
-     "id": 401874820,
-     "ko": 1797084000,
-     "partita": "Cagliari - Venezia",
-     "giocata": true
-    },
-    {
-     "id": 401874785,
-     "ko": 1797775200,
-     "partita": "Torino - Cagliari",
-     "giocata": true
-    }
-   ],
-   "stato": "scontata",
-   "rientro": {
-    "id": 401875057,
-    "ko": 1798889400,
-    "partita": "Cagliari - Genoa"
-   }
-  },
-  {
-   "cognome_uff": "COMUZZO",
-   "nome_uff": "Pietro",
-   "squadra_uff": "Torino",
-   "squadra_id": 9804,
-   "squadra": "Torino",
-   "giocatore_id": 1529222,
-   "giocatore": "Pietro Comuzzo",
-   "abbinamento": "certo",
-   "giornate": 1,
-   "comunicato": 76,
-   "giornata": 15,
-   "pubblicato": 1797348184,
-   "url": "https://images.legaseriea.it/image/private/fl_attachment/prd/vh3bbhwhqywgdh4nvazv.pdf",
-   "gare": [
-    {
-     "id": 401874785,
-     "ko": 1797775200,
-     "partita": "Torino - Cagliari",
-     "giocata": true
-    }
-   ],
-   "stato": "scontata",
-   "rientro": {
-    "id": 401875042,
-    "ko": 1798898400,
-    "partita": "Torino - Venezia"
-   }
-  },
   {
    "cognome_uff": "OULAÏ",
    "nome_uff": "Christ Ravynel Inao",
