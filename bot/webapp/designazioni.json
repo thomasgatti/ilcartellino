@@ -1,6 +1,6 @@
 {
  "_nota": "Designazioni AIA della Serie A lette dalla Lega Serie A (cloud/designazioni.mjs). arbitro/id: nome e id FotMob dall'archivio.",
- "aggiornato": 1798652447,
+ "aggiornato": 1798885243,
  "partite": [
   {
    "giornata": 15,
@@ -199,116 +199,6 @@
    "arbitro": "Maurizio Mariani",
    "id": 1001079030,
    "letto": 1798652447
-  },
-  {
-   "giornata": 14,
-   "h": "BOLOGNA",
-   "a": "ROMA",
-   "ko": null,
-   "id_partita": null,
-   "cognome": "MARCENARO",
-   "arbitro": "Matteo Marcenaro",
-   "id": 1001070792,
-   "letto": 1797847279
-  },
-  {
-   "giornata": 14,
-   "h": "MONZA",
-   "a": "COMO",
-   "ko": null,
-   "id_partita": null,
-   "cognome": "MAZZONI",
-   "arbitro": "Mazzoni",
-   "id": 2019641903,
-   "letto": 1797847279
-  },
-  {
-   "giornata": 14,
-   "h": "FROSINONE",
-   "a": "INTER",
-   "ko": null,
-   "id_partita": null,
-   "cognome": "MARINELLI",
-   "arbitro": "Livio Marinelli",
-   "id": 1001080502,
-   "letto": 1797847279
-  },
-  {
-   "giornata": 14,
-   "h": "NAPOLI",
-   "a": "LECCE",
-   "ko": null,
-   "id_partita": null,
-   "cognome": "ZUFFERLI",
-   "arbitro": "Luca Zufferli",
-   "id": 1001070166,
-   "letto": 1797847279
-  },
-  {
-   "giornata": 14,
-   "h": "GENOA",
-   "a": "TORINO",
-   "ko": null,
-   "id_partita": null,
-   "cognome": "DI LORETO",
-   "arbitro": "Di Loreto",
-   "id": 2081424325,
-   "letto": 1797847279
-  },
-  {
-   "giornata": 14,
-   "h": "LAZIO",
-   "a": "ATALANTA",
-   "ko": null,
-   "id_partita": null,
-   "cognome": "SACCHI J.L.",
-   "arbitro": "Juan Luca Sacchi",
-   "id": 1001077179,
-   "letto": 1797847279
-  },
-  {
-   "giornata": 14,
-   "h": "JUVENTUS",
-   "a": "UDINESE",
-   "ko": null,
-   "id_partita": null,
-   "cognome": "ABISSO",
-   "arbitro": "Rosario Abisso",
-   "id": 1001072415,
-   "letto": 1797847279
-  },
-  {
-   "giornata": 14,
-   "h": "MILAN",
-   "a": "PARMA",
-   "ko": null,
-   "id_partita": null,
-   "cognome": "CHIFFI",
-   "arbitro": "Daniele Chiffi",
-   "id": 1001069629,
-   "letto": 1797847279
-  },
-  {
-   "giornata": 14,
-   "h": "VENEZIA",
-   "a": "SASSUOLO",
-   "ko": null,
-   "id_partita": null,
-   "cognome": "DOVERI",
-   "arbitro": "Daniele Doveri",
-   "id": 1001072626,
-   "letto": 1797847279
-  },
-  {
-   "giornata": 14,
-   "h": "FIORENTINA",
-   "a": "CAGLIARI",
-   "ko": null,
-   "id_partita": null,
-   "cognome": "BONACINA",
-   "arbitro": "Kevin Bonacina",
-   "id": 1001069037,
-   "letto": 1797847279
   },
   {
    "giornata": 15,
