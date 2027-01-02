@@ -3551,23 +3551,23 @@
   "id": 401875042,
   "ko": 1798898400,
   "partita": "Torino - Venezia",
-  "uff": false,
-  "p3": 0.009571462510396861,
+  "uff": true,
+  "p3": 0.014863361125466684,
   "trio": [
    {
     "n": "M. Moreno",
-    "p": 0.248,
+    "p": 0.2652,
     "team": "Venezia"
    },
    {
-    "n": "N. Patterson",
-    "p": 0.1825,
+    "n": "K. Pérez",
+    "p": 0.2365,
+    "team": "Venezia"
+   },
+   {
+    "n": "P. Pellegri",
+    "p": 0.2043,
     "team": "Torino"
-   },
-   {
-    "n": "R. Halhal",
-    "p": 0.1823,
-    "team": "Venezia"
    }
   ]
  },
