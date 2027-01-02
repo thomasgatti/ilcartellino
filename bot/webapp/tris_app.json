@@ -3501,23 +3501,23 @@
   "id": 401875057,
   "ko": 1798889400,
   "partita": "Cagliari - Genoa",
-  "uff": false,
-  "p3": 0.009029480561894836,
+  "uff": true,
+  "p3": 0.015539480307492963,
   "trio": [
    {
-    "n": "K. Ehizibue",
-    "p": 0.2215,
-    "team": "Genoa"
-   },
-   {
-    "n": "J. Rodríguez",
-    "p": 0.1884,
-    "team": "Cagliari"
-   },
-   {
     "n": "A. Deiola",
-    "p": 0.1865,
+    "p": 0.3007,
     "team": "Cagliari"
+   },
+   {
+    "n": "J. Fazzini",
+    "p": 0.2125,
+    "team": "Cagliari"
+   },
+   {
+    "n": "S. Wiafe",
+    "p": 0.2097,
+    "team": "Genoa"
    }
   ]
  },
