@@ -3526,22 +3526,22 @@
   "id": 401875014,
   "ko": 1798898400,
   "partita": "Fiorentina - Lazio",
-  "uff": false,
-  "p3": 0.011419980617622201,
+  "uff": true,
+  "p3": 0.020972872978296576,
   "trio": [
    {
-    "n": "Á. Jiménez",
-    "p": 0.2235,
+    "n": "W. Gnonto",
+    "p": 0.3004,
+    "team": "Fiorentina"
+   },
+   {
+    "n": "Viery",
+    "p": 0.2525,
     "team": "Fiorentina"
    },
    {
     "n": "R. Floriani",
-    "p": 0.213,
-    "team": "Lazio"
-   },
-   {
-    "n": "O. Provstgaard",
-    "p": 0.2068,
+    "p": 0.2384,
     "team": "Lazio"
    }
   ]
